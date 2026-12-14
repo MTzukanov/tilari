@@ -64,9 +64,9 @@ cd frontend && npm run test:desktop    # production build served by Node
 
 Test pyramid, golden books and CI: [TESTING.md](TESTING.md).
 
-Home-page screenshots in `site/img/` come from the invented book
-`testdb/tilari-properties-loans.kitsas`: `cd frontend && npm run screenshots:site`
-([PAGES.md](PAGES.md)).
+Home-page screenshots in `site/img/` come from the invented books `testdb/tilari-demo.kitsas`
+(rebuild: `npm run build:testdb:demo`) and `testdb/tilari-properties-loans.kitsas`:
+`cd frontend && npm run screenshots:site` ([PAGES.md](PAGES.md)).
 
 ## Toolchain
 

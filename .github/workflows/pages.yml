@@ -62,6 +62,7 @@ jobs:
           mkdir -p publish
           cp -a site/. publish/
           cp frontend/dist-single/index.html publish/tilari.html
+          cp testdb/tilari-demo.kitsas publish/tilari-demo.kitsas
           ./scripts/copy-legal.sh publish
 
       - name: Configure Pages

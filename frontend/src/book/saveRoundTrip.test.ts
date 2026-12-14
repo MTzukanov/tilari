@@ -56,6 +56,8 @@ describe('saveVoucher round trip', () => {
       const db = await SqliteDb.fromBytes(readFileSync(path.join(testdb, book)))
       // Kitsas drafts have no number; an old numbered draft loses it on save (numbering.test).
       db.run('UPDATE Tosite SET tunniste = 0 WHERE tila < 100')
+      // Closed years (tilari-demo) refuse any save before it can be a no-op; locks have their own tests.
+      db.run("DELETE FROM Asetus WHERE avain = 'TilitPaatetty'")
       const ids = db
         .all<{ id: number }>('SELECT id FROM Tosite WHERE tila >= 50 AND tyyppi NOT IN (210, 214, 216)')
         .map((r) => Number(r.id))
@@ -65,7 +67,8 @@ describe('saveVoucher round trip', () => {
         expect(voucherSnapshot(db, id), `${book} voucher ${id}`).toEqual(before)
       }
     }
-  })
+    // Every voucher of every test book: the demo book's three years take a while under a full parallel run.
+  }, 30_000)
 
   it('an unchanged save of imported vouchers writes nothing, also without entries', async () => {
     const { db, ids } = await loadImportedFixture()

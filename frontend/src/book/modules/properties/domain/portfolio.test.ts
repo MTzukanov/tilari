@@ -334,7 +334,8 @@ describe('rental objects: figures', () => {
     }
     expect(soldLines).toBeGreaterThan(0)
     expect(() => computePortfolioMonth(db, { today: TODAY, month: '2025-13', withSold: true })).toThrow('invalid_month')
-  })
+    // Every month of every object: close to the default 5 s when the whole suite runs in parallel.
+  }, 30_000)
 
   it('sold object: sale proceeds include the later broker invoice; actual IRR', async () => {
     const { db, vouchers } = await setUp()
