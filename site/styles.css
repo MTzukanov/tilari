@@ -537,6 +537,18 @@ pre code {
   background: var(--accent-soft);
 }
 
+.btn-demo {
+  background: #f2b544;
+  border-color: #d99a1e;
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgb(217 154 30 / 35%);
+}
+
+.btn-demo:hover {
+  color: var(--ink);
+  background: #f5c35f;
+}
+
 .hero-small {
   margin: 1rem auto 3rem;
   color: var(--muted);
@@ -720,6 +732,10 @@ pre code {
   background: #fff;
   border-color: #fff;
   color: var(--accent);
+  box-shadow: none;
+}
+
+.cta .btn-demo {
   box-shadow: none;
 }
 

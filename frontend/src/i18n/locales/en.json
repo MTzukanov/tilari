@@ -75,6 +75,8 @@
     "chooseNew": "Open file…",
     "createBook": "Create a new book…",
     "tryDemo": "Try a sample company",
+    "demoTitle": "See finished books first",
+    "demoText": "An invented consulting company: three years of entries, two closed financial years, dividends, company documents and the tax return. The book is built in this browser; nothing is sent anywhere.",
     "demoBuilding": "Building the sample company…",
     "demoReplaceConfirm": "Open the invented sample company? The open book is closed in this tab.",
     "createTitle": "New bookkeeping file",

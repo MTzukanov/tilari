@@ -779,6 +779,24 @@ export function BookShell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready])
 
+  const demoCard = (
+    <div className="demo-card">
+      <div className="demo-card-text">
+        <h3>{t('file.demoTitle')}</h3>
+        <p>{t('file.demoText')}</p>
+      </div>
+      <button
+        type="button"
+        className="file-btn demo-card-btn"
+        disabled={opening || Boolean(busy)}
+        onClick={() => void onTryDemo()}
+      >
+        <span aria-hidden="true">▶ </span>
+        {t('file.tryDemo')}
+      </button>
+    </div>
+  )
+
   function confirmPendingOpen(kind: EngineKind) {
     const pending = pendingOpen
     setPendingOpen(null)
@@ -1242,6 +1260,8 @@ export function BookShell() {
         <section className="file-prompt">
           <h2>{t('file.none')}</h2>
           <p>{t('file.choosePrompt')}</p>
+          {/* First visit: the sample company leads; with recent books it follows the actions. */}
+          {recents.length === 0 ? demoCard : null}
           {recents.length > 0 ? (
             <>
               <h3 className="file-prompt-recent">{t('file.recent')}</h3>
@@ -1284,14 +1304,6 @@ export function BookShell() {
               type="button"
               className="file-btn"
               disabled={opening || Boolean(busy)}
-              onClick={() => void onTryDemo()}
-            >
-              {t('file.tryDemo')}
-            </button>
-            <button
-              type="button"
-              className="file-btn"
-              disabled={opening || Boolean(busy)}
               onClick={() => void onChooseNewFile()}
             >
               {t('file.chooseNew')}
@@ -1305,6 +1317,7 @@ export function BookShell() {
               {t('file.fromServer')}
             </button>
           </div>
+          {recents.length > 0 ? demoCard : null}
           <p className="muted file-prompt-byo">{t('file.storageOptionalHint')}</p>
         </section>
       ) : null}
