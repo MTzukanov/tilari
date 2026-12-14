@@ -25,4 +25,29 @@ test.describe('create a new book', () => {
     await page.getByRole('button', { name: 'Tallenna', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Uusi Testi Oy' })).toBeVisible()
   })
+
+  test('the sample company opens from the empty state and from the ?demo link', async ({ page }) => {
+    test.setTimeout(90_000)
+    await clearTilariStorage(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Kokeile esimerkkiyrityksellä' }).click()
+    await expect(page.getByRole('heading', { name: 'Esimerkki Konsultointi Oy' })).toBeVisible({
+      timeout: 60_000,
+    })
+    await page.locator('.sidenav').getByRole('link', { name: 'Yhtiö' }).click()
+    await expect(page.getByRole('heading', { name: 'Yhtiö', exact: true })).toBeVisible()
+
+    // The link asks before it replaces the open book, then drops ?demo from the address.
+    let asked = ''
+    page.once('dialog', (dialog) => {
+      asked = dialog.message()
+      void dialog.accept()
+    })
+    await page.goto('/?demo')
+    await expect(page.getByRole('heading', { name: 'Esimerkki Konsultointi Oy' })).toBeVisible({
+      timeout: 60_000,
+    })
+    await expect.poll(() => asked).toContain('esimerkkiyritys')
+    expect(new URL(page.url()).search).toBe('')
+  })
 })

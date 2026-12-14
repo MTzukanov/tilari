@@ -17,6 +17,13 @@ This repo is public: keep book contents (company names, amounts, counterparties)
   dividend each year and the company documents linked, so the summary, balance sheet, company
   page and tax return look like a real year. The rental shot still uses
   `tilari-properties-loans.kitsas`.
+- Owner: users can try the demo. The start screen has "Kokeile esimerkkiyrityksellä" and
+  `tilari.html?demo` does the same (asks before it replaces an open book, then drops `?demo`):
+  the book is built in the tab from the same code (a lazy chunk) and opened like a file, so it
+  is practice mode with no save target. Pages also publishes `testdb/tilari-demo.kitsas` as
+  `/tilari-demo.kitsas` for download. Its dates are fixed (last month booked 11/2026); rebuild
+  the generator's `LAST_MONTH` when it starts to look old. Not yet opened in desktop Kitsas, so
+  the site does not claim it does.
 
 ## 2026-12-14 - tilari.fi is a product home page; the guide moved to /docs/; README rewritten
 

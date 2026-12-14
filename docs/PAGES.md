@@ -12,7 +12,8 @@ next to them. Do not commit that generated file.
 | `/docs/` | [`site/docs/index.html`](../site/docs/index.html) | User guide, Finnish |
 | `/en/docs/`, `/sv/docs/`, `/de/docs/` | `site/{en,sv,de}/docs/index.html` | User guide in that language |
 | `/img/` | `site/img/*.jpg` | Home-page screenshots (`-fi` for Finnish, `-en` for the other three) |
-| `/tilari.html` | CI only | The app, one file, https |
+| `/tilari.html` | CI only | The app, one file, https. `tilari.html?demo` opens the invented sample company, built in the tab (`frontend/src/book/demoBook/`) |
+| `/tilari-demo.kitsas` | CI copies [`testdb/tilari-demo.kitsas`](../testdb/tilari-demo.kitsas) | The same sample company as a download |
 | This `docs/` tree | GitHub only | Developers and agents, English Markdown |
 
 All pages are static HTML with one stylesheet ([`site/styles.css`](../site/styles.css); the home
@@ -43,7 +44,7 @@ do not. Storage CORS for a Supabase locker must allow this origin.
 
 Workflow: [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
 It runs the shared [Test](TESTING.md#ci) workflow first, then copies `site/`,
-adds `tilari.html`, copies [LICENSE](../LICENSE) and
+adds `tilari.html` and `tilari-demo.kitsas`, copies [LICENSE](../LICENSE) and
 [THIRD_PARTY.md](../THIRD_PARTY.md), and uploads the artifact. A failing suite
 skips deploy.
 

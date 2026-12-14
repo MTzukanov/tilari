@@ -4,7 +4,7 @@
 
 ![Test](https://github.com/MTzukanov/tilari/actions/workflows/test.yml/badge.svg?branch=main)
 
-[**Open Tilari**](https://tilari.fi/tilari.html) · [Home page](https://tilari.fi) ·
+[**Open Tilari**](https://tilari.fi/tilari.html) · [Try a sample company](https://tilari.fi/tilari.html?demo) · [Home page](https://tilari.fi) ·
 [User guide](https://tilari.fi/en/docs/) · [Discussions](https://github.com/MTzukanov/tilari/discussions)
 
 ![Tilari's overview: turnover, profit and the income tax estimate by month](site/img/summary-en.jpg)
@@ -97,7 +97,10 @@ Decisions and their reasons: [docs/DECISIONS.md](docs/DECISIONS.md) (36 ADRs). M
 
 ## Quick start
 
-Use it: open [tilari.fi/tilari.html](https://tilari.fi/tilari.html) and create a new book.
+Use it: open [tilari.fi/tilari.html](https://tilari.fi/tilari.html) and create a new book, or
+[try a sample company](https://tilari.fi/tilari.html?demo): an invented consulting firm with two
+closed financial years, built in your browser. The same book is a download at
+[tilari.fi/tilari-demo.kitsas](https://tilari.fi/tilari-demo.kitsas).
 
 Develop:
 

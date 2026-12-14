@@ -82,7 +82,7 @@ import {
   saveStoredPracticeDate,
 } from '../book/clock'
 import type { EngineKind } from '../book/service'
-import type { NewBookInput } from '../book/newBook/createBook'
+import { kitsasFileName, type NewBookInput } from '../book/newBook/createBook'
 import { CreateBookDialog } from './CreateBookDialog'
 import { SaveCancelDialog, type SaveCancelChoice } from './open/SaveCancelDialog'
 import { isLockerPath } from './open/lockerBooks'
@@ -738,6 +738,47 @@ export function BookShell() {
     }
   }
 
+  /**
+   * Opens the invented sample company (`book/demoBook`, the home-page screenshots' book) as if
+   * it were a file: built in this tab, nothing is downloaded. `fromUrl` is the `?demo` link,
+   * which asks before it replaces a book that is open.
+   */
+  async function onTryDemo(fromUrl = false) {
+    if (meta) {
+      if (isDirty()) {
+        if (!confirmDiscard()) return
+      } else if (fromUrl && !window.confirm(t('file.demoReplaceConfirm'))) return
+    }
+    startBusy(t('file.demoBuilding'), false)
+    let file: File
+    try {
+      const { buildDemoBook, DEMO_COMPANY } = await import('../book/demoBook/demoBook')
+      const db = await buildDemoBook()
+      const bytes = db.export()
+      db.close()
+      file = new File([bytes as BlobPart], kitsasFileName(DEMO_COMPANY), {
+        type: 'application/x-sqlite3',
+      })
+    } catch (err) {
+      setError(mapFileError(err))
+      return
+    } finally {
+      stopBusy(false)
+    }
+    await executeOpen('wasm', { type: 'file', file, label: file.name }, Boolean(meta))
+  }
+
+  useEffect(() => {
+    if (!ready) return
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has('demo')) return
+    url.searchParams.delete('demo')
+    window.history.replaceState(window.history.state, '', url.toString())
+    void onTryDemo(true)
+    // Once, when the start-up restore has finished.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready])
+
   function confirmPendingOpen(kind: EngineKind) {
     const pending = pendingOpen
     setPendingOpen(null)
@@ -1238,6 +1279,14 @@ export function BookShell() {
               onClick={onCreateBook}
             >
               {t('file.createBook')}
+            </button>
+            <button
+              type="button"
+              className="file-btn"
+              disabled={opening || Boolean(busy)}
+              onClick={() => void onTryDemo()}
+            >
+              {t('file.tryDemo')}
             </button>
             <button
               type="button"
