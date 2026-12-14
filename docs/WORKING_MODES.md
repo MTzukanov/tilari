@@ -17,7 +17,7 @@ opaque locker). When Node is connected, the open dialog also chooses
 See [DEPLOY.md](DEPLOY.md), ADR-014 / ADR-015 / ADR-016 in
 [DECISIONS.md](DECISIONS.md).
 
-End-user HTML (Finnish, English, Swedish, German; GitHub Pages): [`../site/`](../site/).
+End-user guide (Finnish, English, Swedish, German; GitHub Pages): [`../site/docs/`](../site/docs/index.html) and `site/{en,sv,de}/docs/`.
 How that site is published: [PAGES.md](PAGES.md).
 
 ### How people actually run it
@@ -465,7 +465,7 @@ between a phone and a PC without babysitting Downloads.
 
 Related: [ENGINE_OPTIONS.md](ENGINE_OPTIONS.md), [STORAGE.md](STORAGE.md),
 [COMPATIBILITY.md](COMPATIBILITY.md) (close desktop Kitsas before sharing WAL files).
-User-facing HTML: [`../site/index.html`](../site/index.html) (fi),
-[`../site/en/`](../site/en/) (en),
-[`../site/sv/`](../site/sv/) (sv),
-[`../site/de/`](../site/de/) (de).
+User guide: [`../site/docs/`](../site/docs/index.html) (fi),
+[`../site/en/docs/`](../site/en/docs/index.html) (en),
+[`../site/sv/docs/`](../site/sv/docs/index.html) (sv),
+[`../site/de/docs/`](../site/de/docs/index.html) (de).

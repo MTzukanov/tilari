@@ -3,7 +3,7 @@
 How to run a **Tilari server** (Node + locker) on a host you control: this machine,
 LAN/NAS, VPN, or a public **VPS**. Deployment shape is usually **browser wasm + locker**
 (mode 3 in [WORKING_MODES.md](WORKING_MODES.md)). Desktop AppImage remains
-[PACKAGING.md](PACKAGING.md). User-facing HTML (fi/en/sv/de): [`../site/`](../site/).
+[PACKAGING.md](PACKAGING.md). User guide (fi/en/sv/de): [`../site/docs/`](../site/docs/index.html).
 
 **Private network instead of a public hostname:** install the same stack on a
 VPN (Tailscale / WireGuard / company VPN) and bind `--lan` or publish
@@ -62,6 +62,12 @@ The server has no login. It only serves browsers it trusts:
 
 A public hostname still needs the Cloudflare **Access** application above: the origin check
 stops other websites, not people who reach the URL directly.
+
+## Not built yet
+
+Intended later for a self-hosted Tilari server: Tailscale and/or Caddy + Authelia, a
+localhost-bound API, short-lived encrypted uploads. **Not** wired in this repo yet. Uploads to
+`/api/open` land in temp - fine for local use only.
 
 ## Local check of Compose (no tunnel)
 

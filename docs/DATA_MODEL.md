@@ -229,3 +229,14 @@ Behaviour (periods, boxes, cash-basis, HTML attachment): [VAT.md](VAT.md).
 See ADR-003. Reports filter `Tosite.tila >= 100`. P&L vs balance sheet:
 `CAST(tili AS text) < '3'` vs `>= '3'`. Asset sign: tyyppi starts with `A`
 or number starts with `1` → debit − credit; else credit − debit.
+
+## Upstream references
+
+Kitsas desktop ([kitupiikki](https://github.com/artoh/kitupiikki)) is the authority; Tilari's
+balance and ledger rules follow these files:
+
+- Schema: `kitsas/sqlite/luo.sql` (`Asetus.KpVersio` 24)
+- Balances: `kitsas/sqlite/routes/saldotroute.cpp`
+- Entries: `kitsas/sqlite/routes/viennitroute.cpp`
+- Browse UI: `kitsas/selaus/selauswg.cpp`
+- Journal running balance: `kitsas/raportti/laatijat/laatijanpaakirja.cpp`

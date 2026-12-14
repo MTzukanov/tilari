@@ -4,10 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tilari – kirjanpito selaimessa</title>
-    <meta
-      name="description"
-      content="Tilari on kirjanpito-ohjelma selaimessa. Sopii kenelle tahansa; Kitsas-tiedostot avautuvat tässä versiossa. Käyttötavat: yksi HTML, paikallinen palvelin, VPN, Supabase, Dropbox."
-    />
+    <meta name="description" content="Tilari on avoimen lähdekoodin kirjanpito-ohjelma selaimessa pienelle suomalaiselle yritykselle: tositteet, ALV, tilinpäätös, veroilmoitus ja vuokrakohteet. Kirja pysyy omassa tiedostossasi." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tilari" />
+    <meta property="og:title" content="Tilari – kirjanpito selaimessa" />
+    <meta property="og:description" content="Tilari on avoimen lähdekoodin kirjanpito-ohjelma selaimessa pienelle suomalaiselle yritykselle: tositteet, ALV, tilinpäätös, veroilmoitus ja vuokrakohteet. Kirja pysyy omassa tiedostossasi." />
+    <meta property="og:image" content="https://tilari.fi/img/portfolio-fi.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -17,695 +20,189 @@
     <link rel="alternate" hreflang="sv" href="sv/" />
     <link rel="alternate" hreflang="de" href="de/" />
   </head>
-  <body>
-    <div class="wrap">
-      <header class="mast">
+  <body class="home">
+    <header class="home-top">
+      <div class="home-inner home-bar">
         <a class="brand" href="./">
           <img src="favicon.svg" alt="" width="32" height="32" />
           <div>
             <strong>Tilari</strong>
-            <span>Käyttöohje · kirjanpito selaimessa</span>
+            <span>Kirjanpito selaimessa</span>
           </div>
         </a>
-        <div class="mast-actions">
-          <a class="open-app" href="tilari.html">Avaa Tilari</a>
+        <nav class="home-nav" aria-label="Tilari">
+          <a href="#features">Ominaisuudet</a>
+          <a href="docs/">Käyttöohje</a>
+          <a href="https://github.com/MTzukanov/tilari">GitHub</a>
+        </nav>
+        <div class="home-actions">
           <nav class="lang" aria-label="Kieli">
-            <a href="./" aria-current="page">Suomi</a>
-            <a href="en/">English</a>
-            <a href="sv/">Svenska</a>
-            <a href="de/">Deutsch</a>
+            <a href="./" lang="fi" aria-current="page">Suomi</a>
+            <a href="en/" lang="en">English</a>
+            <a href="sv/" lang="sv">Svenska</a>
+            <a href="de/" lang="de">Deutsch</a>
           </nav>
+          <a class="open-app" href="tilari.html">Avaa Tilari</a>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <nav class="toc" aria-label="Sisällys">
-        <h2>Sisällys</h2>
-        <ol>
-          <li><a href="#mita">Mitä Tilari on</a></li>
-          <li><a href="#lisaa">Mitä Tilari lisää</a></li>
-          <li><a href="#kenelle">Kenelle</a></li>
-          <li><a href="#tila">Mitä on ja mitä ei</a></li>
-          <li><a href="#pyyda">Pyydä ominaisuuksia</a></li>
-          <li><a href="#muista">Muista</a></li>
-          <li><a href="#valitse">Valitse tapa</a></li>
-          <li><a href="#kasittely">Kaksi käsittelytapaa</a></li>
-          <li><a href="#html">Yksi HTML-tiedosto</a></li>
-          <li><a href="#paikallinen">Palvelin omalla koneella</a></li>
-          <li><a href="#vpn">Palvelin VPN-verkossa</a></li>
-          <li><a href="#server">Tilari-palvelin</a></li>
-          <li><a href="#selaimet">Selaimet ja tallennus</a></li>
-          <li><a href="#supabase">Supabase-lokero</a></li>
-          <li><a href="#pilvi">Dropbox ja Google Drive</a></li>
-        </ol>
-      </nav>
-
-      <main>
-        <h1 id="mita">Mitä Tilari on</h1>
-        <p class="lead">
-          Tilari on kirjanpito-ohjelma, jota käytät selaimessa. Kirjaat menot, tulot ja siirrot,
-          liität kuitteja, selaat tasetta ja tuloslaskelmaa ja teet tilinpäätöksen. Kirjanpito
-          elää tiedostossa tai lokerossa, jonka <strong>sinä</strong> hallitset — ei Tilarin
-          pilvitilillä.
-        </p>
-        <p>
-          Et tarvitse Kitsasta käyttääksesi Tilaria. Voit luoda uuden suomalaisen yrityskirjan
-          suoraan selaimessa ja pitää kirjaa siitä eteenpäin.
-        </p>
-        <p>
-          Jos käytät jo työpöytä-Kitsasta (avoimen lähdekoodin kirjanpito), tämä versio avaa ja
-          tallentaa saman <code>.kitsas</code>-tiedoston. Tiedoston voi avata vuorotellen
-          kummassa tahansa; myöhempi Tilari voi tästä poiketa. Tilari ei ole Kitsas Oy:n tuote,
-          eikä Kitsas Oy tue sitä.
-        </p>
-        <div class="note">
-          <p>
-            Aloita kokeilemalla: <a href="tilari.html">avaa Tilari</a>, luo kirja, kirjaa tosite.
-            Alla on, mitä ohjelma tekee ja kenelle se sopii. Käyttötavat (HTML, oma kone, lokero)
-            ovat sivun loppupuolella.
-          </p>
+    <main>
+      <section class="hero">
+        <div class="home-inner">
+          <p class="eyebrow">Avoin lähdekoodi · maksuton · ei käyttäjätiliä</p>
+          <h1>Kirjanpito selaimessa. Kirja pysyy sinun tiedostossasi.</h1>
+          <p class="hero-sub">Tilari on kahdenkertainen kirjanpito pienelle suomalaiselle yritykselle: tositteet, ALV, tilinpäätös, veroilmoitus ja vuokrakohteet. Se toimii kokonaan selaimessa – ei asennusta eikä pilvitiliä.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="tilari.html">Avaa Tilari</a>
+            <a class="btn btn-ghost" href="docs/">Lue käyttöohje</a>
+          </div>
+          <p class="hero-small">Luo uusi kirja tai avaa olemassa oleva <code>.kitsas</code>-tiedosto. Tiedostoa ei lähetetä minnekään.</p>
+          <a class="shot hero-shot" href="img/portfolio-fi.jpg">
+            <img src="img/portfolio-fi.jpg" alt="Tilarin vuokrakohdesalkku: tunnusluvut ja huomioitavat asiat" width="1440" height="900" fetchpriority="high" />
+          </a>
         </div>
+      </section>
 
-        <div class="highlights">
-          <h2>Miksi Tilari</h2>
-          <ul>
-            <li>
-              <strong>Kokeile heti:</strong>
-              <a href="tilari.html">yksi HTML-tiedosto</a> — käynnistyessä luot uuden kirjan.
-            </li>
-            <li><strong>Toimii kokonaan selaimessa</strong> — tai tavallisena verkkosovelluksena.</li>
-            <li>Raportit, joista pääsee klikkaamalla tositteeseen; <strong>muutosloki</strong> istunnossa.</li>
-            <li><strong>Tilinpäätös</strong> onnistuu. Arkistoa ei vielä ole.</li>
-            <li>Kirja sinun tiedostossasi tai omassa lokerossa (<strong>Supabase</strong> / <strong>Tilari-palvelin</strong>).</li>
+      <section class="band" id="features">
+        <div class="home-inner">
+          <h2>Mitä Tilarilla tehdään</h2>
+          <p class="band-sub">Arjen kirjaukset ja vuoden lopun työt samassa ohjelmassa.</p>
+          <ul class="features">
+          <li class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>
+            <h3>Kirjaukset ja raportit</h3>
+            <p>Menot, tulot, siirrot ja tiliotteet liitteineen. Taseesta ja tuloslaskelmasta pääsee klikkaamalla tilille ja tositteeseen.</p>
+          </li>
+          <li class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+            <h3>ALV ja tilinpäätös</h3>
+            <p>ALV-laskelma kausittain ja tilinpäätös vaihe vaiheelta. Ilmoitettu ALV-kausi lukitaan, ettei sitä muuteta vahingossa.</p>
+          </li>
+          <li class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+            <h3>Vuokrakohteet</h3>
+            <p>Asunnot kustannuspaikkoina: vuokrasuhteet, vakuudet, vesitasaukset, yhtiölainaosuudet, kassavirta ja tuotto – kaikki kirjanpidosta.</p>
+          </li>
+          <li class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17"/><path d="M12 9h8v11"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/><path d="M2 20h20"/></svg>
+            <h3>Yhtiö ja osingot</h3>
+            <p>Tilikausien asiakirjat ja lakisääteiset määräajat yhdellä sivulla. Osingot, osakkaat ja ennakonpidätys suoraan kirjanpidosta.</p>
+          </li>
+          <li class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2 2 4-4"/></svg>
+            <h3>Veroilmoitus 6B</h3>
+            <p>Luvut OmaVeroon ja Ilmoitin-tiedosto, jokainen luku jäljitettävissä tileille ja täsmäytetty sentilleen.</p>
+          </li>
+          <li class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <h3>Tiedot pysyvät sinulla</h3>
+            <p>Kirja on tiedosto koneellasi tai lokerossa, jonka itse hallitset: oma Supabase (salattu jo selaimessa) tai oma Tilari-palvelin.</p>
+          </li>
           </ul>
         </div>
+      </section>
 
-        <h2 id="lisaa">Mitä Tilari lisää</h2>
-        <p>
-          Tilari on täysi kirjanpito selaimessa, ei pelkkä katselin. Päivittäiseen käyttöön se
-          tuo asioita, joita työpöytäohjelmissa harvoin on samassa muodossa — ja jotka auttavat,
-          vaikka et olisi käyttänyt Kitsasta lainkaan.
-        </p>
-        <ul>
-          <li>
-            <strong>Selain ilman asennusta:</strong> yksi HTML-tiedosto, paikallinen palvelin tai
-            oma lokero. Voit kokeilla heti ja pitää kirjaa puhelimessa tai USB-tikulla.
-          </li>
-          <li>
-            <strong>Aikanavigointi:</strong> <strong>Kuukausi</strong> / <strong>Tilikausi</strong> /
-            <strong>Kaikki</strong> ja edellinen/seuraava raporteissa ja pääkirjassa. Kuukausi
-            kerrallaan on luonteva tapa katsoa, miltä kausi näyttää.
-          </li>
-          <li>
-            <strong>Raportit, joista pääsee perille:</strong> taseesta tilille ja tositteeseen,
-            plus kuukausikaaviot (liikevaihto, tulos, verot).
-          </li>
-          <li><strong>Juokseva saldo</strong> pääkirjassa — näet tilin kertymän rivi riviltä.</li>
-          <li><strong>Muutosloki</strong> istunnossa: mitä ehdit muuttaa ennen tallennusta.</li>
-          <li>
-            <strong>Tallenna kun haluat:</strong> työ voi pysyä selaimessa; Chromium voi myös
-            kirjoittaa suoraan avattuun tiedostoon.
-          </li>
-          <li>
-            Valinnainen lokero: <strong>oma Supabase</strong> (salaus selaimessa) tai
-            <strong>Tilari-palvelin</strong> — ei Tilarin pilveä.
-          </li>
-          <li>Linux-, Windows- ja macOS-paketit, jos haluat ohjelman omalle koneelle.</li>
-        </ul>
-        <p>
-          Jos tunnet jo Kitsaksen: nämä ovat asioita, joita työpöytä-Kitsaksessa ei ole samassa
-          muodossa. Työpöytä-Kitsas on edelleen viite ominaisuuksille, joita Tilarissa ei vielä
-          ole (yhdistys ja taloyhtiö, tilikartan muokkain, arkisto). Tässä versiossa sama
-          <code>.kitsas</code>-tiedosto käy molemmissa.
-        </p>
-
-        <h2 id="kenelle">Kenelle</h2>
-        <p>
-          Tilari on hyödyllinen <strong>kenelle tahansa</strong>, joka haluaa pitää suomalaista
-          kahdenkertaista kirjanpitoa itse: freelancer, toiminimi, pieni osakeyhtiö, tai
-          kirjanpitäjä joka haluaa selaimen eikä erillistä työpöytäohjelmaa. Et tarvitse
-          Kitsas-taustaa — uusi yrityskirja syntyy käynnistyessä.
-        </p>
-        <p>
-          <strong>Erityisen luontevaa</strong> se on, jos tunnet jo Kitsaksen: sama tiedosto,
-          samat kirjaussäännöt, selainkäyttöliittymä ja Tilarin omat näkymät (aika, klikkaukset
-          raporteista, muutosloki).
-        </p>
-        <p>
-          Tekijä on testannut Tilarin <strong>omassa käytössä</strong>: suomalainen
-          <strong>osakeyhtiö</strong> ja suhteellisen vähän tositteita (tyypillinen
-          kevytyrittäjä / freelancer). Suuria kirjoja, yhdistystä, asunto-osakeyhtiötä,
-          toiminimeä ja muita ALV-asetuksia ei ole testattu arjessa. Tiedosto
-          todennäköisesti aukeaa; toimintaa niissä ei ole taattu. Kerro, jos käytät Tilaria
-          toisenlaisessa kirjassa — se auttaa priorisoimaan.
-        </p>
-
-        <h2 id="tila">Mitä on ja mitä ei</h2>
-        <p>
-          Arjen kirjanpitoon riittää yleensä: avaa tai luo kirja, kirjaa meno / tulo / siirto,
-          liitä kuitti, katso raportit ja tee tilinpäätös. Alla tarkempi lista tästä versiosta.
-          Seuraavaa ei ole aikataulutettu — kerro tarpeesta
-          <a href="https://github.com/MTzukanov/tilari/discussions">GitHub Discussionsissa</a>.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Alue</th>
-              <th>Tila</th>
-              <th>Huomio</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Avaa olemassa oleva <code>.kitsas</code></td>
-              <td>Mukana</td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Luo <strong>uusi</strong> tyhjä kirja</td>
-              <td>Mukana</td>
-              <td>Käynnistyessä. Yritystilikartta: nimi, Y-tunnus, ensimmäinen tilikausi, ALV, harjoitus. Yhdistys ja taloyhtiö edelleen työpöytä-Kitsaksessa</td>
-            </tr>
-            <tr>
-              <td>Meno / tulo / siirto / muu</td>
-              <td>Mukana</td>
-              <td>Päivittäinen kirjaus</td>
-            </tr>
-            <tr>
-              <td>Tiliote</td>
-              <td>Osittain</td>
-              <td>Muokkaus ja rivin irrotus omaksi tositteeksi. Ei pankkiaineiston tuontia</td>
-            </tr>
-            <tr>
-              <td>Liitteet</td>
-              <td>Osittain</td>
-              <td>Lataus ja esikatselu. Ei OCR/tulkintaa, ei automaattista kutistusta</td>
-            </tr>
-            <tr>
-              <td>Tililuettelo</td>
-              <td>Ei vielä</td>
-              <td>Tilikartta luetaan tiedostosta; ei muokkainta</td>
-            </tr>
-            <tr>
-              <td>ALV</td>
-              <td>Osittain</td>
-              <td>HTML-ilmoitus; ei lähetystä OmaVeroon</td>
-            </tr>
-            <tr>
-              <td>Tilinpäätös</td>
-              <td>Mukana</td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Arkisto</td>
-              <td>Ei vielä</td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Laskutus / kierto / palkat</td>
-              <td>Ei vielä</td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h2 id="pyyda">Pyydä ominaisuuksia</h2>
-        <p>
-          Tilari kehittyy sen mukaan, mitä oikeasti käytetään. Jos kaipaat puuttuvaa toimintoa
-          (Kitsaksesta tuttua tai uutta ideaa), avaa keskustelu
-          <a href="https://github.com/MTzukanov/tilari/discussions">GitHub Discussionsissa</a>.
-          Et tarvitse Kitsas-taustaa: kerro, mitä arjen kirjanpito kaipaa.
-        </p>
-
-        <h2 id="muista">Muista</h2>
-        <ul>
-          <li>
-            Kirja on sinun tiedostosi. Tallenna. Tilarilla ei ole pilvikopiota puolestasi, ellei
-            lokero ole sinun.
-          </li>
-          <li>
-            Tallennettu <code>.kitsas</code>-tiedosto on tässä versiossa vaihdettavissa
-            työpöytä-Kitsaksen kanssa. Sulje työpöytä-Kitsas ennen kuin Tilarilla
-            kirjoitetaan samaan polkuun.
-          </li>
-          <li>
-            Vie Kitsas-työpöydälle kelpaava tiedosto Tilarin tallennuksella (liitteet kootaan
-            tiedostoon). Lokeron sisäinen työkopio voi olla “laiha” eikä aukea Kitsaksessa sellaisenaan.
-          </li>
-          <li>Tilarissa ei ole laskutusta eikä kiertoa tässä versiossa.</li>
-        </ul>
-
-        <h2 id="valitse">Valitse tapa</h2>
-        <p>
-          Kirja avataan aina selaimessa. Valitse, missä tiedosto asuu ja kuka sitä käyttää.
-        </p>
-        <div class="cards">
-          <a class="featured" href="tilari.html">
-            <strong>Yksi HTML</strong>
-            <span>Avaa tässä selaimessa, tai lataa USB:lle. Ei asennusta.</span>
+      <section class="band band-plain">
+        <div class="home-inner">
+        <section class="show">
+          <a class="shot" href="img/cashflow-fi.jpg">
+            <img src="img/cashflow-fi.jpg" alt="Kassavirtakaavio kaikista vuokrakohteista" width="1440" height="900" loading="lazy" decoding="async" />
           </a>
-          <a href="#paikallinen">
-            <strong>Omalla koneella</strong>
-            <span>Päivittäinen työ. Työkopio säilyy, lokero valinnainen.</span>
+          <div class="show-text">
+            <h3>Vuokrakohteet suoraan kirjanpidosta</h3>
+            <p>Jokaisen kohteen sijoitettu raha, takaisin saatu kassavirta ja yhtiölainaosuudet kuukausittain. Tilari huomauttaa puuttuvista vastikkeista, vanhentuneista isännöitsijäntodistuksista ja kohdistamattomista vastikeriveistä.</p>
+          </div>
+        </section>
+        <section class="show show-flip">
+          <a class="shot" href="img/company-fi.jpg">
+            <img src="img/company-fi.jpg" alt="Yhtiösivu: määräajat ja tilikausien asiakirjat" width="1440" height="900" loading="lazy" decoding="async" />
           </a>
-          <a href="#vpn">
-            <strong>VPN</strong>
-            <span>Muutama laite, ei julkista osoitetta.</span>
+          <div class="show-text">
+            <h3>Yhtiön määräajat näkyvissä</h3>
+            <p>Tilinpäätös, veroilmoitus, yhtiökokous ja ilmoitus PRH:lle: Tilari laskee määräajat tilikaudesta ja näyttää, mitkä asiakirjat puuttuvat. Asiakirjat ovat tavallisia tositteita, joten ne näkyvät myös Kitsaksessa.</p>
+          </div>
+        </section>
+        <section class="show">
+          <a class="shot" href="img/taxreturn-fi.jpg">
+            <img src="img/taxreturn-fi.jpg" alt="Veroilmoituksen tiedot ja tarkistettavat asiat" width="1440" height="900" loading="lazy" decoding="async" />
           </a>
-          <a class="featured" href="#supabase">
-            <strong>Supabase</strong>
-            <span>Oma pilvilokero ilman Tilari-palvelinta.</span>
+          <div class="show-text">
+            <h3>Veroilmoitus sentilleen</h3>
+            <p>Tilari kokoaa veroilmoituksen luvut kirjanpidosta ja kertoo, mitä pitää vielä tarkistaa ennen ilmoittamista. Avaa rivi, niin näet tilit luvun takana.</p>
+          </div>
+        </section>
+        <section class="show show-flip">
+          <a class="shot" href="img/balance-fi.jpg">
+            <img src="img/balance-fi.jpg" alt="Tase tilikaudelta" width="1440" height="900" loading="lazy" decoding="async" />
           </a>
-          <a class="featured" href="#server">
-            <strong>Tilari-palvelin</strong>
-            <span>Julkinen osoite, kirjat omalla palvelimella.</span>
-          </a>
-          <a href="#selaimet">
-            <strong>Selaimet</strong>
-            <span>Mitkä kirjoittavat suoraan samaan tiedostoon.</span>
-          </a>
-          <a href="#pilvi">
-            <strong>Dropbox / Drive</strong>
-            <span>Synkronoitu kansio tai Androidin avaa/tallenna.</span>
-          </a>
+          <div class="show-text">
+            <h3>Tuttu kirjanpito</h3>
+            <p>Tase, tuloslaskelma, pääkirja ja päiväkirja kuukausi, tilikausi tai koko historia kerrallaan. Rahat kokonaisina sentteinä ja kirjaussäännöt Kitsaksen avoimesta lähdekoodista.</p>
+          </div>
+        </section>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Tarkoitus</th>
-              <th>Käytä</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Kokeilu, USB-tikku, ei asennusta</td>
-              <td><a href="#html">Yksi HTML-tiedosto</a></td>
-            </tr>
-            <tr>
-              <td>Päivittäinen kirjanpito yhdellä koneella</td>
-              <td><a href="#paikallinen">Paikallinen palvelin ja selain</a></td>
-            </tr>
-            <tr>
-              <td>Sama lokero kotona, toimistossa tai puhelimessa, ei julkista sivua</td>
-              <td><a href="#vpn">Palvelin VPN-verkossa</a></td>
-            </tr>
-            <tr>
-              <td>Kirja omassa Supabase-projektissa</td>
-              <td><a href="#supabase">Supabase-lokero</a></td>
-            </tr>
-            <tr>
-              <td><code>.kitsas</code> Dropbox- tai Drive-kansiossa</td>
-              <td><a href="#pilvi">Synkronoitu kansio</a> (työpöytä: Chrome/Edge)</td>
-            </tr>
-            <tr>
-              <td>Julkinen osoite ja kirjautuminen portilla</td>
-              <td><a href="#server">Tilari-palvelin</a>; tämä ohje ei korvaa ylläpitäjän asennusta</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          Kaikissa tavoissa kirja avataan selaimessa. Oletus on <strong>Tässä selaimessa</strong>:
-          laskenta tapahtuu omalla laitteella. <strong>Palvelimella</strong> on tarjolla vain, kun
-          Tilari-palvelin on käynnissä (ei Supabase-lokerossa).
-        </p>
+      </section>
 
-        <h2 id="kasittely">Kaksi käsittelytapaa</h2>
-        <p>
-          Voit käyttää Tilaria <strong>tavallisena verkkosovelluksena</strong> (jokainen toiminto
-          on pyyntö palvelimelle) tai <strong>paikallisesti selaimessa</strong> ja tallentaa kun
-          haluat. Käyttöliittymä on aina selaimessa. Kun Tilari-<strong>palvelin</strong> (Node) on
-          yhteydessä, kirjaa avatessa kysytään:
-        </p>
-        <ul>
-          <li>
-            <strong>Tässä selaimessa</strong> (oletus) — asiakaspuoli: sqlite pyörii tässä
-            välilehdessä. Palvelin voi silti säilyttää tiedostoa lokerossa, mutta se ei avaa
-            tositteita.
-          </li>
-          <li>
-            <strong>Palvelimella</strong> — palvelinpuoli: sama laskenta ajetaan Node-prosessissa.
-            Joka klikkaus menee rajapintaan.
-          </li>
-        </ul>
-        <p>
-          Ilman Node-palvelinta (yksi HTML, tämä sivusto, Supabase-lokero) on vain
-          <strong>Tässä selaimessa</strong>. Lokero (missä tiedosto asuu) ei ole sama asia kuin
-          käsittelytapa: voit pitää kirjaa palvelimen lokerossa ja silti laskea sen selaimessa.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>Tässä selaimessa</th>
-              <th>Palvelimella</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Hyvä puoli</td>
-              <td>
-                Kirja tulkitaan vain tässä välilehdessä. Useampi välilehti tai henkilö voi avata
-                kirjoja (lokeron tallennus käyttää ETag-ristiriitoja). Toimii, kun tiedosto on jo
-                välilehdessä, vaikka verkko katkeaisi. Palvelimen uudelleenkäynnistys ei pyyhi
-                työkopiota. Sama kirja ei aukea kahteen välilehteen samassa selaimessa. Ladattu
-                kopio ei tallenna lokeron kirjaa: käytä <strong>Tallenna säilytykseen</strong>.
-              </td>
-              <td>
-                Raskas kirja ja heikko puhelin: sqlite siirtyy palvelimelle. Sama laskentasäännöstö
-                kuin selaimessa. Uudelleenavaaminen voi olla nopeampaa, kun prosessilla on jo istunto.
-              </td>
-            </tr>
-            <tr>
-              <td>Huono puoli</td>
-              <td>
-                Iso kirja heikossa laitteessa voi olla hidas. Koko kirja ladataan selaimeen.
-                Tallentamattomat muutokset ovat tässä välilehdessä, kunnes tallennat.
-              </td>
-              <td>
-                <strong>Yksi avoin kirja per palvelin.</strong> Toinen avaus korvaa ensimmäisen —
-                ei yhteiskäyttöä. Jokainen toimenpide tarvitsee verkon. Palvelimen restart tyhjää
-                istunnon. Palvelin <em>näkee</em> kirjanpidon. Ei toimi Supabase-lokerossa.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          Arjen kirjanpitoon ja jaettuun lokeroon: pidä <strong>Tässä selaimessa</strong>.
-          <strong>Palvelimella</strong> on yhdelle käyttäjälle, yksityiselle koneelle, kun kirja
-          on liian raskas laitteelle.
-        </p>
+      <section class="band" id="ways">
+        <div class="home-inner">
+          <h2>Kolme tapaa käyttää</h2>
+          <p class="band-sub">Ohjelma toimii aina selaimessa. Valitse, missä kirja asuu.</p>
+          <div class="ways">
+          <a class="way" href="docs/#html">
+            <strong>Selaimessa</strong>
+            <span>Avaa Tilari tästä osoitteesta. Työkopio säilyy selaimessa, ja Chromium-selaimet tallentavat suoraan avattuun tiedostoon.</span>
+            <em>Lue lisää →</em>
+          </a>
+          <a class="way" href="docs/#paikallinen">
+            <strong>Omalla koneella</strong>
+            <span>Tilari-palvelin ja selain samalla koneella, kotiverkossa tai VPN:ssä. Paketit Linuxille, Windowsille ja macOSille.</span>
+            <em>Lue lisää →</em>
+          </a>
+          <a class="way" href="docs/#supabase">
+            <strong>Omassa lokerossa</strong>
+            <span>Kirja omassa Supabase-säilössä, salattuna jo selaimessa, tai omalla Tilari-palvelimella.</span>
+            <em>Lue lisää →</em>
+          </a>
+          </div>
+        </div>
+      </section>
 
-        <h2 id="html">Yksi HTML-tiedosto</h2>
-        <p>
-          Sama ohjelma yhtenä tiedostona (noin 1,7&nbsp;Mt). Tällä sivustolla se on
-          <a href="tilari.html"><code>tilari.html</code></a> —
-          <a href="tilari.html">avaa se tästä</a>. Voit myös tallentaa tiedoston ja avata sen ilman
-          verkkoa.
-        </p>
-        <h3>Tässä osoitteessa (https)</h3>
-        <p>
-          Selain pitää sivua luotettavana: työkopio säilyy päivityksen yli, Chrome/Edge voi
-          tallentaa suoraan tiedostoon, ja valinnainen <strong>BYO</strong>-säilytys toimii, kun
-          yhdistät <a href="#supabase">oman Supabase-projektisi</a> tai Tilari-lokeron
-          <strong>omalla</strong> Tilari-palvelimella (CORS-sallittava tästä osoitteesta). Tilarin sivusto ei
-          säilytä kirjoja: tiedostoa ei lähetetä mihinkään palvelimeen, jota et itse anna.
-          Samassa osoitteessa ei ole Nodea, joten “Palvelimella”-käsittelyä ei ole.
-        </p>
-        <h3>Tiedosto koneella (USB, sähköposti)</h3>
-        <ol>
-          <li>Tallenna <a href="tilari.html"><code>tilari.html</code></a> ja avaa kaksoisklikkaamalla.</li>
-          <li>Valitse <strong>Avaa tiedosto…</strong> ja etsi <code>.kitsas</code>.</li>
-          <li>Tallenna <strong>Tallenna tiedostoksi…</strong> – selain lataa uuden tiedoston.</li>
-        </ol>
-        <p>
-          <code>file://</code>-osoitteessa työkopio ei yleensä säily sivun päivityksen yli, suora
-          ylikirjoitus epäonnistuu, eikä salausta (Supabase) voi luottaa. Sopii esittelyyn.
-          Varsinaiseen kirjanpitoon valitse <a href="#paikallinen">paikallinen asennus</a> tai avaa
-          <a href="tilari.html">https-versio</a>.
-        </p>
+      <section class="band band-plain" id="kitsas">
+        <div class="home-inner home-narrow">
+          <h2>Yhteensopiva Kitsaksen kanssa</h2>
+          <p>Tilari avaa ja tallentaa työpöytä-Kitsaksen <code>.kitsas</code>-tiedostoja. Tässä versiossa saman tiedoston voi avata vuorotellen kummassa tahansa. Tilari ei ole Kitsas Oy:n tuote, eikä Kitsas Oy tue sitä.</p>
+          <p>Tilari on rakennettu ja testattu pienen osakeyhtiön kirjanpidossa. Kaikkea ei vielä ole – laskutus, palkat ja arkisto puuttuvat. <a href="docs/#tila">Mitä on ja mitä ei</a> ·
+            <a href="https://github.com/MTzukanov/tilari/discussions">Ehdota ominaisuutta</a></p>
+        </div>
+      </section>
 
-        <h2 id="paikallinen">Palvelin ja selain omalla koneella</h2>
-        <p>
-          Tämä on suositeltu tapa yhdelle koneelle: Tilari-ohjelma (AppImage, <code>Tilari.exe</code>,
-          <code>Tilari.app</code> tai ylläpitäjän käynnistämä paikallinen palvelin) avaa selaimen
-          osoitteeseen <code>http://127.0.0.1:8000</code>.
-        </p>
-        <h3>Mitä etua on verrattuna pelkkään HTML-tiedostoon?</h3>
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>Yksi HTML</th>
-              <th>Palvelin omalla koneella</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Muutokset säilyvät sivun päivityksen yli</td>
-              <td>Ei</td>
-              <td>Kyllä (selaimen työkopio)</td>
-            </tr>
-            <tr>
-              <td>Tallenna suoraan avattuun tiedostoon</td>
-              <td>Harvoin</td>
-              <td>Kyllä Chrome/Edge-työpöydällä</td>
-            </tr>
-            <tr>
-              <td>Kirjat Tilari-lokerossa tällä koneella</td>
-              <td>Ei</td>
-              <td>Kyllä (<strong>Avaa omasta säilytyksestä…</strong>)</td>
-            </tr>
-            <tr>
-              <td>Raskas kirja: käsittely palvelimella</td>
-              <td>Ei</td>
-              <td>Kyllä, jos valitset <strong>Palvelimella</strong></td>
-            </tr>
-            <tr>
-              <td>Sama kirja puhelimesta samassa Wi-Fi-verkossa</td>
-              <td>Ei</td>
-              <td>Kyllä, jos palvelin kuuntelee lähiverkkoa</td>
-            </tr>
-            <tr>
-              <td>Asennus</td>
-              <td>Yksi tiedosto</td>
-              <td>Ohjelmapaketti</td>
-            </tr>
-          </tbody>
-        </table>
-        <h3>Näin käytät</h3>
-        <ol>
-          <li>Käynnistä Tilari. Selain aukeaa itsestään.</li>
-          <li>
-            Avaa kirja levyltä (<strong>Avaa tiedosto…</strong>) tai lokerosta
-            (<strong>Avaa omasta säilytyksestä…</strong>).
-          </li>
-          <li>
-            Chrome- tai Edge-työpöydällä <strong>Tallenna</strong> kirjoittaa samaan
-            <code>.kitsas</code>-tiedostoon, jos tiedosto on yhdistetty. Muissa selaimissa käytä
-            <strong>Tallenna tiedostoksi…</strong>.
-          </li>
-        </ol>
-        <p>
-          Sulje työpöytä-Kitsas ennen kuin avaat saman tiedoston Tilarissa. Kitsas pitää tiedostoa
-          lukittuna.
-        </p>
+      <section class="cta">
+        <div class="home-inner home-narrow">
+          <h2>Kokeile omalla kirjalla tai luo uusi</h2>
+          <p>Ei rekisteröitymistä. Kirja pysyy selaimessasi, kunnes tallennat sen.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="tilari.html">Avaa Tilari</a>
+            <a class="btn btn-ghost" href="https://github.com/MTzukanov/tilari">Lähdekoodi GitHubissa</a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        <h2 id="vpn">Palvelin ja selain VPN-verkossa</h2>
+    <footer class="home-foot">
+      <div class="home-inner">
         <p>
-          Sama ohjelma kuin omalla koneella, mutta se pyörii koneella, joka on VPN-verkossa
-          (Tailscale, WireGuard, yrityksen VPN). Muut VPN-laitteet avaavat selaimessa sen osoitteen,
-          esimerkiksi <code>http://100.x.x.x:8000</code>. Julkista verkkosivua ei tarvita.
+          © 2026 Tilari · Tekijä <a href="https://github.com/MTzukanov">Michael Tzukanov</a> ·
+          <a href="https://github.com/MTzukanov/tilari">GitHub</a> · Lisenssi: <a href="LICENSE">GPL-3</a> ·
+          <a href="THIRD_PARTY.md">Kolmannet osapuolet</a> · Ei Kitsas Oy:n tuote.
         </p>
-        <p>
-          Tilarissa ei ole käyttäjätunnuksia. <strong>Jokainen, joka pääsee osoitteeseen, näkee
-          lokeron kirjat ja voi tallentaa niihin.</strong> VPN-jäsenyys on käyttöoikeus. Älä jaa
-          osoitetta avoimeen Wi-Fi-verkkoon.
-        </p>
-        <h3>Ylläpitäjälle</h3>
-        <ol>
-          <li>Asenna Tilari aina päällä olevalle koneelle (NAS, kotipalvelin, työasema).</li>
-          <li>Liitä kone samaan VPN-verkkoon kuin käyttäjien laitteet.</li>
-          <li>
-            Käynnistä palvelin niin, että se kuuntelee VPN-osoitetta (lähiverkkoon sitominen, esim.
-            <code>--lan</code>, tulostaa <code>TILARI_LAN_URL=</code>).
-          </li>
-          <li>
-            Avaa osoite muilla laitteilla. Kirjat ovat tuon koneen lokerossa; tallenna
-            <strong>Tallenna säilytykseen</strong>.
-          </li>
-        </ol>
-        <p>
-          Jos kaksi ihmistä muokkaa samaa kirjaa yhtä aikaa, toinen tallennus voi estyä (“tiedosto
-          on muuttunut”). Tallenna silloin <strong>Tallenna säilytykseen nimellä…</strong> äläkä
-          ylikirjoita toisen työtä.
-        </p>
-        <p>
-          “Palvelimella”-käsittely pitää kirjan auki vain yhdelle käyttäjälle kerrallaan. Toimistossa
-          pidä oletus <strong>Tässä selaimessa</strong> ja jaa kirja lokeron kautta.
-        </p>
-
-        <h2 id="server">Tilari-palvelin</h2>
-        <p>
-          Tilari-palvelin on Node-prosessi, joka tarjoilee käyttöliittymän ja valinnaisen
-          <strong>lokeron</strong> kirjoille. Sama ohjelmisto toimii tällä koneella
-          (<code>127.0.0.1</code>), lähiverkossa/NAS:lla, VPN:llä tai julkisella VPS:llä — yhdistät
-          URL:lla. Käytä Tilaria tavallisena verkkosovelluksena tai käsittele kirjaa selaimessa ja
-          tallenna lokeroon. Julkinen osoite ja kirjautumisportti ovat valinnaisia ylläpidon
-          valintoja; tämä ohje ei korvaa asennusta.
-        </p>
-
-        <h2 id="selaimet">Mitkä selaimet tallentavat suoraan tiedostoon</h2>
-        <p>
-          <strong>Tallenna</strong> yläpalkissa yrittää kirjoittaa samaan tiedostoon, jonka avasit.
-          Se onnistuu vain osassa selaimia, ja vain kun sivu on <code>https://</code> tai
-          <code>localhost</code> (ei pelkkä HTML-tiedosto).
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Selain</th>
-              <th>Suoraan samaan tiedostoon</th>
-              <th>Käytännössä</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Chrome, Edge, Opera, Brave (Windows, macOS, Linux)</td>
-              <td>Kyllä</td>
-              <td>
-                <strong>Avaa tiedosto…</strong> yhdistää tiedoston.
-                <strong>Tallenna</strong> päivittää sen. Dropbox-kansio toimii, jos se on oikea
-                kansio levyllä.
-              </td>
-            </tr>
-            <tr>
-              <td>Firefox</td>
-              <td>Ei</td>
-              <td>Työkopio selaimessa säilyy. Levyllä käytä <strong>Tallenna tiedostoksi…</strong>.</td>
-            </tr>
-            <tr>
-              <td>Safari (Mac, iPhone, iPad)</td>
-              <td>Ei</td>
-              <td>Sama kuin Firefox: lataa kopio.</td>
-            </tr>
-            <tr>
-              <td>Chrome Androidissa</td>
-              <td>Ei luotettavasti</td>
-              <td>
-                Avaa Dropboxista tai Drivesta Androidin tiedostovalitsimella. Tallennus on kopio
-                (Lataukset tai “Tallenna sijaintiin”).
-              </td>
-            </tr>
-            <tr>
-              <td>iPhone / iPad, muut selaimet</td>
-              <td>Ei</td>
-              <td>Jaa tai Tallenna tiedostoksi. Lokero (VPN tai Supabase) on usein helpompi.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          Jos selain ei osaa kirjoittaa suoraan tiedostoon, käytä
-          <strong>Tallenna tiedostoksi…</strong>. <strong>Yhdistä alkuperäistiedostoon…</strong>
-          näkyy valikossa vain, kun selain tukee sitä ja kirja avattiin ilman kirjoitusoikeutta.
-        </p>
-        <p>
-          <strong>Kirjanpitotiedosto</strong>-valikossa on ensin <strong>Luo uusi kirja…</strong> ja
-          sitten ryhmät <strong>Avoin kirja</strong> (sulje tai hylkää muutokset),
-          <strong>Tämä laite</strong> (tiedostot tällä koneella) ja
-          <strong>Oma säilytys</strong> (oma Tilari-palvelin tai Supabase). Viimeksi avatut kirjat ovat sen
-          ryhmän alla, josta ne avattiin. Chromessa ja Edgessä tiedosto avautuu viimeisimmistä
-          suoraan (selain voi kysyä luvan); muissa selaimissa Tilari pyytää valitsemaan tiedoston
-          uudelleen.
-        </p>
-
-        <h2 id="supabase">Supabase lokerona</h2>
-        <p>
-          Voit pitää kirjat omassa Supabase-projektissa. Tilari-palvelinta ei tarvita: avaat Tilarin
-          staattiselta sivulta (tai paikallisesta asennuksesta) ja yhdistät lokeron selaimessa.
-          Laskenta pysyy <strong>Tässä selaimessa</strong>. Valintaa <strong>Palvelimella</strong> ei
-          ole.
-        </p>
-        <h3>Kertaluonteinen valmistelu (Supabase-konsoli)</h3>
-        <ol>
-          <li>Luo projekti osoitteessa supabase.com ja avaa <strong>Project Settings → API</strong>.</li>
-          <li>
-            Kopioi <strong>Project URL</strong> ja <strong>publishable</strong>-avain
-            (<code>sb_publishable_…</code>) tai vanha <strong>anon public</strong> -avain. Älä koskaan
-            liitä <code>service_role</code>- tai <code>sb_secret_…</code>-avainta Tilariin – ne
-            kuuluvat vain palvelimelle.
-          </li>
-          <li>
-            Luo Storageyn <strong>yksityinen</strong> bucket nimeltä <code>tilari</code> (ei public
-            CDN).
-          </li>
-          <li>
-            Storage-käytännöt (RLS) bucketille <code>tilari</code> (anon-rooli, select / insert /
-            update / delete). Polku <code>tilari/book1</code> rajaa avaimet etuliitteeseen
-            <code>book1/</code> — lisää silloin <code>name like 'book1/%'</code>.
-          </li>
-          <li>
-            Storage CORS: Tilarin https-osoite, menetelmät GET, POST, PUT, DELETE, otsikot
-            <code>authorization</code>, <code>apikey</code>, <code>content-type</code>,
-            <code>x-upsert</code>. Pelkkä <code>file://</code>-HTML ei toimi luotettavasti.
-          </li>
-        </ol>
-        <p>Esimerkki RLS-käytännöistä:</p>
-        <pre><code>create policy "tilari_locker_select"
-  on storage.objects for select to anon
-  using (bucket_id = 'tilari');
-create policy "tilari_locker_insert"
-  on storage.objects for insert to anon
-  with check (bucket_id = 'tilari');
-create policy "tilari_locker_update"
-  on storage.objects for update to anon
-  using (bucket_id = 'tilari');
-create policy "tilari_locker_delete"
-  on storage.objects for delete to anon
-  using (bucket_id = 'tilari');</code></pre>
-        <h3>Yhdistä Tilarissa</h3>
-        <ol>
-          <li><strong>Avaa omasta säilytyksestä…</strong> → <strong>Oma Supabase</strong> (BYO).</li>
-          <li>
-            Liitä Project URL, anon-avain, bucket (oletus <code>tilari</code>) ja
-            <strong>salaava avain</strong> (vähintään 8 merkkiä). Voit luoda avaimen
-            <strong>Luo</strong>-painikkeella – tallenna se muualle heti.
-          </li>
-          <li><strong>Yhdistä</strong>. Kirjat näkyvät listassa; tallenna säilytykseen kuten muutenkin.</li>
-        </ol>
-        <p>
-          Tiedostot salataan selaimessa ennen lähetystä. URL ja anon-avain avaavat bucketin;
-          salaava avain avaa tiedostot. Jos avain katoaa, kirjoja ei voi palauttaa. Tiedot ovat vain
-          tässä selainvälilehdessä; sulje välilehti, niin yhteys katkeaa.
-        </p>
-
-        <h2 id="pilvi">Dropbox-kansio ja Android (Drive / Dropbox)</h2>
-        <h3>Työpöytä: asennettu Dropbox tai Google Drive</h3>
-        <p>
-          Tilarilla ei ole Dropbox- tai Drive-kirjautumista. Käytä kansiota, jonka työpöytäsovellus
-          synkronoi levylle.
-        </p>
-        <ol>
-          <li>Asenna Dropbox tai Google Drive niin, että kirjanpito on oikea kansio koneella.</li>
-          <li>
-            Avaa kirja <strong>Chromella tai Edgellä</strong> tuosta kansiosta, jotta
-            <strong>Tallenna</strong> kirjoittaa samaan tiedostoon.
-          </li>
-          <li>Synkronointi vie uuden version muihin laitteisiin.</li>
-        </ol>
-        <p>
-          Firefox ja Safari lataavat kopion: siirrä se itse synkronoituun kansioon, muuten syntyy
-          rinnakkaisia tiedostoja. Älä pidä työpöytä-Kitsasta auki samaan tiedostoon. Jos kaksi
-          ihmistä tallentaa yhtä aikaa, pilvipalvelin pitää viimeisen version – Tilarin lokeron
-          ristiriitavaroitusta ei ole.
-        </p>
-        <h3>Android: avaa ja tallenna Dropboxista tai Drivesta</h3>
-        <p>
-          Puhelimessa ei ole samaa “kirjoita suoraan tiedostoon” -yhteyttä kuin Chrome-työpöydällä.
-        </p>
-        <ul>
-          <li>
-            <strong>Avaa:</strong> <strong>Avaa tiedosto…</strong> → Androidin
-            tiedostovalitsin → Dropbox, Google Drive tai Tiedostot. Tilari lukee tiedoston.
-          </li>
-          <li>
-            <strong>Tallenna:</strong> <strong>Tallenna tiedostoksi…</strong> vie kopion Lataukset-kansioon
-            tai selaimen sijaintivalintaan. Lataa se sieltä Driveen tai Dropboxiin, tai valitse
-            järjestelmän “Tallenna sijaintiin”, jos selain sen näyttää.
-          </li>
-        </ul>
-        <p>
-          Jos sama kirja kiertää puhelimen ja tietokoneen välillä jatkuvasti, VPN-lokero tai
-          Supabase on vähemmän virhealtis kuin Lataukset-kansio.
-        </p>
-      </main>
-
-      <footer class="foot">
-        <p>
-          © 2026 Tilari. Yhteensopiva Kitsas <code>.kitsas</code>-tiedostojen kanssa. Ei Kitsas Oy:n
-          tuote. Lisenssi: <a href="LICENSE">GPL-3</a>. Kirjastot:
-          <a href="THIRD_PARTY.md">THIRD_PARTY.md</a>. Kehittäjäohjeet (englanti): kansion
-          <code>docs/</code> Markdown-tiedostot.
-        </p>
-      </footer>
-    </div>
+      </div>
+    </footer>
+    <script>
+      // Old links to the guide (tilari.fi/#supabase) go to the guide's section.
+      if (location.hash.length > 1 && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) {
+        location.replace('docs/' + location.hash)
+      }
+    </script>
   </body>
 </html>
