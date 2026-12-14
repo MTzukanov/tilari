@@ -26,7 +26,8 @@ if (projects.length === 0) {
 
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: ['desktop.spec.ts', 'session-changes.http.spec.ts', 'open-attachments.locker.spec.ts'],
+  // site/: home-page screenshots (`npm run screenshots:site`), not tests.
+  testIgnore: ['desktop.spec.ts', 'session-changes.http.spec.ts', 'open-attachments.locker.spec.ts', 'site/**'],
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   // No CI retries: a 240s test × 3 attempts burned most of a 17m quota run.
