@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tilari – kirjanpito selaimessa</title>
+    <title>Tilari – käyttöohje</title>
     <meta
       name="description"
       content="Tilari on kirjanpito-ohjelma selaimessa. Sopii kenelle tahansa; Kitsas-tiedostot avautuvat tässä versiossa. Käyttötavat: yksi HTML, paikallinen palvelin, VPN, Supabase, Dropbox."
@@ -11,29 +11,29 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../styles.css" />
     <link rel="alternate" hreflang="fi" href="./" />
-    <link rel="alternate" hreflang="en" href="en/" />
-    <link rel="alternate" hreflang="sv" href="sv/" />
-    <link rel="alternate" hreflang="de" href="de/" />
+    <link rel="alternate" hreflang="en" href="../en/docs/" />
+    <link rel="alternate" hreflang="sv" href="../sv/docs/" />
+    <link rel="alternate" hreflang="de" href="../de/docs/" />
   </head>
   <body>
     <div class="wrap">
       <header class="mast">
-        <a class="brand" href="./">
-          <img src="favicon.svg" alt="" width="32" height="32" />
+        <a class="brand" href="../">
+          <img src="../favicon.svg" alt="" width="32" height="32" />
           <div>
             <strong>Tilari</strong>
             <span>Käyttöohje · kirjanpito selaimessa</span>
           </div>
         </a>
         <div class="mast-actions">
-          <a class="open-app" href="tilari.html">Avaa Tilari</a>
+          <a class="open-app" href="../tilari.html">Avaa Tilari</a>
           <nav class="lang" aria-label="Kieli">
             <a href="./" aria-current="page">Suomi</a>
-            <a href="en/">English</a>
-            <a href="sv/">Svenska</a>
-            <a href="de/">Deutsch</a>
+            <a href="../en/docs/">English</a>
+            <a href="../sv/docs/">Svenska</a>
+            <a href="../de/docs/">Deutsch</a>
           </nav>
         </div>
       </header>
@@ -41,8 +41,6 @@
       <nav class="toc" aria-label="Sisällys">
         <h2>Sisällys</h2>
         <ol>
-          <li><a href="#mita">Mitä Tilari on</a></li>
-          <li><a href="#lisaa">Mitä Tilari lisää</a></li>
           <li><a href="#kenelle">Kenelle</a></li>
           <li><a href="#tila">Mitä on ja mitä ei</a></li>
           <li><a href="#pyyda">Pyydä ominaisuuksia</a></li>
@@ -60,83 +58,15 @@
       </nav>
 
       <main>
-        <h1 id="mita">Mitä Tilari on</h1>
+        <h1 id="mita">Käyttöohje</h1>
         <p class="lead">
-          Tilari on kirjanpito-ohjelma, jota käytät selaimessa. Kirjaat menot, tulot ja siirrot,
-          liität kuitteja, selaat tasetta ja tuloslaskelmaa ja teet tilinpäätöksen. Kirjanpito
-          elää tiedostossa tai lokerossa, jonka <strong>sinä</strong> hallitset — ei Tilarin
-          pilvitilillä.
+          Tämä ohje kertoo, miten Tilaria käytetään: missä kirja asuu, miten se tallennetaan ja mitä tässä versiossa on. Mitä Tilari on ja mitä se osaa, kerrotaan <a href="../">etusivulla</a>.
         </p>
-        <p>
-          Et tarvitse Kitsasta käyttääksesi Tilaria. Voit luoda uuden suomalaisen yrityskirjan
-          suoraan selaimessa ja pitää kirjaa siitä eteenpäin.
-        </p>
-        <p>
-          Jos käytät jo työpöytä-Kitsasta (avoimen lähdekoodin kirjanpito), tämä versio avaa ja
-          tallentaa saman <code>.kitsas</code>-tiedoston. Tiedoston voi avata vuorotellen
-          kummassa tahansa; myöhempi Tilari voi tästä poiketa. Tilari ei ole Kitsas Oy:n tuote,
-          eikä Kitsas Oy tue sitä.
-        </p>
-        <div class="note">
+        <div class="note" id="lisaa">
           <p>
-            Aloita kokeilemalla: <a href="tilari.html">avaa Tilari</a>, luo kirja, kirjaa tosite.
-            Alla on, mitä ohjelma tekee ja kenelle se sopii. Käyttötavat (HTML, oma kone, lokero)
-            ovat sivun loppupuolella.
+            Aloita kokeilemalla: <a href="../tilari.html">avaa Tilari</a>, luo kirja ja kirjaa tosite. Työ pysyy selaimessa, kunnes tallennat.
           </p>
         </div>
-
-        <div class="highlights">
-          <h2>Miksi Tilari</h2>
-          <ul>
-            <li>
-              <strong>Kokeile heti:</strong>
-              <a href="tilari.html">yksi HTML-tiedosto</a> — käynnistyessä luot uuden kirjan.
-            </li>
-            <li><strong>Toimii kokonaan selaimessa</strong> — tai tavallisena verkkosovelluksena.</li>
-            <li>Raportit, joista pääsee klikkaamalla tositteeseen; <strong>muutosloki</strong> istunnossa.</li>
-            <li><strong>Tilinpäätös</strong> onnistuu. Arkistoa ei vielä ole.</li>
-            <li>Kirja sinun tiedostossasi tai omassa lokerossa (<strong>Supabase</strong> / <strong>Tilari-palvelin</strong>).</li>
-          </ul>
-        </div>
-
-        <h2 id="lisaa">Mitä Tilari lisää</h2>
-        <p>
-          Tilari on täysi kirjanpito selaimessa, ei pelkkä katselin. Päivittäiseen käyttöön se
-          tuo asioita, joita työpöytäohjelmissa harvoin on samassa muodossa — ja jotka auttavat,
-          vaikka et olisi käyttänyt Kitsasta lainkaan.
-        </p>
-        <ul>
-          <li>
-            <strong>Selain ilman asennusta:</strong> yksi HTML-tiedosto, paikallinen palvelin tai
-            oma lokero. Voit kokeilla heti ja pitää kirjaa puhelimessa tai USB-tikulla.
-          </li>
-          <li>
-            <strong>Aikanavigointi:</strong> <strong>Kuukausi</strong> / <strong>Tilikausi</strong> /
-            <strong>Kaikki</strong> ja edellinen/seuraava raporteissa ja pääkirjassa. Kuukausi
-            kerrallaan on luonteva tapa katsoa, miltä kausi näyttää.
-          </li>
-          <li>
-            <strong>Raportit, joista pääsee perille:</strong> taseesta tilille ja tositteeseen,
-            plus kuukausikaaviot (liikevaihto, tulos, verot).
-          </li>
-          <li><strong>Juokseva saldo</strong> pääkirjassa — näet tilin kertymän rivi riviltä.</li>
-          <li><strong>Muutosloki</strong> istunnossa: mitä ehdit muuttaa ennen tallennusta.</li>
-          <li>
-            <strong>Tallenna kun haluat:</strong> työ voi pysyä selaimessa; Chromium voi myös
-            kirjoittaa suoraan avattuun tiedostoon.
-          </li>
-          <li>
-            Valinnainen lokero: <strong>oma Supabase</strong> (salaus selaimessa) tai
-            <strong>Tilari-palvelin</strong> — ei Tilarin pilveä.
-          </li>
-          <li>Linux-, Windows- ja macOS-paketit, jos haluat ohjelman omalle koneelle.</li>
-        </ul>
-        <p>
-          Jos tunnet jo Kitsaksen: nämä ovat asioita, joita työpöytä-Kitsaksessa ei ole samassa
-          muodossa. Työpöytä-Kitsas on edelleen viite ominaisuuksille, joita Tilarissa ei vielä
-          ole (yhdistys ja taloyhtiö, tilikartan muokkain, arkisto). Tässä versiossa sama
-          <code>.kitsas</code>-tiedosto käy molemmissa.
-        </p>
 
         <h2 id="kenelle">Kenelle</h2>
         <p>
@@ -216,6 +146,21 @@
               <td></td>
             </tr>
             <tr>
+              <td>Vuokrakohteet</td>
+              <td>Osittain</td>
+              <td>Tilarin oma lisä. Salkku ja kohdesivu: vuokrasuhteet, vakuudet, vesitasaukset, yhtiölainaosuudet ja kassavirta kirjanpidosta</td>
+            </tr>
+            <tr>
+              <td>Yhtiön asiakirjat ja määräajat</td>
+              <td>Osittain</td>
+              <td>Tilarin oma lisä. Tilikausien asiakirjat, lakisääteiset määräajat, osingot ja osakkaat</td>
+            </tr>
+            <tr>
+              <td>Veroilmoitus (6B)</td>
+              <td>Osittain</td>
+              <td>Tilarin oma lisä. Luvut OmaVeroon ja Ilmoitin-tiedosto, täsmäytetty sentilleen. Harvinaisemmat kohdat käsin OmaVerossa</td>
+            </tr>
+            <tr>
               <td>Arkisto</td>
               <td>Ei vielä</td>
               <td></td>
@@ -259,7 +204,7 @@
           Kirja avataan aina selaimessa. Valitse, missä tiedosto asuu ja kuka sitä käyttää.
         </p>
         <div class="cards">
-          <a class="featured" href="tilari.html">
+          <a class="featured" href="../tilari.html">
             <strong>Yksi HTML</strong>
             <span>Avaa tässä selaimessa, tai lataa USB:lle. Ei asennusta.</span>
           </a>
@@ -397,8 +342,8 @@
         <h2 id="html">Yksi HTML-tiedosto</h2>
         <p>
           Sama ohjelma yhtenä tiedostona (noin 1,7&nbsp;Mt). Tällä sivustolla se on
-          <a href="tilari.html"><code>tilari.html</code></a> —
-          <a href="tilari.html">avaa se tästä</a>. Voit myös tallentaa tiedoston ja avata sen ilman
+          <a href="../tilari.html"><code>tilari.html</code></a> —
+          <a href="../tilari.html">avaa se tästä</a>. Voit myös tallentaa tiedoston ja avata sen ilman
           verkkoa.
         </p>
         <h3>Tässä osoitteessa (https)</h3>
@@ -412,7 +357,7 @@
         </p>
         <h3>Tiedosto koneella (USB, sähköposti)</h3>
         <ol>
-          <li>Tallenna <a href="tilari.html"><code>tilari.html</code></a> ja avaa kaksoisklikkaamalla.</li>
+          <li>Tallenna <a href="../tilari.html"><code>tilari.html</code></a> ja avaa kaksoisklikkaamalla.</li>
           <li>Valitse <strong>Avaa tiedosto…</strong> ja etsi <code>.kitsas</code>.</li>
           <li>Tallenna <strong>Tallenna tiedostoksi…</strong> – selain lataa uuden tiedoston.</li>
         </ol>
@@ -420,7 +365,7 @@
           <code>file://</code>-osoitteessa työkopio ei yleensä säily sivun päivityksen yli, suora
           ylikirjoitus epäonnistuu, eikä salausta (Supabase) voi luottaa. Sopii esittelyyn.
           Varsinaiseen kirjanpitoon valitse <a href="#paikallinen">paikallinen asennus</a> tai avaa
-          <a href="tilari.html">https-versio</a>.
+          <a href="../tilari.html">https-versio</a>.
         </p>
 
         <h2 id="paikallinen">Palvelin ja selain omalla koneella</h2>
@@ -701,9 +646,9 @@ create policy "tilari_locker_delete"
       <footer class="foot">
         <p>
           © 2026 Tilari. Yhteensopiva Kitsas <code>.kitsas</code>-tiedostojen kanssa. Ei Kitsas Oy:n
-          tuote. Lisenssi: <a href="LICENSE">GPL-3</a>. Kirjastot:
-          <a href="THIRD_PARTY.md">THIRD_PARTY.md</a>. Kehittäjäohjeet (englanti): kansion
-          <code>docs/</code> Markdown-tiedostot.
+          tuote. Lisenssi: <a href="../LICENSE">GPL-3</a>. Kirjastot:
+          <a href="../THIRD_PARTY.md">THIRD_PARTY.md</a>. Kehittäjäohjeet (englanti): <a href="https://github.com/MTzukanov/tilari/tree/main/docs">GitHub</a>. Tekijä:
+          <a href="https://github.com/MTzukanov">Michael Tzukanov</a>.
         </p>
       </footer>
     </div>

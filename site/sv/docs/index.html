@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tilari – bokföring i webbläsaren</title>
+    <title>Tilari – användarguide</title>
     <meta
       name="description"
       content="Tilari är bokföring i webbläsaren. Användbart för vem som helst; Kitsas-filer öppnas i den här versionen. Arbetssätt: en HTML-fil, lokal server, VPN, Supabase, Dropbox."
@@ -11,29 +11,29 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../../styles.css" />
     <link rel="alternate" hreflang="sv" href="./" />
-    <link rel="alternate" hreflang="fi" href="../" />
-    <link rel="alternate" hreflang="en" href="../en/" />
-    <link rel="alternate" hreflang="de" href="../de/" />
+    <link rel="alternate" hreflang="fi" href="../../docs/" />
+    <link rel="alternate" hreflang="en" href="../../en/docs/" />
+    <link rel="alternate" hreflang="de" href="../../de/docs/" />
   </head>
   <body>
     <div class="wrap">
       <header class="mast">
-        <a class="brand" href="./">
-          <img src="../favicon.svg" alt="" width="32" height="32" />
+        <a class="brand" href="../">
+          <img src="../../favicon.svg" alt="" width="32" height="32" />
           <div>
             <strong>Tilari</strong>
             <span>Användarguide · bokföring i webbläsaren</span>
           </div>
         </a>
         <div class="mast-actions">
-          <a class="open-app" href="../tilari.html">Öppna Tilari</a>
+          <a class="open-app" href="../../tilari.html">Öppna Tilari</a>
           <nav class="lang" aria-label="Språk">
-            <a href="../">Suomi</a>
-            <a href="../en/">English</a>
+            <a href="../../docs/">Suomi</a>
+            <a href="../../en/docs/">English</a>
             <a href="./" aria-current="page">Svenska</a>
-            <a href="../de/">Deutsch</a>
+            <a href="../../de/docs/">Deutsch</a>
           </nav>
         </div>
       </header>
@@ -41,8 +41,6 @@
       <nav class="toc" aria-label="Innehåll">
         <h2>Innehåll</h2>
         <ol>
-          <li><a href="#what">Vad Tilari är</a></li>
-          <li><a href="#adds">Vad Tilari lägger till</a></li>
           <li><a href="#audience">För vem</a></li>
           <li><a href="#status">Vad som ingår och vad som inte gör det</a></li>
           <li><a href="#request">Be om funktioner</a></li>
@@ -60,83 +58,15 @@
       </nav>
 
       <main>
-        <h1 id="what">Vad Tilari är</h1>
+        <h1 id="what">Användarguide</h1>
         <p class="lead">
-          Tilari är ett bokföringsprogram som du använder i webbläsaren. Du bokför utgifter,
-          inkomster och överföringar, bifogar kvitton, bläddrar i balans- och resultaträkning
-          och gör bokslut. Bokföringen lever i en fil eller ett skåp som <strong>du</strong>
-          styr — inte på ett Tilari-molnkonto.
+          Den här guiden berättar hur du använder Tilari: var boken finns, hur den sparas och vad den här versionen kan och inte kan. Vad Tilari är och vad det gör står på <a href="../">startsidan</a>.
         </p>
-        <p>
-          Du behöver inte Kitsas för att använda Tilari. Du kan skapa en ny finsk företagsbok
-          i webbläsaren och föra böckerna därifrån.
-        </p>
-        <p>
-          Om du redan använder skrivbords-Kitsas (bokföring med öppen källkod) öppnar och
-          sparar den här versionen samma <code>.kitsas</code>-fil. Filen kan växlas mellan de
-          två; en senare Tilari kan avvika från det. Tilari är inte en produkt från Kitsas Oy,
-          och Kitsas Oy stöder den inte.
-        </p>
-        <div class="note">
+        <div class="note" id="adds">
           <p>
-            Börja med att prova: <a href="../tilari.html">öppna Tilari</a>, skapa en bok, boka
-            ett verifikat. Nedan står vad programmet gör och för vem. Arbetssätten (HTML, den
-            här datorn, ett skåp) kommer senare på sidan.
+            Börja med att prova: <a href="../../tilari.html">öppna Tilari</a>, skapa en bok och boka ett verifikat. Arbetet stannar i webbläsaren tills du sparar.
           </p>
         </div>
-
-        <div class="highlights">
-          <h2>Varför Tilari</h2>
-          <ul>
-            <li>
-              <strong>Prova nu:</strong>
-              <a href="../tilari.html">en HTML-fil</a> — vid start skapar du en ny bok.
-            </li>
-            <li><strong>Fungerar helt i webbläsaren</strong> — eller som en vanlig webbapp.</li>
-            <li>Rapporter du kan klicka dig fram till ett verifikat i; <strong>ändringslogg</strong> i sessionen.</li>
-            <li><strong>Bokslut</strong> går att göra. Arkiv finns inte ännu.</li>
-            <li>Boken i din fil eller ditt eget skåp (<strong>Supabase</strong> / <strong>Tilari-server</strong>).</li>
-          </ul>
-        </div>
-
-        <h2 id="adds">Vad Tilari lägger till</h2>
-        <p>
-          Tilari är full bokföring i webbläsaren, inte bara en visare. I vardagsarbetet ger den
-          saker som skrivbordsprogram sällan samlar på samma ställe — till nytta även om du
-          aldrig har använt Kitsas.
-        </p>
-        <ul>
-          <li>
-            <strong>Webbläsare utan installation:</strong> en HTML-fil, en lokal server eller
-            ett eget skåp. Prova nu; för böckerna i telefonen eller på ett USB-minne.
-          </li>
-          <li>
-            <strong>Tidsnavigering:</strong> <strong>Månad</strong> / <strong>Räkenskapsår</strong> /
-            <strong>Alla</strong> och föregående/nästa på rapporter och huvudbok. En månad i
-            taget är ett naturligt sätt att se hur perioden ser ut.
-          </li>
-          <li>
-            <strong>Rapporter du kan följa:</strong> balansräkning → konto → verifikat, plus
-            månadsdiagram (omsättning, resultat, skatt).
-          </li>
-          <li><strong>Löpande saldo</strong> i huvudboken — kontots ackumulering rad för rad.</li>
-          <li><strong>Ändringslogg</strong> i sessionen: vad du hunnit ändra före sparandet.</li>
-          <li>
-            <strong>Spara när du vill:</strong> arbetet kan stanna i fliken; Chromium kan också
-            skriva den fil du öppnade.
-          </li>
-          <li>
-            Valfritt skåp: <strong>din Supabase</strong> (krypterat i webbläsaren) eller
-            <strong>Tilari-server</strong> — inte Tilaris moln.
-          </li>
-          <li>Linux-, Windows- och macOS-paket om du vill ha programmet på den här datorn.</li>
-        </ul>
-        <p>
-          Om du redan känner Kitsas: det här är saker som skrivbords-Kitsas inte visar på samma
-          sätt. Skrivbords-Kitsas är fortfarande referensen för det Tilari inte har kopierat än
-          (förening och bostadsaktiebolag, kontoplansredigerare, arkiv). I den här versionen
-          fungerar samma <code>.kitsas</code>-fil i båda.
-        </p>
 
         <h2 id="audience">För vem</h2>
         <p>
@@ -215,6 +145,21 @@
               <td></td>
             </tr>
             <tr>
+              <td>Hyresobjekt</td>
+              <td>Delvis</td>
+              <td>Ett tillägg i Tilari. Portfölj och objektsidor: hyresavtal, depositioner, vattenavräkningar, andelar av bolagslån och kassaflöde, allt ur bokföringen</td>
+            </tr>
+            <tr>
+              <td>Bolagets handlingar och tidsfrister</td>
+              <td>Delvis</td>
+              <td>Ett tillägg i Tilari. Handlingar per räkenskapsperiod, lagstadgade tidsfrister, dividender och delägare</td>
+            </tr>
+            <tr>
+              <td>Skattedeklaration (6B)</td>
+              <td>Delvis</td>
+              <td>Ett tillägg i Tilari. Siffror för OmaVero och en Ilmoitin-fil, avstämda på centen. Ovanligare delar fylls i för hand i OmaVero</td>
+            </tr>
+            <tr>
               <td>Arkiv</td>
               <td>Inte ännu</td>
               <td></td>
@@ -257,7 +202,7 @@
           Boken öppnas alltid i webbläsaren. Välj var filen ska ligga och vem som använder den.
         </p>
         <div class="cards">
-          <a class="featured" href="../tilari.html">
+          <a class="featured" href="../../tilari.html">
             <strong>En HTML-fil</strong>
             <span>Öppna i den här webbläsaren, eller ladda ner till USB. Ingen installation.</span>
           </a>
@@ -395,8 +340,8 @@
         <h2 id="html">En HTML-fil</h2>
         <p>
           Samma program som en enda fil (cirka 1,7&nbsp;MB). På den här sajten är den
-          <a href="../tilari.html"><code>tilari.html</code></a> —
-          <a href="../tilari.html">öppna den här</a>. Du kan också spara filen och öppna den offline.
+          <a href="../../tilari.html"><code>tilari.html</code></a> —
+          <a href="../../tilari.html">öppna den här</a>. Du kan också spara filen och öppna den offline.
         </p>
         <h3>På den här URL:en (https)</h3>
         <p>
@@ -409,7 +354,7 @@
         </p>
         <h3>En fil på disken (USB, e-post)</h3>
         <ol>
-          <li>Spara <a href="../tilari.html"><code>tilari.html</code></a> och dubbelklicka på den.</li>
+          <li>Spara <a href="../../tilari.html"><code>tilari.html</code></a> och dubbelklicka på den.</li>
           <li>Välj <strong>Öppna fil…</strong> och peka ut en <code>.kitsas</code>.</li>
           <li>Spara med <strong>Spara som fil…</strong> — webbläsaren laddar ner en ny fil.</li>
         </ol>
@@ -417,7 +362,7 @@
           På <code>file://</code> dör arbetskopian vanligtvis vid omladdning, överskrivning på plats
           misslyckas, och du bör inte lita på kryptering (Supabase). Bra för en demo. För riktiga
           böcker använd <a href="#local">lokal installation</a> eller
-          <a href="../tilari.html">https-kopian</a>.
+          <a href="../../tilari.html">https-kopian</a>.
         </p>
 
         <h2 id="local">Server och klient på den här datorn</h2>
@@ -697,9 +642,9 @@ create policy "tilari_locker_delete"
       <footer class="foot">
         <p>
           © 2026 Tilari. Kompatibel med Kitsas <code>.kitsas</code>-filer. Inte en produkt från
-          Kitsas Oy. Licens: <a href="../LICENSE">GPL-3</a>. Bibliotek:
-          <a href="../THIRD_PARTY.md">THIRD_PARTY.md</a>. Utvecklardokumentation (engelsk Markdown)
-          finns i mappen <code>docs/</code>.
+          Kitsas Oy. Licens: <a href="../../LICENSE">GPL-3</a>. Bibliotek:
+          <a href="../../THIRD_PARTY.md">THIRD_PARTY.md</a>. Utvecklardokumentation (engelska): <a href="https://github.com/MTzukanov/tilari/tree/main/docs">GitHub</a>. Byggd av
+          <a href="https://github.com/MTzukanov">Michael Tzukanov</a>.
         </p>
       </footer>
     </div>

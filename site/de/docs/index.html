@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tilari – Buchhaltung im Browser</title>
+    <title>Tilari – Benutzerhandbuch</title>
     <meta
       name="description"
       content="Tilari ist Buchhaltung im Browser. Nützlich für alle; Kitsas-Dateien öffnen in dieser Version. Arbeitsweisen: eine HTML-Datei, lokaler Server, VPN, Supabase, Dropbox."
@@ -11,28 +11,28 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../../styles.css" />
     <link rel="alternate" hreflang="de" href="./" />
-    <link rel="alternate" hreflang="fi" href="../" />
-    <link rel="alternate" hreflang="en" href="../en/" />
-    <link rel="alternate" hreflang="sv" href="../sv/" />
+    <link rel="alternate" hreflang="fi" href="../../docs/" />
+    <link rel="alternate" hreflang="en" href="../../en/docs/" />
+    <link rel="alternate" hreflang="sv" href="../../sv/docs/" />
   </head>
   <body>
     <div class="wrap">
       <header class="mast">
-        <a class="brand" href="./">
-          <img src="../favicon.svg" alt="" width="32" height="32" />
+        <a class="brand" href="../">
+          <img src="../../favicon.svg" alt="" width="32" height="32" />
           <div>
             <strong>Tilari</strong>
             <span>Benutzerhandbuch · Buchhaltung im Browser</span>
           </div>
         </a>
         <div class="mast-actions">
-          <a class="open-app" href="../tilari.html">Tilari öffnen</a>
+          <a class="open-app" href="../../tilari.html">Tilari öffnen</a>
           <nav class="lang" aria-label="Sprache">
-            <a href="../">Suomi</a>
-            <a href="../en/">English</a>
-            <a href="../sv/">Svenska</a>
+            <a href="../../docs/">Suomi</a>
+            <a href="../../en/docs/">English</a>
+            <a href="../../sv/docs/">Svenska</a>
             <a href="./" aria-current="page">Deutsch</a>
           </nav>
         </div>
@@ -41,8 +41,6 @@
       <nav class="toc" aria-label="Inhalt">
         <h2>Inhalt</h2>
         <ol>
-          <li><a href="#what">Was Tilari ist</a></li>
-          <li><a href="#adds">Was Tilari hinzufügt</a></li>
           <li><a href="#audience">Für wen</a></li>
           <li><a href="#status">Was enthalten ist und was nicht</a></li>
           <li><a href="#request">Funktionen anfragen</a></li>
@@ -60,85 +58,15 @@
       </nav>
 
       <main>
-        <h1 id="what">Was Tilari ist</h1>
+        <h1 id="what">Benutzerhandbuch</h1>
         <p class="lead">
-          Tilari ist ein Buchhaltungsprogramm, das Sie im Browser nutzen. Sie buchen Ausgaben,
-          Einnahmen und Umbuchungen, hängen Belege an, blättern in Bilanz und
-          Gewinn- und Verlustrechnung und machen den Jahresabschluss. Die Bücher leben in einer
-          Datei oder einem Schließfach, das <strong>Sie</strong> steuern — nicht in einem
-          Tilari-Cloud-Konto.
+          Dieses Handbuch erklärt, wie Sie Tilari nutzen: wo das Buch liegt, wie es gespeichert wird und was diese Version kann und was nicht. Was Tilari ist und was es kann, steht auf der <a href="../">Startseite</a>.
         </p>
-        <p>
-          Sie brauchen Kitsas nicht, um Tilari zu nutzen. Sie können im Browser ein neues
-          finnisches Unternehmensbuch anlegen und die Bücher von dort führen.
-        </p>
-        <p>
-          Wenn Sie bereits Desktop-Kitsas nutzen (Buchhaltung mit offenem Quellcode), öffnet und
-          speichert diese Version dieselbe <code>.kitsas</code>-Datei. Die Datei kann zwischen
-          beiden wechseln; eine spätere Tilari kann davon abweichen. Tilari ist kein Produkt von
-          Kitsas Oy, und Kitsas Oy unterstützt es nicht.
-        </p>
-        <div class="note">
+        <div class="note" id="adds">
           <p>
-            Fangen Sie mit einem Versuch an: <a href="../tilari.html">Tilari öffnen</a>, Buch
-            anlegen, Beleg buchen. Darunter steht, was das Programm tut und für wen. Die
-            Arbeitsweisen (HTML, dieser Rechner, ein Schließfach) kommen weiter unten auf der
-            Seite.
+            Fangen Sie mit einem Versuch an: <a href="../../tilari.html">Tilari öffnen</a>, ein Buch anlegen und einen Beleg buchen. Ihre Arbeit bleibt im Browser, bis Sie speichern.
           </p>
         </div>
-
-        <div class="highlights">
-          <h2>Warum Tilari</h2>
-          <ul>
-            <li>
-              <strong>Jetzt ausprobieren:</strong>
-              <a href="../tilari.html">eine HTML-Datei</a> — beim Start legen Sie ein neues Buch an.
-            </li>
-            <li><strong>Vollständig im Browser</strong> — oder als normale Web-App.</li>
-            <li>Berichte, in denen Sie zum Beleg durchklicken; <strong>Änderungsprotokoll</strong> in der Sitzung.</li>
-            <li><strong>Jahresabschluss</strong> ist möglich. Archiv gibt es noch nicht.</li>
-            <li>Das Buch in Ihrer Datei oder Ihrem eigenen Schließfach (<strong>Supabase</strong> / <strong>Tilari-Server</strong>).</li>
-          </ul>
-        </div>
-
-        <h2 id="adds">Was Tilari hinzufügt</h2>
-        <p>
-          Tilari ist volle Buchhaltung im Browser, kein reiner Betrachter. Für die Alltagsarbeit
-          bringt es Dinge, die Desktop-Programme selten an derselben Stelle bündeln — nützlich
-          auch, wenn Sie Kitsas nie genutzt haben.
-        </p>
-        <ul>
-          <li>
-            <strong>Browser ohne Installation:</strong> eine HTML-Datei, ein lokaler Server oder
-            ein eigenes Schließfach. Jetzt ausprobieren; Bücher am Telefon oder auf einem USB-Stick führen.
-          </li>
-          <li>
-            <strong>Zeitnavigation:</strong> <strong>Monat</strong> / <strong>Geschäftsjahr</strong> /
-            <strong>Alle</strong> und vor/zurück in Berichten und Hauptbuch. Ein Monat nach dem
-            anderen ist ein natürlicher Blick auf die Periode.
-          </li>
-          <li>
-            <strong>Berichte, denen Sie folgen können:</strong> Bilanz → Konto → Beleg, plus
-            Monatsdiagramme (Umsatz, Ergebnis, Steuer).
-          </li>
-          <li><strong>Laufender Saldo</strong> im Hauptbuch — die Kontosumme Zeile für Zeile.</li>
-          <li><strong>Änderungsprotokoll</strong> in der Sitzung: was Sie vor dem Speichern geändert haben.</li>
-          <li>
-            <strong>Speichern, wenn Sie wollen:</strong> die Arbeit kann im Tab bleiben; Chromium
-            kann auch die geöffnete Datei schreiben.
-          </li>
-          <li>
-            Optionales Schließfach: <strong>Ihr Supabase</strong> (im Browser verschlüsselt) oder
-            <strong>Tilari-Server</strong> — keine Tilari-Cloud.
-          </li>
-          <li>Linux-, Windows- und macOS-Pakete, wenn Sie das Programm auf diesem Rechner wollen.</li>
-        </ul>
-        <p>
-          Wenn Sie Kitsas schon kennen: das sind Dinge, die Desktop-Kitsas nicht in derselben
-          Form zeigt. Desktop-Kitsas bleibt die Referenz für das, was Tilari noch nicht kopiert
-          hat (Verein und Wohnungsaktiengesellschaft, Kontenplan-Editor, Archiv). In dieser
-          Version funktioniert dieselbe <code>.kitsas</code>-Datei in beiden.
-        </p>
 
         <h2 id="audience">Für wen</h2>
         <p>
@@ -219,6 +147,21 @@
               <td></td>
             </tr>
             <tr>
+              <td>Mietobjekte</td>
+              <td>Teilweise</td>
+              <td>Eine Ergänzung von Tilari. Portfolio- und Objektseiten: Mietverträge, Kautionen, Wasserabrechnungen, Anteile an Darlehen der Wohnungsgesellschaft und Cashflow, alles aus der Buchhaltung</td>
+            </tr>
+            <tr>
+              <td>Unterlagen und Fristen der Gesellschaft</td>
+              <td>Teilweise</td>
+              <td>Eine Ergänzung von Tilari. Unterlagen je Geschäftsjahr, gesetzliche Fristen, Dividenden und Gesellschafter</td>
+            </tr>
+            <tr>
+              <td>Jährliche Steuererklärung (6B)</td>
+              <td>Teilweise</td>
+              <td>Eine Ergänzung von Tilari. Zahlen für OmaVero und eine Ilmoitin-Datei, auf den Cent abgestimmt. Seltenere Abschnitte von Hand in OmaVero</td>
+            </tr>
+            <tr>
               <td>Archiv</td>
               <td>Noch nicht</td>
               <td></td>
@@ -261,7 +204,7 @@
           Das Buch öffnet sich immer im Browser. Wählen Sie, wo die Datei liegt und wer sie nutzt.
         </p>
         <div class="cards">
-          <a class="featured" href="../tilari.html">
+          <a class="featured" href="../../tilari.html">
             <strong>Eine HTML-Datei</strong>
             <span>In diesem Browser öffnen oder auf USB laden. Keine Installation.</span>
           </a>
@@ -404,8 +347,8 @@
         <h2 id="html">Eine HTML-Datei</h2>
         <p>
           Dasselbe Programm als eine Datei (etwa 1,7&nbsp;MB). Auf dieser Site ist sie
-          <a href="../tilari.html"><code>tilari.html</code></a> —
-          <a href="../tilari.html">hier öffnen</a>. Sie können die Datei auch speichern und offline öffnen.
+          <a href="../../tilari.html"><code>tilari.html</code></a> —
+          <a href="../../tilari.html">hier öffnen</a>. Sie können die Datei auch speichern und offline öffnen.
         </p>
         <h3>Unter dieser URL (https)</h3>
         <p>
@@ -419,7 +362,7 @@
         </p>
         <h3>Eine Datei auf dem Datenträger (USB, E-Mail)</h3>
         <ol>
-          <li>Speichern Sie <a href="../tilari.html"><code>tilari.html</code></a> und doppelklicken Sie sie.</li>
+          <li>Speichern Sie <a href="../../tilari.html"><code>tilari.html</code></a> und doppelklicken Sie sie.</li>
           <li>Wählen Sie <strong>Datei öffnen…</strong> und eine <code>.kitsas</code>.</li>
           <li>Speichern mit <strong>Als Datei speichern…</strong> — der Browser lädt eine neue Datei herunter.</li>
         </ol>
@@ -428,7 +371,7 @@
           Ort und Stelle schlägt fehl, und Sie sollten der Verschlüsselung (Supabase) nicht
           vertrauen. Gut für eine Demo. Für echte Bücher nutzen Sie die
           <a href="#local">lokale Installation</a> oder die
-          <a href="../tilari.html">https-Kopie</a>.
+          <a href="../../tilari.html">https-Kopie</a>.
         </p>
 
         <h2 id="local">Server und Client auf diesem Rechner</h2>
@@ -712,9 +655,9 @@ create policy "tilari_locker_delete"
       <footer class="foot">
         <p>
           © 2026 Tilari. Kompatibel mit Kitsas-<code>.kitsas</code>-Dateien. Kein Produkt von
-          Kitsas Oy. Lizenz: <a href="../LICENSE">GPL-3</a>. Bibliotheken:
-          <a href="../THIRD_PARTY.md">THIRD_PARTY.md</a>. Entwicklerdokumentation (englisches
-          Markdown) liegt im Ordner <code>docs/</code>.
+          Kitsas Oy. Lizenz: <a href="../../LICENSE">GPL-3</a>. Bibliotheken:
+          <a href="../../THIRD_PARTY.md">THIRD_PARTY.md</a>. Entwicklerdokumentation (Englisch): <a href="https://github.com/MTzukanov/tilari/tree/main/docs">GitHub</a>. Entwickelt von
+          <a href="https://github.com/MTzukanov">Michael Tzukanov</a>.
         </p>
       </footer>
     </div>
