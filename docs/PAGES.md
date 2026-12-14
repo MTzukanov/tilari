@@ -22,10 +22,14 @@ rules sit under `body.home`). No framework, no external fonts or scripts.
 exist. Each home page ends with a few lines of script: a hash that is not an element of the home
 page is sent to `docs/` + the hash, so the old link opens the guide's section.
 
-**Screenshots** come only from the invented book `testdb/tilari-properties-loans.kitsas`:
-`cd frontend && npm run screenshots:site` (Playwright, Chromium, 1440x900 JPEG into `site/img/`;
-config `playwright.screenshots.config.ts`, script `e2e/site/`). Look at every image before you
-commit it.
+**Screenshots** come only from invented books: `testdb/tilari-demo.kitsas` (a consulting company
+with two closed years: summary, balance sheet, company page, tax return; built by
+`npm run build:testdb:demo` from `frontend/src/book/demoBook/`) and
+`testdb/tilari-properties-loans.kitsas` (rental objects). `cd frontend && npm run screenshots:site`
+(Playwright, Chromium, 1440x900 JPEG into `site/img/`; config `playwright.screenshots.config.ts`,
+script `e2e/site/`). Look at every image before you commit it. The home pages lead with the
+bookkeeping, the company's yearly cycle and the tax return; rental objects come last, as an extra
+(owner, 2026-12-14).
 
 Architecture of the modes (wasm vs locker vs On the server): [WORKING_MODES.md](WORKING_MODES.md).
 Keep that file in sync when you change user-visible save/locker behaviour; then

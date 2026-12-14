@@ -7,12 +7,12 @@
 [**Open Tilari**](https://tilari.fi/tilari.html) · [Home page](https://tilari.fi) ·
 [User guide](https://tilari.fi/en/docs/) · [Discussions](https://github.com/MTzukanov/tilari/discussions)
 
-![Tilari's rental portfolio page: key figures and warnings](site/img/portfolio-en.jpg)
+![Tilari's overview: turnover, profit and the income tax estimate by month](site/img/summary-en.jpg)
 
 ## What it is
 
-Tilari is a double-entry bookkeeping app for small Finnish companies: vouchers, VAT, the year-end
-closing, the annual tax return and rental properties. It runs entirely in the browser: one HTML
+Tilari is a double-entry bookkeeping app for small Finnish limited companies: vouchers, reports,
+VAT, the year-end closing, the company's yearly cycle and the annual tax return. It runs entirely in the browser: one HTML
 file, no install and no account. The book is a file on your computer or in a storage locker you
 control, never in a Tilari cloud.
 
@@ -25,26 +25,29 @@ supported by Kitsas Oy.
 ## Why it exists
 
 I built Tilari for my own company's books. Desktop Kitsas does the bookkeeping well, but I wanted
-it in a browser, on any device, with the book still in a file I own. And I wanted the year-end
-work done inside the books instead of in spreadsheets: rental property figures, company
-deadlines and dividends, and a tax return that reconciles to the cent.
+it in a browser, on any device, with the book still in a file I own. And I wanted the work around
+the books done inside them instead of in spreadsheets and calendars: the company's yearly cycle
+(statements, minutes, dividends, filings and their deadlines) and a tax return that reconciles
+to the cent.
 
 It is also my portfolio project: a real product used on real books, with the engineering written
 down (decisions, tests, CI) so others can read how it was built.
 
 ## Features
 
-- **Posting and reports** - expenses, income, transfers and bank statements with attachments;
-  click from the balance sheet or P&L to the account and the voucher.
+- **Posting** - expenses, income, transfers and bank statements with attachments.
+- **Reports and charts** - a monthly overview, balance sheet, P&L, general ledger and journal;
+  click from a figure to the account and the voucher.
+- **The company's yearly cycle** - financial statements, board and AGM minutes, dividends and
+  filings per financial year, with their statutory deadlines and what is still missing.
+- **Annual tax return (6B)** - figures for OmaVero and an Ilmoitin file straight from the books,
+  each traced to accounts and reconciled to the cent.
 - **VAT and year-end closing** - VAT return per period, a filed period is locked; a step-by-step
   closing.
-- **Rental properties** - leases, deposits, water settlements, housing-company loan shares,
-  cash flow and return, all computed from the ledger.
-- **Company page** - documents and statutory deadlines per financial year, dividends and
-  shareholders.
-- **Annual tax return (6B)** - figures for OmaVero and an Ilmoitin file, each traced to accounts.
 - **Your data stays yours** - a local file, an encrypted locker in your own Supabase, or your own
   Tilari server.
+- **Also: rental properties** - leases, deposits, water settlements, housing-company loan shares,
+  cash flow and return per object, all computed from the ledger.
 - **Four languages** - Finnish, Swedish, English and German.
 
 What is in and what is not yet (invoicing, payroll, the archive, a chart-of-accounts editor):

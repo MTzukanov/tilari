@@ -7,6 +7,17 @@ This repo is public: keep book contents (company names, amounts, counterparties)
 
 ---
 
+## 2026-12-14 - Home page leads with bookkeeping, the company cycle and the tax return
+
+- Owner: rental objects are an extra, not the main thing. The main screenshot is the monthly
+  summary chart; then the company's yearly cycle and the 6B tax return (the differentiators),
+  then reports; rental objects come last, labelled "Lisäksi" / "Also". README features follow.
+- New invented book `testdb/tilari-demo.kitsas` (`frontend/src/book/demoBook/`,
+  `npm run build:testdb:demo`): a consulting company with 2024-2025 closed, income tax, a
+  dividend each year and the company documents linked, so the summary, balance sheet, company
+  page and tax return look like a real year. The rental shot still uses
+  `tilari-properties-loans.kitsas`.
+
 ## 2026-12-14 - tilari.fi is a product home page; the guide moved to /docs/; README rewritten
 
 - Owner: Tilari is their portfolio project. tilari.fi opens on a home page (hero, features,
