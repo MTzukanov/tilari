@@ -89,8 +89,8 @@ Route handlers must not embed these snippets; use `SqlDialect`.
 
 ## BYO object-store lockers (Supabase + Tilari-server)
 
-Operator steps (Finnish / English HTML): [`../site/index.html#supabase`](../site/index.html#supabase),
-[`../site/en/#supabase`](../site/en/#supabase). Architecture: [WORKING_MODES.md](WORKING_MODES.md) mode 3b.
+Operator steps (Finnish / English HTML): [`../site/docs/#supabase`](../site/docs/index.html#supabase),
+[`../site/en/docs/#supabase`](../site/en/docs/index.html#supabase). Architecture: [WORKING_MODES.md](WORKING_MODES.md) mode 3b.
 
 Supabase Storage and Tilari Node share one browser implementation:
 `ObjectStoreLockerBackend` over a thin object store (`list` / `exists` / `get` /

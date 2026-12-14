@@ -1,22 +1,35 @@
-# User documentation site (GitHub Pages)
+# tilari.fi (GitHub Pages)
 
-Operator-facing HTML lives in [`site/`](../site/), not in this `docs/` folder.
-The single-file app is **built in CI** (`frontend` `build:singlefile`) and
-published as [`tilari.html`](https://tilari.fi/tilari.html)
-next to the guides. Do not commit that generated file.
+Everything a visitor sees lives in [`site/`](../site/), not in this `docs/` folder: a product
+home page and the user guide, each in four languages. The single-file app is **built in CI**
+(`frontend` `build:singlefile`) and published as [`tilari.html`](https://tilari.fi/tilari.html)
+next to them. Do not commit that generated file.
 
-| Path | Audience | Language |
-|------|----------|----------|
-| [`site/index.html`](../site/index.html) | People who *use* Tilari | Finnish (default) |
-| [`site/en/index.html`](../site/en/index.html) | Same | English |
-| [`site/sv/index.html`](../site/sv/index.html) | Same | Swedish |
-| [`site/de/index.html`](../site/de/index.html) | Same | German |
-| `tilari.html` (CI only) | The app, one file, https | Finnish-first UI |
-| This `docs/` tree | Developers and agents | English Markdown |
+| URL | File | Content |
+|-----|------|---------|
+| `/` | [`site/index.html`](../site/index.html) | Home page, Finnish (default) |
+| `/en/`, `/sv/`, `/de/` | `site/{en,sv,de}/index.html` | Home page in that language |
+| `/docs/` | [`site/docs/index.html`](../site/docs/index.html) | User guide, Finnish |
+| `/en/docs/`, `/sv/docs/`, `/de/docs/` | `site/{en,sv,de}/docs/index.html` | User guide in that language |
+| `/img/` | `site/img/*.jpg` | Home-page screenshots (`-fi` for Finnish, `-en` for the other three) |
+| `/tilari.html` | CI only | The app, one file, https |
+| This `docs/` tree | GitHub only | Developers and agents, English Markdown |
+
+All pages are static HTML with one stylesheet ([`site/styles.css`](../site/styles.css); the home
+rules sit under `body.home`). No framework, no external fonts or scripts.
+
+**Old links:** until 2026-12 the guide was the home page, so links such as `tilari.fi/#supabase`
+exist. Each home page ends with a few lines of script: a hash that is not an element of the home
+page is sent to `docs/` + the hash, so the old link opens the guide's section.
+
+**Screenshots** come only from the invented book `testdb/tilari-properties-loans.kitsas`:
+`cd frontend && npm run screenshots:site` (Playwright, Chromium, 1440x900 JPEG into `site/img/`;
+config `playwright.screenshots.config.ts`, script `e2e/site/`). Look at every image before you
+commit it.
 
 Architecture of the modes (wasm vs locker vs On the server): [WORKING_MODES.md](WORKING_MODES.md).
 Keep that file in sync when you change user-visible save/locker behaviour; then
-update all four HTML pages (they are not generated).
+update all four guide pages (they are not generated).
 
 `https://…/tilari.html` is a **secure context**: OPFS, in-place save (Chromium
 desktop), and the Supabase locker work. The same bytes opened as `file://`
@@ -33,10 +46,11 @@ skips deploy.
 In the GitHub repo: **Settings → Pages → Build and deployment → Source:
 GitHub Actions**. First publish needs that click (or `workflow_dispatch`).
 
-Paths in the HTML are relative (`styles.css`, `en/`, `sv/`, `de/`, `../`, `tilari.html`) so
+Paths in the HTML are relative (`styles.css`, `en/`, `docs/`, `../`, `tilari.html`) so
 the site works at `https://<org>.github.io/<repo>/` and on a custom domain.
 
-Do not point Pages at `docs/` — Jekyll would mix ADRs with the user guide.
+Do not point Pages at this repo's `docs/` folder - Jekyll would mix ADRs with the user guide
+(the site's own `site/docs/` is the guide).
 The user site is static HTML only (`.nojekyll` is present).
 
 ## PR previews

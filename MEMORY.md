@@ -7,6 +7,23 @@ This repo is public: keep book contents (company names, amounts, counterparties)
 
 ---
 
+## 2026-12-14 - tilari.fi is a product home page; the guide moved to /docs/; README rewritten
+
+- Owner: Tilari is their portfolio project. tilari.fi opens on a home page (hero, features,
+  screenshots, three ways to use it, Kitsas compatibility) with an "Avaa Tilari" button in the
+  header and the hero; the user guide moved to `site/docs/` and `site/{en,sv,de}/docs/`.
+- Owner decisions: Finnish at the root, home page in all four languages; real screenshots, taken
+  by script from the invented `testdb/tilari-properties-loans.kitsas` (`npm run screenshots:site`;
+  Finnish set + English set for en/sv/de); a short "built by Michael Tzukanov" line with the GitHub
+  link in the footers and README.
+- Old guide links (`tilari.fi/#supabase`) keep working: the home page sends an unknown hash to
+  `docs/#...`. The guides lost their marketing intro and gained status rows for rental objects,
+  the company page and the tax return.
+- README now opens with what Tilari is and why it exists, then a short architecture, tech stack
+  and engineering notes. Run/build/test/layout/troubleshooting moved to `docs/DEVELOPMENT.md`,
+  the HTTP API to `docs/HTTP_API.md`, Kitsas C++ references to `docs/DATA_MODEL.md`, the
+  not-built security notes to `docs/DEPLOY.md`.
+
 ## 2026-11-27 - OPEN: the forecast's realized "other costs" (toteutunut 12 kk) misses costs and lost rent
 
 Found with the owner on their book. The code is from #94 (on main); the fix is its own PR, planned in the forecast
