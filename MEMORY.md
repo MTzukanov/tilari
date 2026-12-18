@@ -3,6 +3,12 @@
 Dated log of findings and decisions that are not obvious from the code. Newest first.
 Agent guide: [AGENTS.md](AGENTS.md).
 
+## 2026-12-18 - GitHub Actions are SHA-pinned and kept current by Dependabot
+
+- Every external action in `.github/workflows/` uses a full commit SHA, with its upstream
+  release tag in a comment; `.github/dependabot.yml` checks for action updates weekly.
+- The local reusable workflow calls remain local paths and are not third-party action refs.
+
 This repo is public: keep book contents (company names, amounts, counterparties) out of this file.
 
 ---
