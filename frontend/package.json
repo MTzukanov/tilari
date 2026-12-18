@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:singlefile": "tsc -b && vite build --config vite.singlefile.config.ts",
+    "build:singlefile": "tsc -b && vite build --config vite.singlefile.config.ts && node scripts/check-singlefile.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
@@ -34,7 +34,7 @@
     "oxlint": "^1.75.0",
     "typescript": "~6.0.2",
     "vite": "^8.4.4",
-    "vite-plugin-singlefile": "^2.3.3",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^4.1.12"
   }
 }
