@@ -491,7 +491,13 @@
     "changeDocNumberPrompt": "Neue Belegnummer:",
     "shortcutGo": "Strg+G",
     "shortcutPrint": "Strg+P",
-    "shortcutCopy": "Strg+T"
+    "shortcutCopy": "Strg+T",
+    "saveFailed": "Speichern des Belegs fehlgeschlagen.",
+    "draftFailed": "Speichern des Entwurfs fehlgeschlagen.",
+    "templateFailed": "Speichern der Vorlage fehlgeschlagen.",
+    "deleteFailed": "Löschen des Belegs fehlgeschlagen.",
+    "deleteAttachmentFailed": "Löschen des Anhangs fehlgeschlagen.",
+    "dismissError": "Fehlermeldung schließen"
   },
   "voucher": {
     "fallback": "Beleg",

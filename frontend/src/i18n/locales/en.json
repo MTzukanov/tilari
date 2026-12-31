@@ -491,7 +491,13 @@
     "changeDocNumberPrompt": "New voucher number:",
     "shortcutGo": "Ctrl+G",
     "shortcutPrint": "Ctrl+P",
-    "shortcutCopy": "Ctrl+T"
+    "shortcutCopy": "Ctrl+T",
+    "saveFailed": "Saving the voucher failed.",
+    "draftFailed": "Saving the draft failed.",
+    "templateFailed": "Saving the template failed.",
+    "deleteFailed": "Deleting the voucher failed.",
+    "deleteAttachmentFailed": "Deleting the attachment failed.",
+    "dismissError": "Dismiss error"
   },
   "voucher": {
     "fallback": "Voucher",

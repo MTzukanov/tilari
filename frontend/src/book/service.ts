@@ -75,7 +75,7 @@ export interface BookService {
     status?: string
     q?: string
     huomio?: boolean
-  }): Promise<{ vouchers: VoucherListItem[]; count: number }>
+  }): Promise<{ vouchers: VoucherListItem[]; count: number; /** Types in the whole book. */ types?: number[] }>
   fetchJournal(startDate: string, endDate: string): Promise<JournalResponse>
   fetchBrowseEntries(params: FetchBrowseEntriesParams): Promise<BrowseEntriesResponse>
   fetchAccounts(): Promise<{ accounts: Account[] }>

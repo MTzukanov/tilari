@@ -491,7 +491,13 @@
     "changeDocNumberPrompt": "Nytt verifikatnummer:",
     "shortcutGo": "Ctrl+G",
     "shortcutPrint": "Ctrl+P",
-    "shortcutCopy": "Ctrl+T"
+    "shortcutCopy": "Ctrl+T",
+    "saveFailed": "Verifikatet kunde inte sparas.",
+    "draftFailed": "Utkastet kunde inte sparas.",
+    "templateFailed": "Mallen kunde inte sparas.",
+    "deleteFailed": "Verifikatet kunde inte raderas.",
+    "deleteAttachmentFailed": "Bilagan kunde inte raderas.",
+    "dismissError": "Stäng felmeddelandet"
   },
   "voucher": {
     "fallback": "Verifikat",

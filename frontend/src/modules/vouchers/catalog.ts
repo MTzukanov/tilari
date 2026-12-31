@@ -79,17 +79,28 @@ export function creatableVoucherTypes(): VoucherTypeDef[] {
   return TYPES.filter((d) => d.creatable)
 }
 
-export function browseFilterTypes(): VoucherTypeDef[] {
-  return [
-    voucherTypeDef(TYPE_EXPENSE),
-    voucherTypeDef(TYPE_INCOME),
-    voucherTypeDef(TYPE_TRANSFER),
-    voucherTypeDef(TYPE_BANK_STATEMENT),
-    voucherTypeDef(TYPE_ATTACHMENT_NOTE),
-    voucherTypeDef(TYPE_OTHER),
-    voucherTypeDef(TYPE_VAT_RETURN),
-    voucherTypeDef(TYPE_ACCRUAL),
-  ]
+const BROWSE_DEFAULT_TYPES = [
+  TYPE_EXPENSE,
+  TYPE_INCOME,
+  TYPE_TRANSFER,
+  TYPE_BANK_STATEMENT,
+  TYPE_ATTACHMENT_NOTE,
+  TYPE_OTHER,
+  TYPE_VAT_RETURN,
+  TYPE_ACCRUAL,
+]
+
+/**
+ * Browse type filter: the everyday types, then every other type found in the book (`present`,
+ * e.g. 500 Palkka, 700 Muistio, 9010 Tilinavaus) in catalog order; codes the catalog does not
+ * know come last by number.
+ */
+export function browseFilterTypes(present: readonly number[] = []): VoucherTypeDef[] {
+  const shown = new Set(BROWSE_DEFAULT_TYPES)
+  const inBook = new Set(present.filter((type) => !shown.has(type)))
+  const known = TYPES.filter((d) => inBook.has(d.type)).map((d) => d.type)
+  const unknown = [...inBook].filter((type) => !BY_TYPE.has(type)).sort((a, b) => a - b)
+  return [...BROWSE_DEFAULT_TYPES, ...known, ...unknown].map(voucherTypeDef)
 }
 
 export function hasBookTab(type: number): boolean {

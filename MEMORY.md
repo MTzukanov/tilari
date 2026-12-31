@@ -3,6 +3,21 @@
 Dated log of findings and decisions that are not obvious from the code. Newest first.
 Agent guide: [AGENTS.md](AGENTS.md).
 
+## 2026-12-31 - Payroll vouchers (type 500) can be posted; failed saves shown at the buttons
+
+- Defect: a payroll voucher Kitsas saves from a palkka.fi import (`Tosite.tyyppi 500`, lines
+  `tyyppi 0` with `json.palkkakoodi`) opened in Tilari but "Tallenna" failed with "Tositetyyppia
+  500 ei voi kirjata": 500 was not in `WRITABLE_TYPES`. Now it is (so also deletable, like in
+  Kitsas). Lines keep their type and json (save round-trip); numbering and series as for any
+  type (`Tositesarjat["500"]`, default `X`, when `EriSarjaan` is on).
+- Decision: 500 stays `creatable: false`. Kitsas makes new ones with its PalkkaApuri; a bare
+  lines form would not set pay codes, so "Uusi tosite" does not offer it.
+- The editor's error (save, post, template, delete) was a box at the top of the scrolled form,
+  easy to miss. It is now a `role="alert"` strip right above the footer buttons with what failed
+  ("Tositteen tallennus epäonnistui.") and the reason, dismissable.
+- Browse type filter: the everyday types plus every type found in the book (`fetchVouchers`
+  returns `types`), so 500 Palkka, 700 Muistio, 9010 etc. can be filtered.
+
 ## 2026-12-18 - GitHub Actions are SHA-pinned and kept current by Dependabot
 
 - Every external action in `.github/workflows/` uses a full commit SHA, with its upstream

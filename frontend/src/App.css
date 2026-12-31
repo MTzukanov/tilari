@@ -1181,6 +1181,23 @@ button.status-chip:focus-visible {
   background: var(--surface);
 }
 
+/* A failed save/post/delete: right above the buttons the user pressed, always in view. */
+.editor-action-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin: 0.5rem 0 0.6rem;
+}
+
+.editor-action-error .error {
+  flex: 1;
+  margin: 0;
+  border-radius: 6px;
+  border-width: 2px;
+  border-color: color-mix(in srgb, var(--neg) 55%, transparent);
+}
+
 .editor-footer-left {
   display: flex;
   align-items: center;

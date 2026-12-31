@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { creatableVoucherTypes, defaultEditorTab, hasBookTab, voucherTypeDef } from './catalog'
+import { browseFilterTypes, creatableVoucherTypes, defaultEditorTab, hasBookTab, voucherTypeDef } from './catalog'
 
 describe('voucher catalog', () => {
   it('gives browse and editor the same icon and kind class', () => {
@@ -24,5 +24,19 @@ describe('voucher catalog', () => {
     expect(defaultEditorTab(100)).toBe('book')
     expect(defaultEditorTab(0)).toBe('entries')
     expect(defaultEditorTab(800)).toBe('attachments')
+  })
+
+  it('browse filter: everyday types, then the other types found in the book', () => {
+    const base = [100, 200, 300, 400, 800, 0, 9100, 9920]
+    expect(browseFilterTypes().map((d) => d.type)).toEqual(base)
+    // 500 Palkka and 700 Muistio in catalog order, an unknown code last; no duplicates.
+    expect(browseFilterTypes([4242, 700, 100, 500, 9010]).map((d) => d.type)).toEqual([
+      ...base,
+      500,
+      700,
+      9010,
+      4242,
+    ])
+    expect(voucherTypeDef(500).icon).toBe('payroll')
   })
 })

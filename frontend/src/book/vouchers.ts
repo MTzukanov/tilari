@@ -13,6 +13,8 @@ export const TYPE_INCOME = 200
 export const TYPE_SALES_INVOICE = 210
 export const TYPE_TRANSFER = 300
 export const TYPE_BANK_STATEMENT = 400
+/** Kitsas PALKKA: a payroll voucher (palkka.fi import, lines with json.palkkakoodi). */
+export const TYPE_PAYROLL = 500
 export const TYPE_ATTACHMENT_NOTE = 800
 export const TYPE_OPENING = 9010
 export const TYPE_VAT_RETURN = 9100
@@ -36,6 +38,7 @@ export const WRITABLE_TYPES = new Set([
   TYPE_INCOME,
   TYPE_TRANSFER,
   TYPE_BANK_STATEMENT,
+  TYPE_PAYROLL,
   TYPE_ATTACHMENT_NOTE,
   TYPE_VAT_RETURN,
   TYPE_DEPRECIATION,
