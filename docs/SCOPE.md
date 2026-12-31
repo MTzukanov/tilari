@@ -58,7 +58,8 @@ On start, Tilari can create a new Finnish business-chart book in the browser. De
 | Company settings | Partial | Name, business id, city, VAT period, practice flag. Not a full Kitsas settings dialog |
 | Billing | Not yet | Type 210 is read-only |
 | Approval workflow | Not yet | Stub only (`#/workflow`, API 501) |
-| Payroll / budget | Not yet | |
+| Payroll | Partial | A payroll voucher (type 500, e.g. Kitsas's palkka.fi import) opens on the lines layout and can be edited, saved as a draft and posted; its pay codes (`palkkakoodi`) are kept. No pay calculation or palkka.fi import of its own, and no new payroll voucher from "Uusi tosite" |
+| Budget | Not yet | |
 | UI translations | In | `fi` / `sv` / `en` / `de`. First visit asks; choice in `tilari.locale` |
 
 Must keep working where already implemented: VAT periods (`AlvKausi` 1/3/12),
@@ -71,7 +72,7 @@ lock, mid-month first fiscal year.
 |--------|-----|
 | **Billing** | Sales invoices / credit notes / reminders, products, apartments-as-invoicing, e-invoices/Maventa |
 | **Approval workflow** | Tasks, approval, invoice portal |
-| Payroll | Not in the author’s books |
+| Payroll calculation / import | Payroll vouchers made elsewhere can be posted; computing pay is a different product |
 | Budget / standing reference / groups | Empty in the sample book |
 | Official Kitsas cloud API | Different product |
 | Authelia / Tailscale / production SaaS | ADR-006 |

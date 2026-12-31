@@ -340,3 +340,67 @@ describe('VoucherEditor number prompts', () => {
     expect(prompt()).toBeNull()
   })
 })
+
+describe('VoucherEditor payroll vouchers and failed saves', () => {
+  /** A payroll draft as Kitsas desktop saves one (type 500, palkkakoodi lines). Invented figures. */
+  function insertPayrollDraft(): number {
+    const db = ledger.requireDb()
+    const id = db.run(
+      `INSERT INTO Tosite (pvm, tyyppi, tila, tunniste, otsikko, json) VALUES ('2025-04-30', 500, 50, 0, 'Palkat 4/2025', '{}')`,
+    ).lastInsertRowid
+    const lines: [number, number | null, number | null, string][] = [
+      [5000, 150_000, null, 'PA'],
+      [2939, null, 30_000, 'EP'],
+      [1910, null, 120_000, 'MP'],
+    ]
+    lines.forEach(([tili, d, k, code], i) => {
+      db.run(
+        `INSERT INTO Vienti (tosite, rivi, tyyppi, pvm, tili, selite, debetsnt, kreditsnt, json)
+         VALUES (?, ?, 0, '2025-04-30', ?, 'Palkat 4/2025', ?, ?, ?)`,
+        [id, i + 1, tili, d, k, JSON.stringify({ palkkakoodi: code })],
+      )
+    })
+    return id
+  }
+
+  function actionError(): HTMLElement | null {
+    return container.querySelector<HTMLElement>('.editor-action-error[role=alert]')
+  }
+
+  it('"Tallenna" posts a payroll draft: numbered, palkkakoodi kept', async () => {
+    const id = insertPayrollDraft()
+    await show({ voucherId: id, defaultType: null })
+    await waitFor(() => titleInput()?.value === 'Palkat 4/2025', 'payroll draft loaded')
+    await waitFor(() => findButton('Tallenna')?.disabled === false, 'post enabled')
+    await act(async () => button('Tallenna').click())
+    await waitFor(() => findButton('Tallenna')?.disabled === true, 'payroll posted')
+    expect(actionError()).toBeNull()
+    const posted = await ledger.fetchVoucher(id)
+    expect(posted).toMatchObject({ type: 500, status: 100 })
+    expect(posted.doc_number).toBeGreaterThan(0)
+    expect(posted.entries.map((e) => [e.entry_type, e.json])).toEqual([
+      [0, { palkkakoodi: 'PA' }],
+      [0, { palkkakoodi: 'EP' }],
+      [0, { palkkakoodi: 'MP' }],
+    ])
+  })
+
+  it('a failed save shows its reason right above the buttons, until dismissed', async () => {
+    await show({ voucherId: 4, defaultType: null })
+    await waitFor(() => titleInput().value === 'Palvelut Projekti A', 'voucher 4 loaded')
+    typeInto(titleInput(), 'Palvelut Projekti A muutettu')
+    await settle()
+    heldSave = Promise.reject(new Error('Kausi lukittu (testi)'))
+    heldSave.catch(() => undefined)
+    await act(async () => button('Tallenna').click())
+    await waitFor(() => actionError() != null, 'error shown')
+    const alert = actionError()!
+    expect(alert.textContent).toContain('Tositteen tallennus epäonnistui.')
+    expect(alert.textContent).toContain('Kausi lukittu (testi)')
+    // Next to the footer the user pressed, not at the top of the scrolled form.
+    expect(alert.nextElementSibling?.classList.contains('editor-footer')).toBe(true)
+    expect(container.querySelector('.editor-scroll .error')).toBeNull()
+    await act(async () => alert.querySelector<HTMLButtonElement>('button')!.click())
+    expect(actionError()).toBeNull()
+  })
+})

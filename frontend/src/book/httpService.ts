@@ -176,7 +176,7 @@ export class HttpBookService implements BookService {
     if (params.q) q.set('q', params.q)
     if (params.huomio) q.set('huomio', '1')
     const suffix = q.toString() ? `?${q}` : ''
-    return getJson<{ vouchers: VoucherListItem[]; count: number }>(`/api/vouchers${suffix}`)
+    return getJson<{ vouchers: VoucherListItem[]; count: number; types?: number[] }>(`/api/vouchers${suffix}`)
   }
   fetchJournal(startDate: string, endDate: string) {
     const q = new URLSearchParams({ start_date: startDate, end_date: endDate })

@@ -64,7 +64,8 @@ Ported from Kitsas `tosite.cpp` / `tositeroute.cpp`:
    posted rows only (`tila >= 100`). GET by id still returns drafts.
 
 Writable voucher types in v1: `0` Muu, `100` Meno, `200` Tulo, `300` Siirto,
-`400` Tiliote, `800` Liitetieto, `9100` Alv-laskelma, plus **edit** of
+`400` Tiliote, `500` Palkka (edit and post an existing one, on the lines layout; added
+2026-12), `800` Liitetieto, `9100` Alv-laskelma, plus **edit** of
 `9910` / `9920` / `9930` year-end vouchers. Type `210` myyntilasku is read-only
 until Billing ships.
 

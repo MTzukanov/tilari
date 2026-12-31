@@ -25,6 +25,9 @@ deleting text.
 - [x] Notes voucher + attachment upload
 - [x] Posting invariants, `TilitPaatetty`, `Tositeloki`
 - [x] Partner create-on-the-fly
+- [x] Post and edit payroll vouchers (type 500) made by Kitsas (palkka.fi import), pay codes kept
+- [x] A failed save or post is shown above the editor's buttons
+- [x] Browse type filter lists every voucher type found in the book
 
 ## Phase 3 — Bank statement
 
@@ -57,7 +60,7 @@ Historical notes: dialect / blobstore ideas for schema mapping.
 
 ## Explicitly later
 
-Billing, approval workflow, payroll, budget, cloud API, auth — [SCOPE.md](SCOPE.md).
+Billing, approval workflow, payroll calculation/import (posting payroll vouchers made elsewhere is in), budget, cloud API, auth — [SCOPE.md](SCOPE.md).
 
 ## Phase 7 — Local desktop pack
 

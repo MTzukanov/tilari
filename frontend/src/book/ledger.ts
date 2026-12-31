@@ -19,7 +19,7 @@ import {
   splitBankStatementLine,
   type StatementOtherRow,
 } from './bankStatement'
-import { listBrowseEntries, listJournal, listPartners, listVouchers } from './browse'
+import { listBrowseEntries, listJournal, listPartners, listVoucherTypes, listVouchers } from './browse'
 import { attachModules } from './compose'
 import { BookError } from './errors'
 import { listFiscalPeriods, type FiscalPeriodSummary } from './fiscalPeriods'
@@ -372,8 +372,9 @@ class LedgerKernel implements KernelContext {
     status?: string
     q?: string
     huomio?: boolean
-  }): Promise<{ vouchers: VoucherListItem[]; count: number }> {
-    const vouchers = listVouchers(this.requireDb(), {
+  }): Promise<{ vouchers: VoucherListItem[]; count: number; types: number[] }> {
+    const db = this.requireDb()
+    const vouchers = listVouchers(db, {
       startDate: params.start_date,
       endDate: params.end_date,
       type: params.type,
@@ -381,7 +382,7 @@ class LedgerKernel implements KernelContext {
       q: params.q,
       huomio: params.huomio,
     })
-    return { vouchers, count: vouchers.length }
+    return { vouchers, count: vouchers.length, types: listVoucherTypes(db) }
   }
 
   async fetchJournal(startDate: string, endDate: string): Promise<JournalResponse> {

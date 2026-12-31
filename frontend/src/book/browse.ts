@@ -26,6 +26,13 @@ function mapBrowseEra(row: Record<string, unknown>): BrowseEntry['era'] {
   }
 }
 
+/** Voucher types (`Tosite.tyyppi`) that occur in the book, any status: the browse type filter. */
+export function listVoucherTypes(db: SqliteDb): number[] {
+  return db
+    .all<{ tyyppi: number }>('SELECT DISTINCT tyyppi FROM Tosite WHERE tyyppi IS NOT NULL ORDER BY tyyppi')
+    .map((r) => Number(r.tyyppi))
+}
+
 export function listVouchers(
   db: SqliteDb,
   opts: {

@@ -303,7 +303,7 @@ export function validatePayload(
     throw new PostingError('Myyntilaskuja ei voi muokata tässä versiossa (ks. docs/SCOPE.md)', 501)
   }
   if (!WRITABLE_TYPES.has(type) && type !== TYPE_OPENING) {
-    throw new PostingError(`Tositetyyppia ${type} ei voi kirjata tässä versiossa`, 400)
+    throw new PostingError(`Tositetyyppiä ${type} ei voi kirjata tässä versiossa`, 400)
   }
   if (!payload.date) throw new PostingError('pvm on pakollinen')
   const lines = payload.entries ?? []

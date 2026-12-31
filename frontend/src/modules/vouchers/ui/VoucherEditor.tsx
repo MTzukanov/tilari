@@ -194,7 +194,10 @@ function VoucherForm({
   const [partner, setPartner] = useState('')
   const [status, setStatus] = useState(100)
   const [lines, setLines] = useState<LineDraft[]>([{ ...EMPTY_LINE }, { ...EMPTY_LINE }])
-  const [error, setError] = useState<string | null>(null)
+  /** A failed action (save, post, delete...): shown above the footer where the user acted. */
+  const [error, setError] = useState<{ lead: string | null; detail: string } | null>(null)
+  const failed = (err: unknown, leadKey?: string) =>
+    setError({ lead: leadKey ? t(leadKey) : null, detail: err instanceof Error ? err.message : String(err) })
   /** The voucher (or the one copied) that could not be loaded: shown instead of a blank or stale form. */
   const [loadFailure, setLoadFailure] = useState<{ id: number; notFound: boolean; detail: string } | null>(null)
   const [saving, setSaving] = useState(false)
@@ -642,7 +645,7 @@ function VoucherForm({
       await deleteVoucher(existing.id)
       onCancel()
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      failed(err, 'editor.deleteFailed')
     } finally {
       setSaving(false)
     }
@@ -1030,7 +1033,10 @@ function VoucherForm({
       // The address moved to another voucher during the save: that one is loading, not this.
       if (shownIdRef.current === saved.id) applyLoaded(fresh, { asCopy: false, keepTab: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      failed(
+        err,
+        nextTila >= 100 ? 'editor.saveFailed' : nextTila === STATUS_TEMPLATE ? 'editor.templateFailed' : 'editor.draftFailed',
+      )
     } finally {
       setSaving(false)
     }
@@ -1146,7 +1152,7 @@ function VoucherForm({
                             )
                             onSaved(own.id, { stay: true })
                           } catch (err) {
-                            setError(err instanceof Error ? err.message : String(err))
+                            failed(err)
                           }
                         }}
                       >
@@ -1194,7 +1200,7 @@ function VoucherForm({
         const fresh = await fetchVoucher(existing.id)
         if (shownIdRef.current === existing.id) setExisting(fresh)
       } catch (err) {
-        setError(err instanceof Error ? err.message : String(err))
+        failed(err, 'editor.deleteAttachmentFailed')
       }
     })()
   }
@@ -1306,8 +1312,6 @@ function VoucherForm({
   return (
     <form className="editor voucher-work" onSubmit={onSubmit}>
       <div className={`editor-scroll${statementBook ? ' is-statement-book' : ''}`}>
-      {error ? <p className="error">{error}</p> : null}
-
       <AttachmentDropzone
         files={files}
         existing={existing?.attachments.map((item) => ({
@@ -1540,6 +1544,24 @@ function VoucherForm({
       ) : null}
       </div>
 
+      {error ? (
+        <div className="editor-action-error" role="alert">
+          <p className="error">
+            {error.lead ? <strong>{error.lead}</strong> : null}
+            {error.lead ? ' ' : null}
+            {error.detail}
+          </p>
+          <button
+            type="button"
+            className="app-alert-dismiss"
+            aria-label={t('editor.dismissError')}
+            title={t('editor.dismissError')}
+            onClick={() => setError(null)}
+          >
+            ×
+          </button>
+        </div>
+      ) : null}
       <div className="editor-footer">
         <div className="editor-footer-left">
           {voucherId != null ? (

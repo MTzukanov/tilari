@@ -11,6 +11,7 @@ import { useI18n } from '../../../i18n'
 import { formatCents } from '../../../shared/money'
 import { PeriodNav } from '../../../shared/PeriodNav'
 import { formatVoucherId } from '../../../shared/formatVoucherId'
+import { voucherTypeName } from '../../../shared/voucherTypes'
 import { usePeriodQuery } from '../../../shared/usePeriodQuery'
 import { isVatLiableSetting } from '../../../book/settings'
 import { browseFilterTypes } from '../catalog'
@@ -84,6 +85,7 @@ export function VoucherListView({
   const [qDebounced, setQDebounced] = useState('')
   const [account, setAccount] = useState<AccountFilter>('all')
   const [vatLiable, setVatLiable] = useState(true)
+  const [bookTypes, setBookTypes] = useState<number[]>([])
   const cols = useColumnResize('tilari.browse.cols', BROWSE_COL_WIDTHS, BROWSE_COL_MINS)
   const voucherSort = useTableSort()
 
@@ -126,7 +128,11 @@ export function VoucherListView({
             status,
             q: qDebounced || undefined,
             huomio: huomio || undefined,
-          }).then((res) => ({ kind: 'vouchers' as const, vouchers: res.vouchers })),
+          }).then((res) => {
+            const types = res.types
+            if (types) setBookTypes((prev) => (prev.join() === types.join() ? prev : types))
+            return { kind: 'vouchers' as const, vouchers: res.vouchers }
+          }),
     [nav.start_date, nav.end_date, type, status, qDebounced, huomio, isEntries, account],
   )
 
@@ -185,13 +191,13 @@ export function VoucherListView({
   const typeOptions = useMemo<IconSelectOption<TypeFilter>[]>(
     () => [
       { value: 'all', label: t('browse.allKinds') },
-      ...browseFilterTypes().map((def) => ({
+      ...browseFilterTypes(type === 'all' ? bookTypes : [...bookTypes, type]).map((def) => ({
         value: def.type as TypeFilter,
-        label: t(`voucherType.${def.type}`),
+        label: voucherTypeName(def.type),
         icon: <VoucherTypeIcon type={def.type} />,
       })),
     ],
-    [t],
+    [t, bookTypes, type],
   )
 
   const accountOptions = useMemo<IconSelectOption<AccountFilter>[]>(

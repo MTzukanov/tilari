@@ -491,7 +491,13 @@
     "changeDocNumberPrompt": "Uusi tositenumero:",
     "shortcutGo": "Ctrl+G",
     "shortcutPrint": "Ctrl+P",
-    "shortcutCopy": "Ctrl+T"
+    "shortcutCopy": "Ctrl+T",
+    "saveFailed": "Tositteen tallennus epäonnistui.",
+    "draftFailed": "Luonnoksen tallennus epäonnistui.",
+    "templateFailed": "Mallipohjan tallennus epäonnistui.",
+    "deleteFailed": "Tositteen poisto epäonnistui.",
+    "deleteAttachmentFailed": "Liitteen poisto epäonnistui.",
+    "dismissError": "Sulje virheilmoitus"
   },
   "voucher": {
     "fallback": "Tosite",
