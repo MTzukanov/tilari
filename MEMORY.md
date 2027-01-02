@@ -3,6 +3,37 @@
 Dated log of findings and decisions that are not obvious from the code. Newest first.
 Agent guide: [AGENTS.md](AGENTS.md).
 
+## 2027-01-02 - alv.pdf layout approved and built (ADR-038)
+
+- The owner approved a mockup (trimmed wording) and asked afterwards to drop the "Kirjauksen jälkeen 2939 ja
+  1763 ovat 0,00 €" line (now only a "Huom: ..." warning when a VAT account is not zero at the period end
+  after the entry) and to add what to book when the tax is paid (part 4 "Maksu": Debet the settlement
+  account, e.g. 2920, / Kredit bank; the refund mirrored; no reference number - owner 2027-01-02: it comes with the tax office's payment details, and `VeroOmaViite` can be stale). tilari-bank-import books a
+  payment to Verohallinto on 2920, so the instruction matches it.
+- Data `vatReport.ts`, layout `vatPdf.ts`; tests in `vatPdf.test.ts` (invented book). `createVatReturn`
+  takes `today` (the practice clock via the VAT service) for the "laadittu" date.
+- Linking the payment to the return (own tase-erä on the 2920 line) is written to docs/ROADMAP.md Phase 4,
+  not built.
+- Preview dialog still shows the old HTML; it could follow the PDF later.
+- Noticed, not changed: the demo book (`demoBook.ts`) books purchase VAT with code 121 (Kitsas: 221 is the
+  deduction; 121 counts as tax), and it has no VAT returns; its first open VAT period (2024 Q1) is behind
+  the lock date, so the demo cannot book a VAT return.
+
+## 2027-01-02 - VAT return voucher matches Kitsas (alv.pdf, laskupvm, viite, alvprosentti, maksettava)
+
+- Found by posting the same VAT returns in Tilari and in Kitsas desktop and comparing the files: the accounting
+  was identical, the voucher was not. Fixed in `createVatReturn` (ADR-037): attachment `alv.pdf` /
+  `application/pdf` / role `alv` (was `alv.html` / `text/html`, which Kitsas shows as raw source),
+  `Tosite.laskupvm` = period end (was NULL), `Tosite.viite` NULL (was ''), settlement lines `alvprosentti 0`
+  (was NULL), `json.alv.maksettava` as text "1234.50" (was a number; `vatPeriod.ts` reads both).
+- `buildVatPdf` (`vatPdf.ts`) has a placeholder layout (title, company, period, due date, boxes, payable total);
+  the final content is being designed with the owner. The preview dialog stays HTML.
+- Old `alv.html` attachments are left as they are and still open (by stored type).
+- `SaveVoucherInput.reference: null` now stores NULL; omitted on a new voucher still writes '' (unchanged).
+- Left as is: `Tositeloki.userid 0` (Kitsas local books never write userid; Tilari's signature, AGENTS.md 14).
+  Also noticed, not changed: Kitsas sets `laskupvm = pvm` on every voucher it saves without one; Tilari only
+  on the VAT return now.
+
 ## 2027-01-02 - Corporate income tax 18 % from tax year 2027
 
 - Decision (ADR-036): the yhteisöveroprosentti is 20 % up to tax year 2026 and 18 % from tax year

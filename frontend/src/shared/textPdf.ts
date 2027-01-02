@@ -1,11 +1,30 @@
 /**
  * A small PDF writer for plain letters: A4 pages of positioned text in the standard Helvetica
- * fonts (WinAnsi: Finnish and Swedish letters and the euro sign). No images, no embedded fonts.
+ * fonts (WinAnsi: Finnish and Swedish letters and the euro sign), with optional grey text, thin
+ * lines and filled grey boxes. No images, no embedded fonts.
  */
 
 export const A4 = { width: 595, height: 842 } as const
 
-export type PdfText = { x: number; y: number; text: string; size?: number; bold?: boolean; align?: 'left' | 'right' }
+export type PdfText = {
+  x: number
+  y: number
+  text: string
+  size?: number
+  bold?: boolean
+  align?: 'left' | 'right'
+  /** Grey level, 0 = black (the default) .. 1 = white. */
+  gray?: number
+}
+
+/** A straight line from (x1, y1) to (x2, y2); width in points (default 0.5), grey level as for text. */
+export type PdfLine = { line: [number, number, number, number]; width?: number; gray?: number }
+
+/** A filled rectangle: lower-left corner, width and height; grey level 0 = black .. 1 = white. */
+export type PdfRect = { rect: [number, number, number, number]; gray: number }
+
+/** What a page holds, drawn in order (a box before the text on it). */
+export type PdfItem = PdfText | PdfLine | PdfRect
 
 /** Helvetica advance widths (1/1000 em) for ASCII 32-126, from its AFM. */
 const HELVETICA = [
@@ -14,6 +33,17 @@ const HELVETICA = [
   778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556,
   222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
 ]
+
+/** Helvetica-Bold advance widths (1/1000 em) for ASCII 32-126, from its AFM (WinAnsi quote and grave). */
+const HELVETICA_BOLD = [
+  278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556,
+  556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667,
+  778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611,
+  278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
+]
+
+/** Widths of the punctuation outside ASCII that the reports use (same in both weights). */
+const EXTRA_WIDTHS: Record<string, number> = { '·': 278, '–': 556, '—': 1000, '…': 1000, '€': 556 }
 
 /** WinAnsi bytes for characters outside Latin-1; number formats' narrow spaces and minus fold in. */
 const WIN_ANSI: Record<string, number> = {
@@ -40,14 +70,20 @@ function byteOf(ch: string): number {
 
 /** Width of `text` in points; letters with marks take their base letter's width. */
 export function textWidth(text: string, size: number, bold = false): number {
+  const table = bold ? HELVETICA_BOLD : HELVETICA
   let units = 0
   for (const ch of text) {
+    const extra = EXTRA_WIDTHS[ch]
+    if (extra) {
+      units += extra
+      continue
+    }
     const byte = byteOf(ch)
     // Spaces of every kind are a space; letters with marks take their base letter's width.
     const code = byte === 0xa0 ? 32 : byte === 0x2d ? 45 : (ch.normalize('NFD')[0].codePointAt(0) ?? 63)
-    units += code >= 32 && code <= 126 ? HELVETICA[code - 32] : 556
+    units += code >= 32 && code <= 126 ? table[code - 32] : 556
   }
-  return (units * size * (bold ? 1.05 : 1)) / 1000
+  return (units * size) / 1000
 }
 
 /** Lines of at most `width` points, broken at spaces. */
@@ -79,18 +115,27 @@ function pdfString(text: string): string {
 
 const num = (n: number) => (Math.round(n * 100) / 100).toString()
 
-function pageContent(items: PdfText[]): string {
+function pageContent(items: PdfItem[]): string {
   return items
     .map((item) => {
+      if ('rect' in item) {
+        const [x, y, w, h] = item.rect
+        return `q ${num(item.gray)} g ${num(x)} ${num(y)} ${num(w)} ${num(h)} re f Q`
+      }
+      if ('line' in item) {
+        const [x1, y1, x2, y2] = item.line
+        return `q ${num(item.gray ?? 0)} G ${num(item.width ?? 0.5)} w ${num(x1)} ${num(y1)} m ${num(x2)} ${num(y2)} l S Q`
+      }
       const size = item.size ?? 10
       const x = item.align === 'right' ? item.x - textWidth(item.text, size, item.bold) : item.x
-      return `BT /${item.bold ? 'F2' : 'F1'} ${num(size)} Tf ${num(x)} ${num(item.y)} Td ${pdfString(item.text)} Tj ET`
+      const text = `BT /${item.bold ? 'F2' : 'F1'} ${num(size)} Tf ${num(x)} ${num(item.y)} Td ${pdfString(item.text)} Tj ET`
+      return item.gray ? `q ${num(item.gray)} g ${text} Q` : text
     })
     .join('\n')
 }
 
 /** The PDF file: one A4 page per list of texts. Everything written is ASCII, so lengths are byte counts. */
-export function textPdf(pages: PdfText[][], title = ''): Uint8Array {
+export function textPdf(pages: PdfItem[][], title = ''): Uint8Array {
   const objects: string[] = []
   const add = (body: string) => objects.push(body) // object number = index + 1
   add('<< /Type /Catalog /Pages 2 0 R >>')

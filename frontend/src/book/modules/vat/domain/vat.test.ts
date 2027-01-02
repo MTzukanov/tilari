@@ -3,13 +3,15 @@ import { registerPostingHooks } from '../../../kernel/postingHooks'
 import { saveVoucher } from '../../../posting'
 import { putCompany } from '../../../settings'
 import { SqliteDb } from '../../../sqlite'
-import { getVoucher } from '../../../vouchers'
+import { getAttachmentMeta, getVoucher } from '../../../vouchers'
 import { allPostingHooks } from '../../registry'
 import {
   buildVatHtml,
   computeVat,
   createVatReturn,
   creditCashBasisLines,
+  euroText,
+  existingVatFilings,
   nextVatPeriod,
   paymentRealizeLines,
 } from './vat'
@@ -230,7 +232,101 @@ describe('cash-basis VAT lifecycle', () => {
 })
 
 describe('createVatReturn', () => {
-  it('creates HTML attachment and stores boxes', async () => {
+  it('writes the voucher like Kitsas: laskupvm, NULL viite, alvprosentti 0, text maksettava, alv.pdf', async () => {
+    const db = await emptyVatDb()
+    saveVoucher(db, {
+      date: '2024-06-10',
+      type: 200,
+      status: 100,
+      title: 'Myynti',
+      entries: [
+        { account: 1910, debit_cents: 12550 },
+        { account: 3000, credit_cents: 10000, vat_code: 11, vat_percent: 25.5 },
+        { account: 2939, credit_cents: 2550, vat_code: 111, vat_percent: 25.5 },
+      ],
+    })
+    const id = createVatReturn(db, '2024-06-01', '2024-06-30')
+    const t = db.get<{ laskupvm: string | null; viite: string | null; json: string }>(
+      'SELECT laskupvm, viite, json FROM Tosite WHERE id = ?',
+      [id],
+    )!
+    expect(t.laskupvm).toBe('2024-06-30')
+    expect(t.viite).toBeNull()
+    expect(JSON.parse(t.json).alv.maksettava).toBe('25.50')
+    const lines = db.all<{ alvkoodi: number; alvprosentti: number | null }>(
+      'SELECT alvkoodi, alvprosentti FROM Vienti WHERE tosite = ?',
+      [id],
+    )
+    expect(lines.length).toBeGreaterThan(0)
+    for (const l of lines) expect(l).toEqual({ alvkoodi: 901, alvprosentti: 0 })
+    const att = db.all<{ nimi: string; roolinimi: string; tyyppi: string; data: Uint8Array }>(
+      'SELECT nimi, roolinimi, tyyppi, data FROM Liite WHERE tosite = ?',
+      [id],
+    )
+    expect(att.map((a) => [a.nimi, a.roolinimi, a.tyyppi])).toEqual([['alv.pdf', 'alv', 'application/pdf']])
+    const text = new TextDecoder('latin1').decode(att[0].data)
+    expect(text.startsWith('%PDF')).toBe(true)
+    expect(text).toContain('(Sivu 1/1)')
+    db.close()
+  })
+
+  it('keeps an alv.html report from an older Tilari version openable as HTML', async () => {
+    const db = await emptyVatDb()
+    saveVoucher(db, {
+      date: '2024-06-10',
+      type: 200,
+      status: 100,
+      title: 'Myynti',
+      entries: [
+        { account: 1910, debit_cents: 12550 },
+        { account: 3000, credit_cents: 10000, vat_code: 11, vat_percent: 25.5 },
+        { account: 2939, credit_cents: 2550, vat_code: 111, vat_percent: 25.5 },
+      ],
+    })
+    const id = createVatReturn(db, '2024-06-01', '2024-06-30')
+    db.run('DELETE FROM Liite WHERE tosite = ?', [id])
+    const html = new TextEncoder().encode('<!DOCTYPE html><p>ALV</p>')
+    db.run(`INSERT INTO Liite (tosite, nimi, roolinimi, tyyppi, data) VALUES (?, 'alv.html', 'alv', 'text/html', ?)`, [id, html])
+    const att = getVoucher(db, id)!.attachments
+    expect(att.map((a) => [a.name, a.role_name, a.type])).toEqual([['alv.html', 'alv', 'text/html']])
+    const meta = getAttachmentMeta(db, att[0].id)!
+    expect(meta.type).toBe('text/html')
+    expect(new TextDecoder().decode(meta.data!)).toContain('<p>ALV</p>')
+    db.close()
+  })
+
+  it('euroText writes euros like Kitsas Euro::toString', () => {
+    expect(euroText(487365)).toBe('4873.65')
+    expect(euroText(150)).toBe('1.50')
+    expect(euroText(0)).toBe('0.00')
+    expect(euroText(-5)).toBe('-0.05')
+    expect(euroText(-255000)).toBe('-2550.00')
+  })
+
+  it('reads a filed return with maksettava as text or as a number', async () => {
+    const db = await emptyVatDb()
+    for (const [start, end, maksettava] of [
+      ['2024-01-01', '2024-01-31', '12.34'],
+      ['2024-02-01', '2024-02-29', 56.78],
+    ] as const) {
+      saveVoucher(db, {
+        date: end,
+        type: 9100,
+        status: 100,
+        title: 'ALV',
+        json: { alv: { kausialkaa: start, kausipaattyy: end, maksettava } },
+        entries: [
+          { account: 2920, debit_cents: 100, vat_code: 901 },
+          { account: 1910, credit_cents: 100 },
+        ],
+      })
+    }
+    const payable = existingVatFilings(db).map((f) => f.vat_payable_cents)
+    expect(payable.sort()).toEqual([1234, 5678])
+    db.close()
+  })
+
+  it('creates the alv.pdf attachment and stores boxes', async () => {
     const db = await emptyVatDb()
     saveVoucher(db, {
       date: '2024-06-10',
@@ -247,7 +343,7 @@ describe('createVatReturn', () => {
     const v = getVoucher(db, id)!
     expect(v.type).toBe(9100)
     expect(v.title).toBe('Arvonlisäveroilmoitus 01.06.2024 - 30.06.2024')
-    expect(v.attachments.some((a) => a.name === 'alv.html')).toBe(true)
+    expect(v.attachments.some((a) => a.name === 'alv.pdf')).toBe(true)
     const alv = (v.json as { alv?: { boxes?: Record<string, number> } }).alv
     expect(alv?.boxes?.['301']).toBe(2550)
     const html = buildVatHtml(computeVat(db, '2024-06-01', '2024-06-30'), 'Testi')
@@ -336,7 +432,7 @@ describe('VAT like Kitsas AlvLaskelma', () => {
       [2920, 2550, null],
     ])
     const alv = getVoucher(db, id)!.json.alv as Record<string, unknown>
-    expect(alv).toMatchObject({ kausialkaa: '2024-05-01', kausipaattyy: '2024-05-31', maksettava: -25.5 })
+    expect(alv).toMatchObject({ kausialkaa: '2024-05-01', kausipaattyy: '2024-05-31', maksettava: '-25.50' })
     expect(alv.koodit).toEqual({ '307': 2550, '308': -2550 })
   })
 

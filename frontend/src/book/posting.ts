@@ -492,7 +492,13 @@ export function saveVoucher(
   const invoiceDate = payload.invoice_date !== undefined ? payload.invoice_date : existing?.invoice_date
   const dueDate = payload.due_date !== undefined ? payload.due_date : existing?.due_date
   const reference =
-    payload.reference !== undefined ? String(payload.reference ?? '') : raw ? (raw.viite as string | null) : ''
+    payload.reference === null
+      ? null
+      : payload.reference !== undefined
+        ? String(payload.reference)
+        : raw
+          ? (raw.viite as string | null)
+          : ''
   const jsonValue =
     payload.json === undefined
       ? raw
