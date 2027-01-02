@@ -145,7 +145,7 @@ export function OverviewView({
               </strong>
               <span className="muted">
                 {data.tax_unpaid_cents == null
-                  ? t('reports.overviewTaxEstimateHint')
+                  ? t('reports.overviewTaxEstimateHint', { rate: data.tax_rate_percent })
                   : t('reports.overviewTaxUnpaid', { amount: formatCents(data.tax_unpaid_cents) })}
               </span>
             </div>

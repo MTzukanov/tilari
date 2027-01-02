@@ -42,7 +42,10 @@ export function saleNet(price_snt: number, costs: SaleCosts, share_snt = 0): num
 
 /**
  * Selling price that returns every euro not yet recovered. Pre-tax: with a flat income tax
- * and losses usable against other profit, the after-tax break-even is the same price.
+ * and losses usable against other profit, the after-tax break-even is the same price. The
+ * corporate rate drops from 20 % to 18 % in tax year 2027 (`corporateTax.ts`), so losses
+ * deducted at 20 % against a later gain taxed at 18 % make the after-tax price differ slightly;
+ * the UI note says so and the figure stays pre-tax.
  */
 export function breakEvenPrice(unrecovered_snt: number, costs: SaleCosts, share_snt = 0): { price_snt: number; already_recovered: boolean } {
   return {

@@ -3,6 +3,19 @@
 Dated log of findings and decisions that are not obvious from the code. Newest first.
 Agent guide: [AGENTS.md](AGENTS.md).
 
+## 2027-01-02 - Corporate income tax 18 % from tax year 2027
+
+- Decision (ADR-036): the yhteisöveroprosentti is 20 % up to tax year 2026 and 18 % from tax year
+  2027. One helper, `frontend/src/book/corporateTax.ts` (`corporateTaxPercent` / `corporateTaxRate`
+  / `corporateTaxCents`), keyed by the fiscal year's END date (tax year = the calendar year the fiscal
+  year ends in, so 7/2026 - 6/2027 is all 18 %). Used by `taxFromBasis` (now takes `ends`), the
+  overview estimate (`tax_rate_percent` in the response), the tax dialog help, the stored
+  `verolaskelma.html` ("Tuloveron määrä (verokanta N %)"), the demo book and the break-even note.
+- Kitsas's TuloveroDialog hard-codes 20 % (`tulos / 5`), so from 2027 Kitsas's suggestion and
+  Tilari's differ; the amount is editable in both.
+- Noticed, not changed: Kitsas rounds `tulos / 5` to the nearest cent (`qRound64`), Tilari has
+  always dropped the cents (`Math.trunc`), so the suggestion can differ by 1 cent.
+
 ## 2026-12-31 - Payroll vouchers (type 500) can be posted; failed saves shown at the buttons
 
 - Defect: a payroll voucher Kitsas saves from a palkka.fi import (`Tosite.tyyppi 500`, lines

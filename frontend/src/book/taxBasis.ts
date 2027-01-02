@@ -1,14 +1,13 @@
 /**
- * Shared income-tax estimate: typed P&L sums and the Kitsas 20 % chain.
+ * Shared income-tax estimate: typed P&L sums and the Kitsas tax chain, at the corporate tax
+ * rate of the tax year in which the fiscal year ends (`corporateTax.ts`: 20 % to 2026, 18 % from 2027).
  * Used by the kernel overview and the period-end tax dialog — not a year-end
  * workflow. Stored `verolaskelma` lives on `Tilikausi.json` (`fiscalPeriod`).
  */
 import { asCents } from './cents'
+import { corporateTaxCents } from './corporateTax'
 import type { TaxCalculation } from './fiscalPeriod'
 import type { SqliteDb } from './sqlite'
-
-/** Kitsas books corporate income tax at a flat 20 %. */
-export const INCOME_TAX_DIVISOR = 5
 
 export type TaxBasis = {
   tulo_cents: number
@@ -45,15 +44,19 @@ export function computeTaxBasis(db: SqliteDb, starts: string, ends: string): Tax
   }
 }
 
-/** Kitsas tax chain: tulos → lopullinen tulos → 20 % vero → maksamaton. */
+/**
+ * Kitsas tax chain: tulos → lopullinen tulos → vero → maksamaton. Kitsas's dialog hard-codes
+ * 20 %; here the rate is the one of the fiscal year ending on `ends` (18 % from tax year 2027).
+ */
 export function taxFromBasis(
   basis: TaxBasis,
+  ends: string,
   opts: { tappio_cents?: number; vero_cents?: number } = {},
 ): TaxCalculation {
   const loss = Math.max(0, opts.tappio_cents ?? 0)
   const tulos = basis.tulo_cents - basis.taysivahennys_cents - Math.trunc(basis.puolivahennys_cents / 2)
   const loppuTulos = tulos - loss
-  const computed = loppuTulos > 0 ? Math.trunc(loppuTulos / INCOME_TAX_DIVISOR) : 0
+  const computed = corporateTaxCents(loppuTulos, ends)
   const vero = opts.vero_cents ?? computed
   return {
     tulo_cents: basis.tulo_cents,

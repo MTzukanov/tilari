@@ -1042,3 +1042,20 @@ correction would change the open year's income statement lines. The rental-objec
   agree while no object carries such interest.
 - **Later:** a payback month per object; a raise or other costs per object; the own bank loans; a forecast on the
   object's own page.
+
+## ADR-036 Corporate income tax by the tax year the fiscal year ends in (2027-01-02)
+
+- **Context:** the Finnish corporate income tax rate (TVL 124 §) is 20 % up to tax year 2026 and 18 % from tax year
+  2027. Tilari computed 20 % everywhere, copying Kitsas's `TuloveroDialog` (`tulos / 5`, hard-coded).
+- **Decision:** one helper, `frontend/src/book/corporateTax.ts`: `corporateTaxPercent(fiscalYearEnd)` is 20 until
+  2026 and 18 from 2027, `corporateTaxRate` the same as a fraction, `corporateTaxCents` the tax on a taxable amount
+  (cents dropped, nothing on a loss). A company's tax year is the calendar year in which its fiscal year ends (TVL 4 §,
+  EVL 4 §), so the rate goes by the fiscal year's **end date**; a year that straddles the change (1.7.2026 - 30.6.2027,
+  or a long first year ending in 2027) is taxed wholly at 18 %, never split by days.
+- Used by the tax chain (`taxFromBasis(basis, ends, ...)`), the overview estimate, the tax dialog, the stored
+  calculation (`verolaskelma.html` names the rate), the demo book and the break-even note. Texts interpolate the
+  rate instead of writing "20 %".
+- **Differs from Kitsas** from 2027: Kitsas's dialog still suggests 20 %. The amount stays editable in both, and the
+  9930 voucher has the same shape either way.
+- The break-even price stays pre-tax; its note says that losses deducted at 20 % against a gain taxed at 18 % move the
+  after-tax figure slightly.

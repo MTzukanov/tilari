@@ -4,6 +4,7 @@
  * the company documents linked on the company page. Every name, date and figure is invented (the
  * repo is public). Rows are inserted the way Kitsas stores them, like the other test books.
  */
+import { corporateTaxRate } from '../corporateTax'
 import { saveChanges } from '../modules/company/domain/overview'
 import type { CompanyChanges } from '../modules/company/domain/types'
 import { buildNewBook, PRACTICE_BUSINESS_ID } from '../newBook/createBook'
@@ -194,12 +195,12 @@ export async function buildDemoBook(): Promise<SqliteDb> {
     }
   }
 
-  // Closed years: income tax at 20 %, the rest after prepayments paid in the next summer.
+  // Closed years: income tax at the year's corporate rate, the rest after prepayments paid in the next summer.
   for (const year of [2024, 2025]) {
     const from = `${year}-01-01`
     const to = `${year}-12-31`
     const profit = -net("CAST(tili AS text) >= '3' AND tili NOT IN (9900, 9940)", from, to)
-    const tax = Math.round(profit * 0.2)
+    const tax = Math.round(profit * corporateTaxRate(to))
     const rest = tax - net(`tili = ${TAX_PREPAID}`, from, to)
     voucher(to, TYPE_INCOME_TAX, `Tuloverot ${year}`, [
       { account: TAX_PERIOD, debit: rest },
