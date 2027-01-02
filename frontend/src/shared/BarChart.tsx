@@ -6,6 +6,37 @@ export type BarSeries<K extends string> = {
   key: K
   className: string
   label: string
+  /** Series with the same `stack` share one bar, drawn as segments on top of each other. */
+  stack?: string
+}
+
+/** The bars beside each other at a point: one per series, or one per `stack` shared by its series. */
+export function barSlots<K extends string>(series: BarSeries<K>[]): BarSeries<K>[][] {
+  const slots = new Map<string, BarSeries<K>[]>()
+  for (const s of series) {
+    const id = s.stack ?? `key:${s.key}`
+    const slot = slots.get(id)
+    if (slot) slot.push(s)
+    else slots.set(id, [s])
+  }
+  return [...slots.values()]
+}
+
+/**
+ * The heights a point's bars reach: per slot, the sum of its positive values (stacked up from zero)
+ * and the sum of its negative ones (stacked down); an unstacked bar is its own value.
+ */
+export function barExtents<K extends string>(point: Record<K, number>, slots: BarSeries<K>[][]): number[] {
+  return slots.flatMap((slot) => {
+    let up = 0
+    let down = 0
+    for (const s of slot) {
+      const v = point[s.key]
+      if (v > 0) up += v
+      else down += v
+    }
+    return [up, down]
+  })
 }
 
 /** A line over the bars, one value per point; `className` styles its path, dots and axis labels. */
@@ -53,7 +84,7 @@ export function chartGrid(bars: number[] | null, line: number[] | null) {
 }
 
 /**
- * Grouped bars per point (one per series); negative values hang below the zero line. The side with
+ * Grouped bars per point (one per series, or one per `stack` with its series as segments); negative values hang below the zero line. The side with
  * the larger values gets two grid steps, the other side only the steps its values need. A `line`
  * is drawn over the bars on the same grid (`chartGrid`: its own scale on the right if larger). With
  * `onSelect` each point's column is a button (click, Enter or Space) and `selectedKey` is shaded;
@@ -91,8 +122,9 @@ export function BarChart<K extends string>({
   pointClass?: (key: string) => string | undefined
 }) {
   const { ref, width } = useChartWidth(680)
+  const slots = barSlots(series)
   const { up, down, leftStep, lineStep, rightStep } = chartGrid(
-    series.length ? points.flatMap((p) => series.map((s) => p[s.key])) : null,
+    series.length ? points.flatMap((p) => barExtents(p, slots)) : null,
     line?.values ?? null,
   )
   const height = 240
@@ -108,8 +140,8 @@ export function BarChart<K extends string>({
   const yOf = (value: number, step: number) => baseline - (value / step) * unit
   const groupW = plotW / Math.max(points.length, 1)
   const gap = Math.min(2, groupW * 0.08)
-  const barW = Math.max(0.5, Math.min(16, (groupW * 0.7 - gap * (series.length - 1)) / Math.max(1, series.length)))
-  const clusterW = series.length * barW + (series.length - 1) * gap
+  const barW = Math.max(0.5, Math.min(16, (groupW * 0.7 - gap * (slots.length - 1)) / Math.max(1, slots.length)))
+  const clusterW = slots.length * barW + (slots.length - 1) * gap
   const every = labelEvery(points.length, plotW, labelGap)
   const centre = (i: number) => padL + groupW * i + groupW / 2
   /** Grid steps from the bottom up; `i - down` keeps the zero step +0 (no "-0 €"). */
@@ -167,23 +199,31 @@ export function BarChart<K extends string>({
                 <title>{name}</title>
               </rect>
             ) : null}
-            {series.map((s, si) => {
-              const value = p[s.key]
-              if (value === 0) return null
-              const h = Math.abs(value / leftStep) * unit
-              const y = value >= 0 ? baseline - h : baseline
-              return (
-                <rect
-                  key={s.key}
-                  className={s.className}
-                  x={startX + si * (barW + gap)}
-                  y={y}
-                  width={barW}
-                  height={h}
-                >
-                  <title>{tooltip ? tooltip(p.key, s, value) : `${s.label}: ${formatCents(value)}`}</title>
-                </rect>
-              )
+            {slots.flatMap((slot, si) => {
+              // Stacked segments: positives pile up from zero, negatives hang down from it.
+              let above = 0
+              let below = 0
+              return slot.map((s) => {
+                const value = p[s.key]
+                if (value === 0) return null
+                const h = Math.abs(value / leftStep) * unit
+                const from = value >= 0 ? above : below
+                if (value >= 0) above += h
+                else below += h
+                const y = value >= 0 ? baseline - from - h : baseline + from
+                return (
+                  <rect
+                    key={s.key}
+                    className={s.className}
+                    x={startX + si * (barW + gap)}
+                    y={y}
+                    width={barW}
+                    height={h}
+                  >
+                    <title>{tooltip ? tooltip(p.key, s, value) : `${s.label}: ${formatCents(value)}`}</title>
+                  </rect>
+                )
+              })
             })}
             {i % every === 0 ? (
               <text className="overview-tick" x={centre(i)} y={height - 10} textAnchor="middle">

@@ -20,7 +20,7 @@ On start, Tilari can create a new Finnish business-chart book in the browser. De
 
 - Browser app: one HTML file, a local server, or a self-hosted locker
 - Time navigation (Month / financial year / all, prev/next) on reports and ledgers
-- Click-through reports: balance sheet → account ledger → voucher, plus an overview with monthly bars (turnover, profit, tax paid)
+- Click-through reports: balance sheet → account ledger → voucher, plus an overview with monthly bars (turnover, optional other income and expenses, profit, tax paid)
 - **Rental objects** (vuokrakohteet): per cost centre the money invested, cash flow, net yield,
   annual return (IRR), the selling price that returns every euro (after sale costs) and the
   object's documents, computed from the books; links and estimates live in Tilari's own

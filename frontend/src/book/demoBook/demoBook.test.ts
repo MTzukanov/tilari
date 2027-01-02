@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { computeOverview } from '../modules/company/domain/overview'
+import { computeOverview as computeSummary } from '../overview'
 import { SqliteDb } from '../sqlite'
 import { buildDemoBook } from './demoBook'
 
@@ -56,5 +57,18 @@ describe('demo book', () => {
     const json = JSON.stringify(overview)
     expect(json).toContain('2025-12-31')
     expect(json).toContain('dividend_annual_report')
+  })
+
+  it('has other income beside the turnover for the summary report', async () => {
+    const db = await SqliteDb.fromBytes(readFileSync(FILE))
+    const summary = computeSummary(db, '2025-12-31')
+    expect(summary.other_income_cents).toBeGreaterThan(2_400_00)
+    expect(summary.months.filter((m) => m.other_income_cents > 0).map((m) => m.key)).toEqual([
+      '2025-03',
+      '2025-06',
+      '2025-09',
+      '2025-12',
+    ])
+    expect(summary.turnover_cents + summary.other_income_cents - summary.expense_cents).toBe(summary.profit_cents)
   })
 })

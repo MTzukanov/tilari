@@ -1,6 +1,6 @@
 /**
  * An invented consulting company for the home-page screenshots (`testdb/tilari-demo.kitsas`):
- * three years of ordinary bookkeeping, two closed years with income tax and a dividend each, and
+ * three years of ordinary bookkeeping (with some deposit interest and a grant as other income), two closed years with income tax and a dividend each, and
  * the company documents linked on the company page. Every name, date and figure is invented (the
  * repo is public). Rows are inserted the way Kitsas stores them, like the other test books.
  */
@@ -32,6 +32,8 @@ const TAX_PERIOD = 9940
 const RETAINED = 2251
 const DISTRIBUTION = 2261
 const WITHHOLDING = 2921
+const INTEREST_INCOME = 9230
+const GRANTS = 3800
 
 type Line = {
   account: number
@@ -176,6 +178,20 @@ export async function buildDemoBook(): Promise<SqliteDb> {
       if (month === 3) expense(iso(year, month, 14), 7000, 890 * E, 'Koulutus Malli Oy', 'Koulutus')
       if (month === 1) expense(iso(year, month, 15), 8580, 480 * E, 'Vakuutus Esimerkki', 'Vastuuvakuutus', false)
       if (month === 1) expense(iso(year, month, 16), 8480, 120 * E, 'Yrittäjäyhdistys Esimerkki', 'Jäsenmaksu', false)
+      // Other income for the summary report: deposit interest each quarter (rahoitustuotot, tyyppi C).
+      if (month % 3 === 0) {
+        voucher(iso(year, month, 30), TYPE_OTHER, `Talletuskorko ${month / 3}/${year}`, [
+          { account: BANK, debit: (40 + month * 3 + (year - 2024) * 25) * E },
+          { account: INTEREST_INCOME, credit: (40 + month * 3 + (year - 2024) * 25) * E },
+        ])
+      }
+      // A one-off grant (liiketoiminnan muut tuotot, tyyppi C).
+      if (year === 2025 && month === 9) {
+        voucher(iso(year, month, 18), TYPE_OTHER, 'Kehittämisavustus', [
+          { account: BANK, debit: 2_400 * E },
+          { account: GRANTS, credit: 2_400 * E },
+        ])
+      }
       if (year === 2025 && month === 2) expense(iso(year, month, 10), 7680, 1_640 * E, 'Laitekauppa Malli Oy', 'Kannettava tietokone')
       // The quarter's VAT, paid on the 12th of the second month after it.
       if (month % 3 === 2 && !(year === 2024 && month === 2)) {
