@@ -373,7 +373,7 @@
     "overviewTaxPaid": "Income tax",
     "overviewTaxEstimate": "Estimated income tax",
     "overviewTaxEstimateBooked": "Income tax (calculated)",
-    "overviewTaxEstimateHint": "20 % of taxable profit, not including prior losses",
+    "overviewTaxEstimateHint": "{rate} % of taxable profit, not including prior losses",
     "overviewTaxUnpaid": "{amount} tax remaining",
     "overviewMonths": "Months in this financial year",
     "overviewYears": "Financial years",
@@ -879,7 +879,7 @@
       "colName": "Name",
       "colAmount": "Amount",
       "colType": "Type",
-      "help": "Tax is calculated at a 20 percent rate. The calculation is stored on the financial year and attached to the financial statements."
+      "help": "Tax is calculated at a {rate} percent rate (the corporate tax rate of the tax year in which the financial year ends: 20 % up to 2026, 18 % from 2027). The calculation is stored on the financial year and attached to the financial statements."
     },
     "print": {
       "popupBlocked": "The browser blocked the new tab. Allow pop-ups or download the financial statements as an HTML file."
@@ -1211,7 +1211,7 @@
       "explain": "Not yet recovered {unrecovered}. Sale costs of {pct} of the debt-free price and {fixed} come off; at this price every euro put into the object has come back.",
       "recovered": "The object has already returned the money invested; any price after sale costs is a gain.",
       "bookLoss": "No accounting loss at a price of at least {price} (book value + sale costs).",
-      "taxNote": "Taxes: when gains and losses are taxed at the same 20 % and a loss can be deducted from other profit, the after-tax break-even is the same figure.",
+      "taxNote": "Taxes: when gains and losses are taxed at the same rate and a loss can be deducted from other profit, the after-tax break-even is the same figure. The corporate tax rate falls from {old} % to {new} % from tax year 2027: losses deducted at {old} % against a gain taxed at {new} % move the after-tax figure slightly.",
       "calculate": "Calculate",
       "targetPrice": "Annual return {pct}: selling price {price}",
       "debtFreeCaption": "debt-free price, loan share {share} on {date}",

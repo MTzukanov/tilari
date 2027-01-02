@@ -1,4 +1,5 @@
 import { useState, type RefObject } from 'react'
+import { CORPORATE_TAX_18_FROM_YEAR, corporateTaxPercent } from '../../../book/corporateTax'
 import { housingShareMonths } from '../../../book/modules/properties/domain/housingLoan'
 import { grossPriceFor } from '../../../book/modules/properties/domain/returns'
 import { getBcp47, useI18n } from '../../../i18n'
@@ -50,7 +51,10 @@ function BreakEvenPanel({ d, onTarget }: { d: PropertyDetail; onTarget: (bp: num
             })}
       </p>
       <p className="muted">{t('properties.breakEven.bookLoss', { price: formatEuro(noBookLoss) })}</p>
-      <p className="muted">{t('properties.breakEven.taxNote')}</p>
+      <p className="muted">{t('properties.breakEven.taxNote', {
+          old: corporateTaxPercent(`${CORPORATE_TAX_18_FROM_YEAR - 1}-12-31`),
+          new: corporateTaxPercent(`${CORPORATE_TAX_18_FROM_YEAR}-12-31`),
+        })}</p>
       <div className="property-target">
         <label>
           {t('properties.field.targetReturn')}

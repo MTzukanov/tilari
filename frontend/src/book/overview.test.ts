@@ -13,6 +13,7 @@ describe('computeOverview', () => {
       expect(overview.profit_cents).toBe(PNL_2024)
       expect(typeof overview.tax_estimate_cents).toBe('number')
       expect(typeof overview.tax_unpaid_cents).toBe('number')
+      expect(overview.tax_rate_percent).toBe(20)
       expect(overview.tax_booked).toBe(false)
       expect(overview.months).toHaveLength(12)
       expect(overview.months.find((m) => m.key === '2024-03')).toEqual({

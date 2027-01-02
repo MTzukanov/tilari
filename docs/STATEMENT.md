@@ -90,9 +90,15 @@ Pre-filled from account types: `C`/`CL` income, `D`/`DP` fully deductible,
 ```
 result      = income − full deduction − half deduction / 2
 final       = result − prior loss
-tax         = final > 0 ? final × 20 % : 0
+tax         = final > 0 ? final × rate : 0     (cents dropped)
 unpaid      = tax − prepayments
 ```
+
+`rate` is the corporate income tax rate of the tax year in which the fiscal year ends
+(`frontend/src/book/corporateTax.ts`, ADR-036): 20 % up to tax year 2026, 18 % from tax year
+2027. A fiscal year that straddles the change (e.g. 1.7.2026 - 30.6.2027) is taxed wholly at
+the rate of the year it ends in. Kitsas's own dialog (`kitsas/arkisto/tuloverodialog.cpp`)
+hard-codes 20 % (`tulos / 5`); Tilari deliberately differs from 2027 on.
 
 Prior loss and the final tax amount are editable. The voucher debits
 `Tuloverojaksotustili` (default 9940) against `Tuloverosiirtovelat` (2968) or

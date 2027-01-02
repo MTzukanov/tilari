@@ -4,6 +4,7 @@ import { fiscalPeriodJson, isTaxBookingComplete, reconcileStoredTax } from './fi
 import { pnlAccount, SQL_POSTED } from './kernel/sqlFragments'
 import { monthKeys } from './months'
 import type { SqliteDb } from './sqlite'
+import { corporateTaxPercent } from './corporateTax'
 import { computeTaxBasis, taxFromBasis } from './taxBasis'
 import { TYPE_INCOME_TAX } from './vouchers'
 
@@ -30,8 +31,10 @@ export type OverviewResponse = {
   other_income_cents: number
   expense_cents: number
   profit_cents: number
-  /** Quick estimate from account types (20 % on taxable income). Null when already booked. */
+  /** Quick estimate from account types (the year's corporate tax rate on taxable income). */
   tax_estimate_cents: number | null
+  /** Corporate tax rate in whole percent for the period (20 to tax year 2026, 18 from 2027). */
+  tax_rate_percent: number
   /** Estimated tax minus prepaid (DVE). */
   tax_unpaid_cents: number | null
   tax_booked: boolean
@@ -201,7 +204,7 @@ export function computeOverview(db: SqliteDb, date: string): OverviewResponse {
   const estimate = stored
     ? { vero_cents: stored.vero_cents, jaaveroa_cents: stored.jaaveroa_cents }
     : (() => {
-        const tax = taxFromBasis(computeTaxBasis(db, period.starts, period.ends))
+        const tax = taxFromBasis(computeTaxBasis(db, period.starts, period.ends), period.ends)
         return { vero_cents: tax.vero_cents, jaaveroa_cents: tax.jaaveroa_cents }
       })()
 
@@ -213,6 +216,7 @@ export function computeOverview(db: SqliteDb, date: string): OverviewResponse {
     expense_cents: monthFold.expense_cents,
     profit_cents: monthFold.profit_cents,
     tax_estimate_cents: estimate.vero_cents,
+    tax_rate_percent: corporateTaxPercent(period.ends),
     tax_unpaid_cents: estimate.jaaveroa_cents,
     tax_booked: isTaxBookingComplete(taxBooked, stored),
     months: monthFold.points,

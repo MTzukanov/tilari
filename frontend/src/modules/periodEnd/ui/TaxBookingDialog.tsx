@@ -8,6 +8,7 @@ import {
   type TaxBreakdown,
   type TaxCalculation,
 } from '../api'
+import { corporateTaxPercent } from '../../../book/corporateTax'
 import { isTaxBookingComplete, taxFromBasis } from '../../../book/modules/periodEnd/domain/yearEnd'
 import { formatDate } from '../../../shared/dates'
 import { useI18n } from '../../../i18n'
@@ -145,12 +146,13 @@ export function TaxBookingDialog({
           puolivahennys_cents: parseEurInput(halfDeduct),
           ennakko_cents: parseEurInput(prepaid),
         },
+        ends,
         {
           tappio_cents: parseEurInput(loss),
           vero_cents: override == null ? undefined : parseEurInput(override),
         },
       ),
-    [income, fullDeduct, halfDeduct, prepaid, loss, override],
+    [income, fullDeduct, halfDeduct, prepaid, loss, override, ends],
   )
 
   async function runClear() {
@@ -323,6 +325,7 @@ export function TaxBookingDialog({
                       puolivahennys_cents: parseEurInput(halfDeduct),
                       ennakko_cents: parseEurInput(prepaid),
                     },
+                    ends,
                     { tappio_cents: parseEurInput(loss) },
                   ).vero_cents,
                 )}
@@ -345,7 +348,7 @@ export function TaxBookingDialog({
         </>
       ) : null}
 
-      <p className="muted">{t('yearEnd.tax.help')}</p>
+      <p className="muted">{t('yearEnd.tax.help', { rate: corporateTaxPercent(ends) })}</p>
     </ModalShell>
   )
 }

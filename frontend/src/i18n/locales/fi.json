@@ -373,7 +373,7 @@
     "overviewTaxPaid": "Tulovero",
     "overviewTaxEstimate": "Arvio tuloverosta",
     "overviewTaxEstimateBooked": "Tulovero (laskettu)",
-    "overviewTaxEstimateHint": "20 % verotettavasta tuloksesta, ei sisällä aiempaa tappiota",
+    "overviewTaxEstimateHint": "{rate} % verotettavasta tuloksesta, ei sisällä aiempaa tappiota",
     "overviewTaxUnpaid": "Jää veroa {amount}",
     "overviewMonths": "Kuukaudet tällä tilikaudella",
     "overviewYears": "Tilikaudet",
@@ -879,7 +879,7 @@
       "colName": "Nimi",
       "colAmount": "Summa",
       "colType": "Tyyppi",
-      "help": "Vero lasketaan 20 prosentin verokannalla. Laskelma tallennetaan tilikauden tietoihin ja liitetään tilinpäätökseen."
+      "help": "Vero lasketaan {rate} prosentin verokannalla (sen verovuoden yhteisöverokanta, jona tilikausi päättyy: 20 % vuoteen 2026, 18 % vuodesta 2027). Laskelma tallennetaan tilikauden tietoihin ja liitetään tilinpäätökseen."
     },
     "print": {
       "popupBlocked": "Selain esti uuden välilehden avaamisen. Salli ponnahdusikkunat tai lataa tilinpäätös HTML-tiedostona."
@@ -1211,7 +1211,7 @@
       "explain": "Palauttamatta {unrecovered}. Myyntikuluista {pct} lasketaan velattomasta hinnasta, lisäksi {fixed}; tällä hinnalla kaikki kohteeseen sijoitettu raha on palannut.",
       "recovered": "Kohde on jo tuonut sijoitetun rahan takaisin; mikä tahansa myyntihinta myyntikulujen jälkeen on voittoa.",
       "bookLoss": "Kirjanpidollista tappiota ei synny, kun hinta on vähintään {price} (kirjanpitoarvo + myyntikulut).",
-      "taxNote": "Verot: kun voitto ja tappio verotetaan samalla 20 %:lla ja tappio voidaan vähentää muusta tuloksesta, verojen jälkeinen nollahinta on sama luku.",
+      "taxNote": "Verot: kun voitto ja tappio verotetaan samalla verokannalla ja tappio voidaan vähentää muusta tuloksesta, verojen jälkeinen nollahinta on sama luku. Yhteisöverokanta laskee {old} %:sta {new} %:iin verovuodesta 2027: jos tappiot on vähennetty {old} %:n ja voitto verotetaan {new} %:n mukaan, verojen jälkeinen luku poikkeaa hieman.",
       "calculate": "Laske",
       "targetPrice": "Vuosituotto {pct}: myyntihinta {price}",
       "debtFreeCaption": "velaton hinta, velkaosuus {share} {date}",

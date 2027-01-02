@@ -429,7 +429,7 @@ function buildChecks(db: SqliteDb, input: CheckInput): CheckView[] {
   const wealthGap = input.netWealth - input.equity
   checks.push({ key: 'net_wealth', state: wealthGap ? 'crit' : 'ok', cents: wealthGap })
 
-  const estimate = input.storedEstimate ?? taxFromBasis(computeTaxBasis(db, input.starts, input.ends)).tulos_cents
+  const estimate = input.storedEstimate ?? taxFromBasis(computeTaxBasis(db, input.starts, input.ends), input.ends).tulos_cents
   const estimateGap = input.taxResult - usedGap - estimate
   checks.push({ key: 'estimate', state: estimateGap ? 'warn' : 'ok', cents: estimateGap })
 

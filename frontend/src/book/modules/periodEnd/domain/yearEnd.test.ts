@@ -232,7 +232,7 @@ describe('income tax', () => {
       taysivahennys_cents: 5_327_560,
       puolivahennys_cents: 0,
       ennakko_cents: 0,
-    })
+    }, '2024-12-31')
     expect(tax.tulos_cents).toBe(2_884_538)
     expect(tax.loppu_tulos_cents).toBe(2_884_538)
     expect(tax.vero_cents).toBe(576_907)
@@ -247,6 +247,7 @@ describe('income tax', () => {
         puolivahennys_cents: 100_000,
         ennakko_cents: 50_000,
       },
+      '2024-12-31',
       { tappio_cents: 250_000 },
     )
     expect(tax.tulos_cents).toBe(750_000)
@@ -255,13 +256,23 @@ describe('income tax', () => {
     expect(tax.jaaveroa_cents).toBe(50_000)
   })
 
+  it('uses 18 percent for a fiscal year ending in 2027 or later', () => {
+    const basis = { tulo_cents: 1_000_050, taysivahennys_cents: 0, puolivahennys_cents: 0, ennakko_cents: 30_000 }
+    expect(taxFromBasis(basis, '2026-12-31').vero_cents).toBe(200_010)
+    const tax = taxFromBasis(basis, '2027-12-31')
+    expect(tax.vero_cents).toBe(180_009)
+    expect(tax.jaaveroa_cents).toBe(150_009)
+    // A fiscal year 7/2026 - 6/2027 belongs to tax year 2027: 18 % for all of it.
+    expect(taxFromBasis(basis, '2027-06-30').vero_cents).toBe(180_009)
+  })
+
   it('charges no tax on a loss', () => {
     const tax = taxFromBasis({
       tulo_cents: 100_000,
       taysivahennys_cents: 300_000,
       puolivahennys_cents: 0,
       ennakko_cents: 0,
-    })
+    }, '2024-12-31')
     expect(tax.vero_cents).toBe(0)
   })
 
@@ -309,7 +320,7 @@ describe('income tax', () => {
     expect(breakdown.half_deduct.map((l) => l.account)).toEqual([4500])
     expect(breakdown.skipped).toEqual([])
 
-    const tax = taxFromBasis(basis)
+    const tax = taxFromBasis(basis, '2024-12-31')
     expect(tax.tulos_cents).toBe(550_000)
     expect(tax.vero_cents).toBe(110_000)
 
@@ -334,7 +345,7 @@ describe('income tax', () => {
       taysivahennys_cents: 0,
       puolivahennys_cents: 0,
       ennakko_cents: 100_000,
-    })
+    }, '2024-12-31')
     const result = createIncomeTax(db, '2024-12-31', tax)
     expect(result.voucher_id).toBeNull()
     expect(result.tax.vero_cents).toBe(100_000)
@@ -349,7 +360,7 @@ describe('income tax', () => {
       taysivahennys_cents: 0,
       puolivahennys_cents: 0,
       ennakko_cents: 0,
-    })
+    }, '2024-12-31')
     const { voucher_id, tax: booked } = createIncomeTax(db, '2024-12-31', tax)
     expect(voucher_id).toBeTruthy()
     expect(booked.booked_at).toBeTruthy()
@@ -377,7 +388,7 @@ describe('income tax', () => {
       taysivahennys_cents: 0,
       puolivahennys_cents: 0,
       ennakko_cents: 0,
-    })
+    }, '2024-12-31')
     const { voucher_id, tax: booked } = createIncomeTax(db, '2024-12-31', tax)
     db.run('UPDATE Tosite SET tila = 0 WHERE id = ?', [voucher_id])
 
@@ -407,7 +418,7 @@ describe('income tax', () => {
         taysivahennys_cents: 0,
         puolivahennys_cents: 0,
         ennakko_cents: 100_000,
-      }),
+      }, '2024-12-31'),
       booked_at: '2024-12-31T12:00:00.000Z',
     }
     expect(reconcileStoredTax(stored, false)).toBe(stored)
@@ -421,7 +432,7 @@ describe('income tax', () => {
       taysivahennys_cents: 0,
       puolivahennys_cents: 0,
       ennakko_cents: 0,
-    })
+    }, '2024-12-31')
     saveTaxCalculation(db, '2024-12-31', tax)
     clearTaxCalculation(db, '2024-12-31')
     const raw = fiscalPeriodJson(

@@ -373,7 +373,7 @@
     "overviewTaxPaid": "Ertragsteuer",
     "overviewTaxEstimate": "Geschätzte Ertragsteuer",
     "overviewTaxEstimateBooked": "Ertragsteuer (berechnet)",
-    "overviewTaxEstimateHint": "20 % vom steuerpflichtigen Ergebnis, ohne früheren Verlust",
+    "overviewTaxEstimateHint": "{rate} % vom steuerpflichtigen Ergebnis, ohne früheren Verlust",
     "overviewTaxUnpaid": "{amount} Steuer offen",
     "overviewMonths": "Monate in diesem Geschäftsjahr",
     "overviewYears": "Geschäftsjahre",
@@ -879,7 +879,7 @@
       "colName": "Name",
       "colAmount": "Betrag",
       "colType": "Typ",
-      "help": "Die Steuer wird mit einem Steuersatz von 20 Prozent berechnet. Die Berechnung wird beim Geschäftsjahr gespeichert und dem Jahresabschluss beigefügt."
+      "help": "Die Steuer wird mit einem Steuersatz von {rate} Prozent berechnet (Körperschaftsteuersatz des Steuerjahres, in dem das Geschäftsjahr endet: 20 % bis 2026, 18 % ab 2027). Die Berechnung wird beim Geschäftsjahr gespeichert und dem Jahresabschluss beigefügt."
     },
     "print": {
       "popupBlocked": "Der Browser hat den neuen Tab blockiert. Erlauben Sie Pop-ups oder laden Sie den Jahresabschluss als HTML-Datei herunter."
@@ -1211,7 +1211,7 @@
       "explain": "Noch nicht zurück {unrecovered}. Verkaufskosten von {pct} des schuldenfreien Preises und {fixed} gehen ab; zu diesem Preis ist jeder investierte Euro zurück.",
       "recovered": "Das Objekt hat das investierte Geld bereits zurückgebracht; jeder Preis nach Verkaufskosten ist Gewinn.",
       "bookLoss": "Kein buchhalterischer Verlust ab einem Preis von {price} (Buchwert + Verkaufskosten).",
-      "taxNote": "Steuern: Werden Gewinne und Verluste mit denselben 20 % besteuert und ist ein Verlust mit anderem Gewinn verrechenbar, ist der Break-even nach Steuern dieselbe Zahl.",
+      "taxNote": "Steuern: Werden Gewinne und Verluste mit demselben Satz besteuert und ist ein Verlust mit anderem Gewinn verrechenbar, ist der Break-even nach Steuern dieselbe Zahl. Der Körperschaftsteuersatz sinkt ab dem Steuerjahr 2027 von {old} % auf {new} %: Verluste, die mit {old} % abgezogen wurden, gegen einen mit {new} % besteuerten Gewinn verschieben die Zahl nach Steuern leicht.",
       "calculate": "Berechnen",
       "targetPrice": "Jahresrendite {pct}: Verkaufspreis {price}",
       "debtFreeCaption": "schuldenfreier Preis, Darlehensanteil {share} am {date}",

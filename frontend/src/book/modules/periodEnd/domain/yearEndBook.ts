@@ -3,6 +3,7 @@
  * `TuloveroDialog`: poisto 9910, jaksotus 9920 (closing + opening pair) and
  * tulovero 9930, whose calculation is also stored in `Tilikausi.json`.
  */
+import { corporateTaxPercent } from '../../../corporateTax'
 import { formatFiCents } from '../../../cents'
 import { PostingError } from '../../../errors'
 import { requireFiscalPeriodByEnd, updateFiscalPeriodJson, type TaxCalculation } from '../../../fiscalPeriod'
@@ -189,7 +190,7 @@ ${row('Puoleksi vähennyskelpoiset kulut', tax.puolivahennys_cents)}
 ${row('Verotettava tulos', tax.tulos_cents)}
 ${row('Vähennettävä aiempi tappio', tax.tappio_cents)}
 ${row('Lopullinen verotettava tulos', tax.loppu_tulos_cents)}
-${row('Tuloveron määrä', tax.vero_cents)}
+${row(`Tuloveron määrä (verokanta ${corporateTaxPercent(ends)} %)`, tax.vero_cents)}
 ${row('Maksetut ennakkoverot', tax.ennakko_cents)}
 <tr class="sum"><td>Maksamaton tulovero</td><td class="amt">${formatFiCents(tax.jaaveroa_cents)}</td></tr>
 </tbody></table>
