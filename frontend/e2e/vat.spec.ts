@@ -41,7 +41,7 @@ test.describe('VAT returns', () => {
     await openDeclareDialog(page)
     await confirmDeclare(page)
 
-    // Opens the type-9100 voucher with HTML attachment.
+    // Opens the type-9100 voucher with the alv.pdf attachment.
     await expectVatVoucherOpen(page)
     await expect(page.getByRole('row', { name: /Arvonlisävero \d/ }).first()).toBeVisible()
     await expectDirtyStatus(page, true)
@@ -53,7 +53,7 @@ test.describe('VAT returns', () => {
 
     await openDeclareDialog(page)
     await confirmDeclare(page)
-    await expect(page.getByRole('link', { name: 'alv.html' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'alv.pdf' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Sulje' }).click()
     await expectVatPeriod(page, '2024-02-01', '2024-02-29')

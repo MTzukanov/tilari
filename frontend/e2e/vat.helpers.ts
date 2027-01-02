@@ -69,7 +69,7 @@ export async function confirmDeclare(page: Page) {
 
 export async function expectVatVoucherOpen(page: Page) {
   await expectVoucherEditorOpen(page, /Arvonlisäveroilmoitus/)
-  await expect(page.getByRole('link', { name: 'alv.html' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'alv.pdf' })).toBeVisible()
 }
 
 export async function deleteCurrentVatVoucher(page: Page) {
