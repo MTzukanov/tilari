@@ -42,6 +42,24 @@ deleting text.
 - [x] Period summary for codes in DATA_MODEL
 - [x] Create type 9100 declaration voucher
 - [x] Do not auto-rewrite existing VAT lines on other vouchers
+- [x] `alv.pdf` report as Kitsas attaches it, readable layout (ADR-038)
+- [ ] Link the VAT payment to its return (Kitsas has no such feature). Design, Kitsas-compatible:
+  - The return's settlement line (credit on the settlement account, usually 2920, or the refund's debit)
+    starts its own tase-erä: `eraid = own Vienti.id`, as Kitsas does for an invoice line
+    (`tositeroute.cpp` writes era -1 as the line's id). The payment's 2920 debit (or the refund's credit)
+    carries that `eraid`. Kitsas's save stores `eraid` on any account (`tositeroute.cpp` binds the line's
+    `era.id`); 2920 is not itemized in the yritys chart (`Tili.json erittely`), so Kitsas's tase-erittely
+    lists only its balance and balances and reports do not change. To check before building: that Kitsas
+    keeps the `era` of a non-itemized line when it re-saves the voucher, and what its editor shows for it.
+  - Tilari: "Maksettu d.m.yyyy" (or "Palautettu") with a link to the payment voucher on the VAT page's
+    filings list and on the return voucher; open = the erä does not net to zero (like `eraOpenCents`). A
+    "Kirjaa maksu" button could prefill the payment (Debet 2920 with the erä / Kredit bank, amount, due
+    date). The PDF is written when the return is booked, so it would not show the payment unless it is
+    regenerated on request.
+  - tilari-bank-import: the Verohallinto rule books a tax payment on 2920 (refunds to 1761, or 2920 for a
+    VAT refund); it would look up the open VAT-return erä with the same amount (payable by due date, or the
+    refund by amount) and put its `eraid` on the 2920 line, and `import-vero` could check the links. One tax
+    payment covering several taxes (VAT + payroll) cannot link to one erä: leave those unlinked.
 
 ## Phase 5 — Balance-sheet items, year-end, settings
 

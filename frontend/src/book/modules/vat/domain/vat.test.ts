@@ -266,7 +266,7 @@ describe('createVatReturn', () => {
     expect(att.map((a) => [a.nimi, a.roolinimi, a.tyyppi])).toEqual([['alv.pdf', 'alv', 'application/pdf']])
     const text = new TextDecoder('latin1').decode(att[0].data)
     expect(text.startsWith('%PDF')).toBe(true)
-    expect(text).toContain('(301)')
+    expect(text).toContain('(Sivu 1/1)')
     db.close()
   })
 

@@ -39,7 +39,7 @@ export class VatService {
   }
 
   async createVat(startDate: string, endDate: string): Promise<VoucherDetail> {
-    const id = await this.kernel.mutate((db) => createVatReturn(db, startDate, endDate), (voucherId) => ({
+    const id = await this.kernel.mutate((db) => createVatReturn(db, startDate, endDate, this.kernel.today()), (voucherId) => ({
       kind: 'vat_create',
       params: { startDate, endDate, id: voucherId },
     }))

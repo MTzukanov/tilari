@@ -3,6 +3,22 @@
 Dated log of findings and decisions that are not obvious from the code. Newest first.
 Agent guide: [AGENTS.md](AGENTS.md).
 
+## 2027-01-02 - alv.pdf layout approved and built (ADR-038)
+
+- The owner approved a mockup (trimmed wording) and asked afterwards to drop the "Kirjauksen jälkeen 2939 ja
+  1763 ovat 0,00 €" line (now only a "Huom: ..." warning when a VAT account is not zero at the period end
+  after the entry) and to add what to book when the tax is paid (part 4 "Maksu": Debet the settlement
+  account, e.g. 2920, / Kredit bank, with `VeroOmaViite`; the refund mirrored). tilari-bank-import books a
+  payment to Verohallinto on 2920, so the instruction matches it.
+- Data `vatReport.ts`, layout `vatPdf.ts`; tests in `vatPdf.test.ts` (invented book). `createVatReturn`
+  takes `today` (the practice clock via the VAT service) for the "laadittu" date.
+- Linking the payment to the return (own tase-erä on the 2920 line) is written to docs/ROADMAP.md Phase 4,
+  not built.
+- Preview dialog still shows the old HTML; it could follow the PDF later.
+- Noticed, not changed: the demo book (`demoBook.ts`) books purchase VAT with code 121 (Kitsas: 221 is the
+  deduction; 121 counts as tax), and it has no VAT returns; its first open VAT period (2024 Q1) is behind
+  the lock date, so the demo cannot book a VAT return.
+
 ## 2027-01-02 - VAT return voucher matches Kitsas (alv.pdf, laskupvm, viite, alvprosentti, maksettava)
 
 - Found by posting the same VAT returns in Tilari and in Kitsas desktop and comparing the files: the accounting

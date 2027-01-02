@@ -1,5 +1,5 @@
 import { getSettings } from '../../../access'
-import { isPracticeValue } from '../../../clock'
+import { wallToday } from '../../../clock'
 import { asCents } from '../../../cents'
 import { PostingError } from '../../../errors'
 import { saveVoucher } from '../../../posting'
@@ -24,6 +24,7 @@ import {
 } from './vatPeriod'
 import { vatCodeTitle, VAT_BOX_TITLES } from './vatLabels'
 import { buildVatPdf } from './vatPdf'
+import { vatReport } from './vatReport'
 import { TYPE_VAT_RETURN } from '../../../vouchers'
 
 export {
@@ -42,6 +43,7 @@ export {
 } from './vatCashBasis'
 export { vatBoxTitle, vatCodeTitle, VAT_BOX_TITLES, VAT_CODE_TITLES } from './vatLabels'
 export { buildVatPdf } from './vatPdf'
+export { vatReport, type VatReport } from './vatReport'
 
 const BOX_LABELS = VAT_BOX_TITLES
 
@@ -724,7 +726,8 @@ function settlementLines(db: SqliteDb, verot: number, vahennys: number, label: s
   return lines
 }
 
-export function createVatReturn(db: SqliteDb, startDate: string, endDate: string): number {
+/** `today`: the day printed on the report (the practice clock in a practice book). */
+export function createVatReturn(db: SqliteDb, startDate: string, endDate: string, today: string = wallToday()): number {
   if (periodAlreadyFiled(db, startDate, endDate)) {
     throw new PostingError(`ALV-jakso ${startDate} – ${endDate} on jo ilmoitettu`, 409)
   }
@@ -746,7 +749,6 @@ export function createVatReturn(db: SqliteDb, startDate: string, endDate: string
     throw new PostingError('Ei ALV-vientia talle jaksolle')
   }
 
-  const settings = getSettings(db, ['Nimi', 'Harjoitus'])
   const label = `Arvonlisävero ${formatKitsasDate(startDate)} - ${formatKitsasDate(endDate)}`
   const lines: SaveEntryInput[] = [
     ...corrections,
@@ -790,9 +792,7 @@ export function createVatReturn(db: SqliteDb, startDate: string, endDate: string
   const detail = summary.detail.map((d) => (d.voucher_id === 0 ? { ...d, voucher_id: voucherId } : d))
   // Kitsas AlvLaskelma::tallenna: liitteet()->lisaa(rk.pdf(), "alv.pdf", "alv"). Its viewer shows
   // PDFs, not HTML; books from older Tilari versions keep their alv.html (shown by its stored type).
-  const bytes = buildVatPdf({ ...summary, detail }, settings.Nimi || '', {
-    practice: isPracticeValue(settings.Harjoitus),
-  })
+  const bytes = buildVatPdf(vatReport(db, { ...summary, detail }, voucherId, today))
   const sha = sha256hexSync(bytes)
   db.run(
     'INSERT INTO Liite (tosite, nimi, roolinimi, tyyppi, sha, data) VALUES (?, ?, ?, ?, ?, ?)',
