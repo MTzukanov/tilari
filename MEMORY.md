@@ -10,9 +10,10 @@ Agent guide: [AGENTS.md](AGENTS.md).
   period, split by Kitsas account type (`Tili.tyyppi`, `kitsas/db/tilityyppimodel.cpp`): CL/CLZ
   liikevaihto, other C*/CZ other income, every other result account an expense (income taxes
   included), so turnover + other income - expenses = profit exactly. No account numbers are used.
-- Options above the charts, remembered in `tilari.reports.overviewChart`: show other income
-  (stacked on the turnover bar, or merged into one "Tulot yhteensä" bar) and show expenses. The
-  default is the old view. `BarChart` series take a `stack` id for segments in one bar.
+- Options above the charts, remembered in `tilari.reports.overviewChart`: show expenses (first)
+  and show other income, stacked on the turnover bar or as its own bar beside it ("Erillisenä").
+  A "merged" one-bar mode was offered in the first PR draft and replaced on the owner's wish; a
+  stored `merged` reads as `separate`. The default is the old view. `BarChart` series take a `stack` id for segments in one bar.
 - Known edges of the type split: an income-typed account in an expense range (the yritys chart's
   7060 Kela refunds, 4270, 8610 ...) counts as other income, not as a lower expense; the chart's
   3470/3480 (dividend/interest income of investment companies) are CL, so they count as liikevaihto.

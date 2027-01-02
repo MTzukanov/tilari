@@ -8,7 +8,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const demoBook = path.join(repoRoot, 'testdb', 'tilari-demo.kitsas')
 
 test.describe('summary report options', () => {
-  test('other income stacked or merged and an expenses bar, remembered, on a phone too', async ({ page }) => {
+  test('an expenses bar and other income stacked or separate, remembered, on a phone too', async ({ page }) => {
     test.setTimeout(120_000)
     await openBook(page, demoBook, 'Esimerkki Konsultointi Oy')
     await page.goto('/#/overview')
@@ -16,7 +16,8 @@ test.describe('summary report options', () => {
     const months = page.locator('.overview-panel').first()
     const options = page.locator('.overview-options')
 
-    // Default: liikevaihto and tulos only, as before.
+    // Default: liikevaihto and tulos only, as before. The expenses option comes first.
+    await expect(options.locator('label').first()).toHaveText('Näytä kulut')
     await expect(months.locator('.overview-legend')).toHaveText(/^Liikevaihto\s*Tulos$/)
     await expect(months.locator('rect.overview-bar-other')).toHaveCount(0)
     await expect(options.getByRole('radio', { name: 'Pinottuna' })).toBeDisabled()
@@ -27,11 +28,15 @@ test.describe('summary report options', () => {
     await expect(months.locator('rect.overview-bar-other')).toHaveCount(4)
     await expect(page.locator('.overview-kpi-label', { hasText: /^Muut tuotot$/ })).toBeVisible()
 
-    // Merged: one income bar, no segments.
-    await options.getByText('Yhdistettynä').click()
-    await expect(months.locator('rect.overview-bar-other')).toHaveCount(0)
-    await expect(months.locator('rect.overview-bar-income')).toHaveCount(12)
-    await expect(page.locator('.overview-kpi-label', { hasText: /^Tulot yhteensä$/ })).toBeVisible()
+    // Separate: other income is its own bar beside liikevaihto, not on top of it.
+    const stackedX = await months.locator('rect.overview-bar-other').first().getAttribute('x')
+    const turnoverX = await months.locator('rect.overview-bar-turnover').nth(2).getAttribute('x')
+    expect(stackedX).toBe(turnoverX)
+    await options.getByText('Erillisenä').click()
+    await expect(months.locator('rect.overview-bar-other')).toHaveCount(4)
+    const separateX = Number(await months.locator('rect.overview-bar-other').first().getAttribute('x'))
+    expect(separateX).toBeGreaterThan(Number(await months.locator('rect.overview-bar-turnover').nth(2).getAttribute('x')))
+    await expect(page.locator('.overview-kpi-label', { hasText: /^Muut tuotot$/ })).toBeVisible()
 
     await options.getByRole('checkbox', { name: 'Näytä kulut' }).check()
     await expect(months.locator('rect.overview-bar-expense')).toHaveCount(12)
@@ -41,7 +46,7 @@ test.describe('summary report options', () => {
     await expect(page.locator('.overview-options').getByRole('checkbox', { name: 'Näytä kulut' })).toBeChecked({
       timeout: 60_000,
     })
-    await expect(page.locator('.overview-options').getByRole('radio', { name: 'Yhdistettynä' })).toBeChecked()
+    await expect(page.locator('.overview-options').getByRole('radio', { name: 'Erillisenä' })).toBeChecked()
 
     // A phone: the options stack and nothing runs off the side.
     await page.setViewportSize({ width: 375, height: 800 })

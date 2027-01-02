@@ -9,7 +9,6 @@ import {
   loadOverviewOptions,
   overviewSeries,
   saveOverviewOptions,
-  withIncomeTotal,
   type OverviewLabels,
   type OverviewOptions,
 } from './overviewOptions'
@@ -82,7 +81,6 @@ export function OverviewView({
   const labels: OverviewLabels = {
     turnover: t('reports.overviewTurnover'),
     otherIncome: t('reports.overviewOtherIncome'),
-    income: t('reports.overviewIncomeTotal'),
     expenses: t('reports.overviewExpenses'),
     profit: t('reports.overviewProfit'),
     taxPaid: t('reports.overviewTaxPaid'),
@@ -97,7 +95,7 @@ export function OverviewView({
     stacked: boolean,
   ) =>
     stacked && point
-      ? `${label}: ${formatCents(value)} (${labels.income}: ${formatCents(point.turnover_cents + point.other_income_cents)})`
+      ? `${label}: ${formatCents(value)} (${t('reports.overviewIncomeTotal')}: ${formatCents(point.turnover_cents + point.other_income_cents)})`
       : `${label}: ${formatCents(value)}`
   const legend = (series: typeof yearSeries) => (
     <div className="overview-legend" aria-hidden="true">
@@ -140,27 +138,14 @@ export function OverviewView({
       {data ? (
         <>
           <div className="overview-kpis">
-            {options.otherIncome && options.incomeMode === 'merged' ? (
-              <div className="overview-kpi">
-                <span className="overview-kpi-label">{t('reports.overviewIncomeTotal')}</span>
-                <strong>{formatCents(data.turnover_cents + data.other_income_cents)}</strong>
-                <span className="muted">
-                  {t('reports.overviewIncomeParts', {
-                    turnover: formatCents(data.turnover_cents),
-                    other: formatCents(data.other_income_cents),
-                  })}
-                </span>
-              </div>
-            ) : (
-              <div className="overview-kpi">
-                <span className="overview-kpi-label">{t('reports.overviewTurnover')}</span>
-                <strong>{formatCents(data.turnover_cents)}</strong>
-                <span className="muted">
-                  {data.period.starts} – {data.period.ends}
-                </span>
-              </div>
-            )}
-            {options.otherIncome && options.incomeMode === 'stacked' ? (
+            <div className="overview-kpi">
+              <span className="overview-kpi-label">{t('reports.overviewTurnover')}</span>
+              <strong>{formatCents(data.turnover_cents)}</strong>
+              <span className="muted">
+                {data.period.starts} – {data.period.ends}
+              </span>
+            </div>
+            {options.otherIncome ? (
               <div className="overview-kpi">
                 <span className="overview-kpi-label">{t('reports.overviewOtherIncome')}</span>
                 <strong className={data.other_income_cents < 0 ? 'neg' : undefined}>
@@ -206,7 +191,7 @@ export function OverviewView({
             <h3>{t('reports.overviewMonths')}</h3>
             {legend(monthSeries)}
             <BarChart
-              points={data.months.map(withIncomeTotal)}
+              points={data.months}
               series={monthSeries}
               labelFor={(key) => monthLabel(key, chartLocale)}
               locale={chartLocale}
@@ -220,7 +205,7 @@ export function OverviewView({
             <h3>{t('reports.overviewYears')}</h3>
             {legend(yearSeries)}
             <BarChart
-              points={data.years.map(withIncomeTotal)}
+              points={data.years}
               series={yearSeries}
               labelFor={(key) => key}
               locale={chartLocale}
@@ -235,7 +220,7 @@ export function OverviewView({
   )
 }
 
-/** The summary's chart options: other income (stacked or as one bar) and the expenses; remembered in this browser. */
+/** The summary's chart options: the expenses and other income (stacked or as its own bar); remembered in this browser. */
 export function OverviewChecks({
   options,
   onOptions,
@@ -249,6 +234,14 @@ export function OverviewChecks({
       <label className="allocation-check">
         <input
           type="checkbox"
+          checked={options.expenses}
+          onChange={() => onOptions({ ...options, expenses: !options.expenses })}
+        />
+        {t('reports.overviewShowExpenses')}
+      </label>
+      <label className="allocation-check">
+        <input
+          type="checkbox"
           checked={options.otherIncome}
           onChange={() => onOptions({ ...options, otherIncome: !options.otherIncome })}
         />
@@ -259,7 +252,7 @@ export function OverviewChecks({
         role="radiogroup"
         aria-label={t('reports.overviewIncomeMode')}
       >
-        {(['stacked', 'merged'] as const).map((mode) => (
+        {(['stacked', 'separate'] as const).map((mode) => (
           <label key={mode} className={`nav-radio ${options.incomeMode === mode ? 'is-active' : ''}`}>
             <input
               type="radio"
@@ -268,18 +261,10 @@ export function OverviewChecks({
               disabled={!options.otherIncome}
               onChange={() => onOptions({ ...options, incomeMode: mode })}
             />
-            {t(mode === 'stacked' ? 'reports.overviewStacked' : 'reports.overviewMerged')}
+            {t(mode === 'stacked' ? 'reports.overviewStacked' : 'reports.overviewSeparate')}
           </label>
         ))}
       </div>
-      <label className="allocation-check">
-        <input
-          type="checkbox"
-          checked={options.expenses}
-          onChange={() => onOptions({ ...options, expenses: !options.expenses })}
-        />
-        {t('reports.overviewShowExpenses')}
-      </label>
     </div>
   )
 }

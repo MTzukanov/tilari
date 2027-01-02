@@ -1551,13 +1551,9 @@ button.status-chip:focus-visible {
   background: #c45c26;
 }
 
-/* Summary options: other income on top of liikevaihto (lighter green), all income merged, expenses. */
+/* Summary options: other income (lighter green, on top of or beside liikevaihto) and expenses. */
 .overview-swatch.other {
   background: #7fb89e;
-}
-
-.overview-swatch.income {
-  background: #1f6b54;
 }
 
 .overview-swatch.expense {
@@ -1648,10 +1644,6 @@ button.status-chip:focus-visible {
 
 .overview-bar-other {
   fill: #7fb89e;
-}
-
-.overview-bar-income {
-  fill: #1f6b54;
 }
 
 .overview-bar-expense {
