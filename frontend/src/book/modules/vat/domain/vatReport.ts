@@ -77,8 +77,6 @@ export type VatReport = {
   leftovers: { account: number; name: string; cents: number }[]
   /** The line the net tax is settled on (null when tax and deductions cancel out). */
   settlement: { account: number; name: string; cents: number } | null
-  /** Asetus VeroOmaViite (reference for self-assessed taxes), '' when not set. */
-  tax_reference: string
   /** Cash basis only: unpaid invoices whose VAT moves to a later period. */
   open_sales: VatOpenItem[] | null
   open_purchases: VatOpenItem[] | null
@@ -374,7 +372,7 @@ function openParkedAt(db: SqliteDb, date: string, sales: boolean): VatOpenItem[]
 
 /** Everything `buildVatPdf` prints, read after the return voucher `voucherId` is saved. */
 export function vatReport(db: SqliteDb, summary: VatSummary, voucherId: number, today: string): VatReport {
-  const settings = getSettings(db, ['Nimi', 'Ytunnus', 'Harjoitus', 'VeroOmaViite'])
+  const settings = getSettings(db, ['Nimi', 'Ytunnus', 'Harjoitus'])
   const voucher = db.get<{ tunniste: number | null; sarja: string | null; pvm: string }>(
     'SELECT tunniste, sarja, pvm FROM Tosite WHERE id = ?',
     [voucherId],
@@ -440,7 +438,6 @@ export function vatReport(db: SqliteDb, summary: VatSummary, voucherId: number, 
     posting,
     leftovers,
     settlement,
-    tax_reference: (settings.VeroOmaViite || '').trim(),
     open_sales: summary.cash_basis ? openParkedAt(db, summary.end_date, true) : null,
     open_purchases: summary.cash_basis ? openParkedAt(db, summary.end_date, false) : null,
   }

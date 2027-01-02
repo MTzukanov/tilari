@@ -55,8 +55,8 @@ document). This page uses English.
     tax realized on payment with the net from the rate); bank boilerplate is dropped from the texts;
   - 3 *Kirjaus*: the return's own lines; a warning only when the VAT liability or receivable account is not
     zero at the period end after the entry;
-  - 4 *Maksu*: what to book when the tax is paid (Debet the settlement account / Kredit bank, with
-    `VeroOmaViite`) or when the refund arrives;
+  - 4 *Maksu*: what to book when the tax is paid (Debet the settlement account / Kredit bank; no
+    reference number, which comes with the tax office's payment details) or when the refund arrives;
   - 5 *Siirtyy seuraaville kausille* (cash basis): unpaid invoices whose VAT is reported later.
   Rows and table starts are kept together across pages; a table that goes on repeats its heading.
   Older books may hold an `alv.html` report from earlier Tilari versions; it is kept and shown as HTML.

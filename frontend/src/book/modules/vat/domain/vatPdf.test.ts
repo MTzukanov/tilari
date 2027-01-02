@@ -249,8 +249,9 @@ describe('buildVatPdf', () => {
     expect(all).toContain('Ohjelmistokulut · Pilvipalvelu 3/2031')
     expect(paymentLines(report)).toEqual([
       'Kun maksat OmaVerossa: kirjaa Debet 2920 Verovelka (oma-aloitteiset verot) 513,30 € / Kredit pankkitili.',
-      'Maksa oma-aloitteisten verojen viitenumerolla RF00 1234 5678.',
     ])
+    // The reference and bank account come with the tax office's own payment details, not from the book.
+    expect(all.some((t) => t.includes('viitenumero'))).toBe(false)
     const footer = all.find((t) => t.startsWith('Esimerkki Oy · Arvonlisäveroilmoitus'))
     expect(footer).toBe(`Esimerkki Oy · Arvonlisäveroilmoitus 1.3.–31.3.2031 · tosite ${report.voucher} · laadittu Tilarissa 2.4.2031`)
     expect(all.filter((t) => t.startsWith('Sivu ')).length).toBeGreaterThan(0)

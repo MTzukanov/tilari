@@ -8,7 +8,7 @@ Agent guide: [AGENTS.md](AGENTS.md).
 - The owner approved a mockup (trimmed wording) and asked afterwards to drop the "Kirjauksen jälkeen 2939 ja
   1763 ovat 0,00 €" line (now only a "Huom: ..." warning when a VAT account is not zero at the period end
   after the entry) and to add what to book when the tax is paid (part 4 "Maksu": Debet the settlement
-  account, e.g. 2920, / Kredit bank, with `VeroOmaViite`; the refund mirrored). tilari-bank-import books a
+  account, e.g. 2920, / Kredit bank; the refund mirrored; no reference number - owner 2027-01-02: it comes with the tax office's payment details, and `VeroOmaViite` can be stale). tilari-bank-import books a
   payment to Verohallinto on 2920, so the instruction matches it.
 - Data `vatReport.ts`, layout `vatPdf.ts`; tests in `vatPdf.test.ts` (invented book). `createVatReturn`
   takes `today` (the practice clock via the VAT service) for the "laadittu" date.

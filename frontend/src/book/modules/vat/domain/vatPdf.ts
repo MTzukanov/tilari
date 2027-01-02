@@ -479,11 +479,7 @@ export function paymentLines(report: VatReport): string[] {
   if (!s) return []
   const account = `${s.account} ${s.name}`.trim()
   if (report.payable_cents >= 0) {
-    const ref = report.tax_reference ? ` ${report.tax_reference}` : ''
-    return [
-      `Kun maksat OmaVerossa: kirjaa Debet ${account} ${eur(s.cents)} € / Kredit pankkitili.`,
-      `Maksa oma-aloitteisten verojen viitenumerolla${ref}.`,
-    ]
+    return [`Kun maksat OmaVerossa: kirjaa Debet ${account} ${eur(s.cents)} € / Kredit pankkitili.`]
   }
   return [`Kun palautus tulee tilille: kirjaa Debet pankkitili / Kredit ${account} ${eur(s.cents)} €.`]
 }
