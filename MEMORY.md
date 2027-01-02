@@ -3,6 +3,23 @@
 Dated log of findings and decisions that are not obvious from the code. Newest first.
 Agent guide: [AGENTS.md](AGENTS.md).
 
+## 2027-01-02 - Summary report (Yhteenveto) can show other income and expenses
+
+- The summary showed only liikevaihto as income. `computeOverview` (`frontend/src/book/overview.ts`)
+  now also returns `other_income_cents` and `expense_cents` per month, per fiscal year and for the
+  period, split by Kitsas account type (`Tili.tyyppi`, `kitsas/db/tilityyppimodel.cpp`): CL/CLZ
+  liikevaihto, other C*/CZ other income, every other result account an expense (income taxes
+  included), so turnover + other income - expenses = profit exactly. No account numbers are used.
+- Options above the charts, remembered in `tilari.reports.overviewChart`: show expenses (first)
+  and show other income, stacked on the turnover bar or as its own bar beside it ("Erillisenä").
+  A "merged" one-bar mode was offered in the first PR draft and replaced on the owner's wish; a
+  stored `merged` reads as `separate`. The default is the old view. `BarChart` series take a `stack` id for segments in one bar.
+- Known edges of the type split: an income-typed account in an expense range (the yritys chart's
+  7060 Kela refunds, 4270, 8610 ...) counts as other income, not as a lower expense; the chart's
+  3470/3480 (dividend/interest income of investment companies) are CL, so they count as liikevaihto.
+- The demo book got quarterly deposit interest (9230) and a 2025 grant (3800) so the options
+  show something; `testdb/tilari-demo.kitsas` rebuilt. Site screenshots were not re-taken.
+
 ## 2026-12-31 - Payroll vouchers (type 500) can be posted; failed saves shown at the buttons
 
 - Defect: a payroll voucher Kitsas saves from a palkka.fi import (`Tosite.tyyppi 500`, lines
