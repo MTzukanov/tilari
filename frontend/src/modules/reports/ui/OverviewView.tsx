@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { fetchOverview, type OverviewResponse, type Period } from '../../../api'
 import { getBcp47, useI18n } from '../../../i18n'
-import { BarChart, type BarSeries } from '../../../shared/BarChart'
+import { BarChart } from '../../../shared/BarChart'
 import { formatCents } from '../../../shared/money'
 import { PeriodNav } from '../../../shared/PeriodNav'
 import { usePeriodNav } from '../../../shared/usePeriodNav'
-
-type SeriesKey = 'turnover_cents' | 'profit_cents' | 'tax_paid_cents'
-
-type SeriesDef = BarSeries<SeriesKey>
+import {
+  loadOverviewOptions,
+  overviewSeries,
+  saveOverviewOptions,
+  withIncomeTotal,
+  type OverviewLabels,
+  type OverviewOptions,
+} from './overviewOptions'
 
 function monthLabel(key: string, locale: string): string {
   const [y, m] = key.split('-').map(Number)
@@ -68,27 +72,43 @@ export function OverviewView({
     }
   }, [nav.end_date])
 
+  const [options, setOptionsState] = useState<OverviewOptions>(loadOverviewOptions)
+  const setOptions = (next: OverviewOptions) => {
+    setOptionsState(next)
+    saveOverviewOptions(next)
+  }
+
   const chartLocale = getBcp47()
-  const monthSeries: SeriesDef[] = [
-    {
-      key: 'turnover_cents',
-      className: 'overview-bar-turnover',
-      label: t('reports.overviewTurnover'),
-    },
-    {
-      key: 'profit_cents',
-      className: 'overview-bar-profit',
-      label: t('reports.overviewProfit'),
-    },
-  ]
-  const yearSeries: SeriesDef[] = [
-    ...monthSeries,
-    {
-      key: 'tax_paid_cents',
-      className: 'overview-bar-tax',
-      label: t('reports.overviewTaxPaid'),
-    },
-  ]
+  const labels: OverviewLabels = {
+    turnover: t('reports.overviewTurnover'),
+    otherIncome: t('reports.overviewOtherIncome'),
+    income: t('reports.overviewIncomeTotal'),
+    expenses: t('reports.overviewExpenses'),
+    profit: t('reports.overviewProfit'),
+    taxPaid: t('reports.overviewTaxPaid'),
+  }
+  const monthSeries = overviewSeries(options, labels, false)
+  const yearSeries = overviewSeries(options, labels, true)
+  // A stacked segment's hover text also names the bar's total.
+  const tooltip = (
+    point: { turnover_cents: number; other_income_cents: number } | undefined,
+    label: string,
+    value: number,
+    stacked: boolean,
+  ) =>
+    stacked && point
+      ? `${label}: ${formatCents(value)} (${labels.income}: ${formatCents(point.turnover_cents + point.other_income_cents)})`
+      : `${label}: ${formatCents(value)}`
+  const legend = (series: typeof yearSeries) => (
+    <div className="overview-legend" aria-hidden="true">
+      {series.map((s) => (
+        <span key={s.key}>
+          <i className={`overview-swatch ${s.swatch}`} />
+          {s.label}
+        </span>
+      ))}
+    </div>
+  )
 
   return (
     <div className="overview">
@@ -120,13 +140,42 @@ export function OverviewView({
       {data ? (
         <>
           <div className="overview-kpis">
-            <div className="overview-kpi">
-              <span className="overview-kpi-label">{t('reports.overviewTurnover')}</span>
-              <strong>{formatCents(data.turnover_cents)}</strong>
-              <span className="muted">
-                {data.period.starts} – {data.period.ends}
-              </span>
-            </div>
+            {options.otherIncome && options.incomeMode === 'merged' ? (
+              <div className="overview-kpi">
+                <span className="overview-kpi-label">{t('reports.overviewIncomeTotal')}</span>
+                <strong>{formatCents(data.turnover_cents + data.other_income_cents)}</strong>
+                <span className="muted">
+                  {t('reports.overviewIncomeParts', {
+                    turnover: formatCents(data.turnover_cents),
+                    other: formatCents(data.other_income_cents),
+                  })}
+                </span>
+              </div>
+            ) : (
+              <div className="overview-kpi">
+                <span className="overview-kpi-label">{t('reports.overviewTurnover')}</span>
+                <strong>{formatCents(data.turnover_cents)}</strong>
+                <span className="muted">
+                  {data.period.starts} – {data.period.ends}
+                </span>
+              </div>
+            )}
+            {options.otherIncome && options.incomeMode === 'stacked' ? (
+              <div className="overview-kpi">
+                <span className="overview-kpi-label">{t('reports.overviewOtherIncome')}</span>
+                <strong className={data.other_income_cents < 0 ? 'neg' : undefined}>
+                  {formatCents(data.other_income_cents)}
+                </strong>
+                <span className="muted">{t('reports.overviewOtherIncomeHint')}</span>
+              </div>
+            ) : null}
+            {options.expenses ? (
+              <div className="overview-kpi">
+                <span className="overview-kpi-label">{t('reports.overviewExpenses')}</span>
+                <strong>{formatCents(data.expense_cents)}</strong>
+                <span className="muted">{t('reports.overviewExpensesHint')}</span>
+              </div>
+            ) : null}
             <div className="overview-kpi">
               <span className="overview-kpi-label">{t('reports.overviewProfit')}</span>
               <strong className={data.profit_cents < 0 ? 'neg' : undefined}>
@@ -151,51 +200,86 @@ export function OverviewView({
             </div>
           </div>
 
+          <OverviewChecks options={options} onOptions={setOptions} />
+
           <section className="overview-panel">
             <h3>{t('reports.overviewMonths')}</h3>
-            <div className="overview-legend" aria-hidden="true">
-              <span>
-                <i className="overview-swatch turnover" />
-                {t('reports.overviewTurnover')}
-              </span>
-              <span>
-                <i className="overview-swatch profit" />
-                {t('reports.overviewProfit')}
-              </span>
-            </div>
+            {legend(monthSeries)}
             <BarChart
-              points={data.months}
+              points={data.months.map(withIncomeTotal)}
               series={monthSeries}
               labelFor={(key) => monthLabel(key, chartLocale)}
               locale={chartLocale}
+              tooltip={(key, s, value) =>
+                tooltip(data.months.find((m) => m.key === key), s.label, value, Boolean(s.stack))
+              }
             />
           </section>
 
           <section className="overview-panel">
             <h3>{t('reports.overviewYears')}</h3>
-            <div className="overview-legend" aria-hidden="true">
-              <span>
-                <i className="overview-swatch turnover" />
-                {t('reports.overviewTurnover')}
-              </span>
-              <span>
-                <i className="overview-swatch profit" />
-                {t('reports.overviewProfit')}
-              </span>
-              <span>
-                <i className="overview-swatch tax" />
-                {t('reports.overviewTaxPaid')}
-              </span>
-            </div>
+            {legend(yearSeries)}
             <BarChart
-              points={data.years}
+              points={data.years.map(withIncomeTotal)}
               series={yearSeries}
               labelFor={(key) => key}
               locale={chartLocale}
+              tooltip={(key, s, value) =>
+                tooltip(data.years.find((y) => y.key === key), s.label, value, Boolean(s.stack))
+              }
             />
           </section>
         </>
       ) : null}
+    </div>
+  )
+}
+
+/** The summary's chart options: other income (stacked or as one bar) and the expenses; remembered in this browser. */
+export function OverviewChecks({
+  options,
+  onOptions,
+}: {
+  options: OverviewOptions
+  onOptions: (options: OverviewOptions) => void
+}) {
+  const { t } = useI18n()
+  return (
+    <div className="overview-options">
+      <label className="allocation-check">
+        <input
+          type="checkbox"
+          checked={options.otherIncome}
+          onChange={() => onOptions({ ...options, otherIncome: !options.otherIncome })}
+        />
+        {t('reports.overviewShowOtherIncome')}
+      </label>
+      <div
+        className={`nav-mode overview-income-mode${options.otherIncome ? '' : ' is-disabled'}`}
+        role="radiogroup"
+        aria-label={t('reports.overviewIncomeMode')}
+      >
+        {(['stacked', 'merged'] as const).map((mode) => (
+          <label key={mode} className={`nav-radio ${options.incomeMode === mode ? 'is-active' : ''}`}>
+            <input
+              type="radio"
+              name="overview-income-mode"
+              checked={options.incomeMode === mode}
+              disabled={!options.otherIncome}
+              onChange={() => onOptions({ ...options, incomeMode: mode })}
+            />
+            {t(mode === 'stacked' ? 'reports.overviewStacked' : 'reports.overviewMerged')}
+          </label>
+        ))}
+      </div>
+      <label className="allocation-check">
+        <input
+          type="checkbox"
+          checked={options.expenses}
+          onChange={() => onOptions({ ...options, expenses: !options.expenses })}
+        />
+        {t('reports.overviewShowExpenses')}
+      </label>
     </div>
   )
 }

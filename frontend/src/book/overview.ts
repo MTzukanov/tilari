@@ -9,7 +9,15 @@ import { TYPE_INCOME_TAX } from './vouchers'
 
 export type OverviewPoint = {
   key: string
+  /** Liikevaihto: credit - debit on income accounts of the turnover kind (Tili.tyyppi CL, CLZ). */
   turnover_cents: number
+  /**
+   * Other income: credit - debit on the other income accounts (Tili.tyyppi C, CZ), such as
+   * liiketoiminnan muut tuotot and rahoitustuotot (dividends, interest, gains).
+   */
+  other_income_cents: number
+  /** Expenses: debit - credit on every other result account (D*, income taxes included), so income - expenses = profit. */
+  expense_cents: number
   profit_cents: number
   /** Income tax for the period (ennakkoverot DVE + tuloverojaksotus). */
   tax_paid_cents: number
@@ -19,6 +27,8 @@ export type OverviewResponse = {
   date: string
   period: { starts: string; ends: string }
   turnover_cents: number
+  other_income_cents: number
+  expense_cents: number
   profit_cents: number
   /** Quick estimate from account types (20 % on taxable income). Null when already booked. */
   tax_estimate_cents: number | null
@@ -29,8 +39,14 @@ export type OverviewResponse = {
   years: OverviewPoint[]
 }
 
+/** Liikevaihtotulo in Kitsas (TiliLaji::LVTULO): CL, CLZ. */
 function isTurnoverType(type: string): boolean {
   return type.startsWith('CL')
+}
+
+/** Any income account in Kitsas (TiliLaji::TULO or LVTULO): C, CL, CZ, CLZ. */
+function isIncomeType(type: string): boolean {
+  return type.startsWith('C')
 }
 
 type AggRow = { bucket: string; type: string; credit: number; debit: number }
@@ -62,28 +78,41 @@ function pnlByBucket(
 function foldPoints(
   keys: string[],
   rows: AggRow[],
-): { points: OverviewPoint[]; turnover_cents: number; profit_cents: number } {
-  const byKey = new Map(keys.map((key) => [key, { turnover: 0, profit: 0 }]))
+): {
+  points: OverviewPoint[]
+  turnover_cents: number
+  other_income_cents: number
+  expense_cents: number
+  profit_cents: number
+} {
+  const byKey = new Map(keys.map((key) => [key, { turnover: 0, other: 0, expense: 0, profit: 0 }]))
   for (const row of rows) {
     const slot = byKey.get(row.bucket)
     if (!slot) continue
     const balance = asCents(row.credit) - asCents(row.debit)
     slot.profit += balance
     if (isTurnoverType(row.type)) slot.turnover += balance
+    else if (isIncomeType(row.type)) slot.other += balance
+    else slot.expense -= balance
   }
   const points = keys.map((key) => {
     const slot = byKey.get(key)!
     return {
       key,
       turnover_cents: slot.turnover,
+      other_income_cents: slot.other,
+      expense_cents: slot.expense,
       profit_cents: slot.profit,
       tax_paid_cents: 0,
     }
   })
+  const sum = (pick: (p: OverviewPoint) => number) => points.reduce((s, p) => s + pick(p), 0)
   return {
     points,
-    turnover_cents: points.reduce((s, p) => s + p.turnover_cents, 0),
-    profit_cents: points.reduce((s, p) => s + p.profit_cents, 0),
+    turnover_cents: sum((p) => p.turnover_cents),
+    other_income_cents: sum((p) => p.other_income_cents),
+    expense_cents: sum((p) => p.expense_cents),
+    profit_cents: sum((p) => p.profit_cents),
   }
 }
 
@@ -130,7 +159,7 @@ export function taxPaidCents(
   return asCents(row.d) - asCents(row.k)
 }
 
-/** Turnover (CL*), profit, and income tax for the period covering `date`. */
+/** Turnover (CL*), other income (other C*), expenses (the rest), profit, and income tax for the period covering `date`. */
 export function computeOverview(db: SqliteDb, date: string): OverviewResponse {
   const period = periodForDate(db, date)
   if (!period) throw new Error(`No financial period covers date ${date}`)
@@ -151,6 +180,8 @@ export function computeOverview(db: SqliteDb, date: string): OverviewResponse {
     return {
       key: shared ? `${Number(p.ends.slice(5, 7))}/${endYears[i]}` : endYears[i],
       turnover_cents: fold.turnover_cents,
+      other_income_cents: fold.other_income_cents,
+      expense_cents: fold.expense_cents,
       profit_cents: fold.profit_cents,
       tax_paid_cents: taxPaidCents(db, p.starts, p.ends, taxAccounts),
     }
@@ -178,6 +209,8 @@ export function computeOverview(db: SqliteDb, date: string): OverviewResponse {
     date,
     period,
     turnover_cents: monthFold.turnover_cents,
+    other_income_cents: monthFold.other_income_cents,
+    expense_cents: monthFold.expense_cents,
     profit_cents: monthFold.profit_cents,
     tax_estimate_cents: estimate.vero_cents,
     tax_unpaid_cents: estimate.jaaveroa_cents,

@@ -1551,6 +1551,58 @@ button.status-chip:focus-visible {
   background: #c45c26;
 }
 
+/* Summary options: other income on top of liikevaihto (lighter green), all income merged, expenses. */
+.overview-swatch.other {
+  background: #7fb89e;
+}
+
+.overview-swatch.income {
+  background: #1f6b54;
+}
+
+.overview-swatch.expense {
+  background: #8a4f7d;
+}
+
+.overview-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+
+.overview-income-mode.is-disabled {
+  opacity: 0.55;
+}
+
+.overview-income-mode.is-disabled .nav-radio {
+  cursor: default;
+}
+
+/* A phone puts each option on its own line; the two income modes share the width. */
+@media (max-width: 640px) {
+  .overview-options {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .overview-income-mode {
+    display: flex;
+  }
+
+  .overview-income-mode .nav-radio {
+    flex: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  .overview-options > .allocation-check {
+    min-height: 2.5rem;
+  }
+}
+
 .overview-panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1592,6 +1644,18 @@ button.status-chip:focus-visible {
 
 .overview-bar-tax {
   fill: #c45c26;
+}
+
+.overview-bar-other {
+  fill: #7fb89e;
+}
+
+.overview-bar-income {
+  fill: #1f6b54;
+}
+
+.overview-bar-expense {
+  fill: #8a4f7d;
 }
 
 .overview-tick {
