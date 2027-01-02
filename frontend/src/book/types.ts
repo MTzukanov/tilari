@@ -295,7 +295,8 @@ export type SaveVoucherInput = {
   partner?: SavePartnerInput
   invoice_date?: string | null
   due_date?: string | null
-  reference?: string
+  /** null stores NULL (Kitsas leaves `Tosite.viite` NULL when there is none). */
+  reference?: string | null
   json?: Record<string, unknown>
   entries?: SaveEntryInput[]
 }

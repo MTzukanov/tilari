@@ -1059,3 +1059,22 @@ correction would change the open year's income statement lines. The rental-objec
   9930 voucher has the same shape either way.
 - The break-even price stays pre-tax; its note says that losses deducted at 20 % against a gain taxed at 18 % move the
   after-tax figure slightly.
+
+## ADR-037 The VAT return voucher is written as Kitsas writes it, with a PDF report (2027-01-02)
+
+- **Context:** the same VAT returns posted in Tilari and in Kitsas desktop gave identical accounting but a different
+  voucher. Tilari attached `alv.html` (`text/html`), which Kitsas's viewer (`naytin/naytinview.cpp`) shows as raw
+  source, and differed in header and line fields.
+- **Decision:** `createVatReturn` follows `kitsas/alv/alvlaskelma.cpp` and `sqlite/routes/tositeroute.cpp`:
+  - the report is attached as `alv.pdf`, `application/pdf`, role `alv` (`AlvLaskelma::tallenna`), built by
+    `buildVatPdf` (`frontend/src/book/modules/vat/domain/vatPdf.ts`) with the shared `shared/textPdf.ts` writer;
+  - `Tosite.laskupvm` = the voucher date (period end): `lisaaTaiPaivita` sets `laskupvm = pvm` when none is given;
+  - `Tosite.viite` NULL (`SaveVoucherInput.reference: null` now stores NULL);
+  - the 901 settlement lines carry `alvprosentti 0`;
+  - `json.alv.maksettava` is euros as text with two decimals (`Euro::toString`, read back with
+    `Euro::fromString`); Tilari's own extra keys stay (Kitsas ignores them).
+- The on-screen preview before booking stays HTML (`buildVatHtml`). Reports already stored as `alv.html` by older
+  Tilari versions are not rewritten; attachments open by their stored type, so they still show in Tilari.
+- **Not changed:** `Tositeloki.userid 0`. Kitsas's local SQLite routes never write or read `userid` (it is left
+  NULL by the column default), and `userid 0` + `toiminto` is Tilari's deliberate writer signature (AGENTS.md
+  rule 14).

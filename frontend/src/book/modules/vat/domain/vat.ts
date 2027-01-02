@@ -23,6 +23,7 @@ import {
   type VatPeriod,
 } from './vatPeriod'
 import { vatCodeTitle, VAT_BOX_TITLES } from './vatLabels'
+import { buildVatPdf } from './vatPdf'
 import { TYPE_VAT_RETURN } from '../../../vouchers'
 
 export {
@@ -40,6 +41,7 @@ export {
   listOpenParkedEras,
 } from './vatCashBasis'
 export { vatBoxTitle, vatCodeTitle, VAT_BOX_TITLES, VAT_CODE_TITLES } from './vatLabels'
+export { buildVatPdf } from './vatPdf'
 
 const BOX_LABELS = VAT_BOX_TITLES
 
@@ -470,6 +472,16 @@ export function computeVat(db: SqliteDb, startDate: string, endDate: string): Va
   return computeVatDetailed(db, startDate, endDate).summary
 }
 
+/** Attachment of the VAT return voucher, as Kitsas names it. */
+export const VAT_REPORT_NAME = 'alv.pdf'
+export const VAT_REPORT_ROLE = 'alv'
+
+/** Euros as Kitsas `Euro::toString` writes them into JSON: "1234.50", "-0.05". */
+export function euroText(cents: number): string {
+  const abs = Math.abs(Math.trunc(cents))
+  return `${cents < 0 ? '-' : ''}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, '0')}`
+}
+
 function formatEur(cents: number): string {
   const neg = cents < 0
   const abs = Math.abs(cents)
@@ -692,8 +704,10 @@ function settlementLines(db: SqliteDb, verot: number, vahennys: number, label: s
     cents > 0 === debitWhenPositive
       ? { debit_cents: Math.abs(cents), credit_cents: null }
       : { debit_cents: null, credit_cents: Math.abs(cents) }
-  if (verot) lines.push({ account: acc.liability, ...side(verot, true), vat_code: 901, description: label })
-  if (vahennys) lines.push({ account: acc.receivable, ...side(vahennys, false), vat_code: 901, description: label })
+  // Kitsas stores alvprosentti 0 (not NULL) on its 901 settlement lines.
+  const code = { vat_code: 901, vat_percent: 0 }
+  if (verot) lines.push({ account: acc.liability, ...side(verot, true), ...code, description: label })
+  if (vahennys) lines.push({ account: acc.receivable, ...side(vahennys, false), ...code, description: label })
   if (verot !== vahennys) {
     let account: number
     if (verot > vahennys && on(settings.AlvMaksutilinKautta) && Number(settings.AlvMaksettava)) {
@@ -705,7 +719,7 @@ function settlementLines(db: SqliteDb, verot: number, vahennys: number, label: s
     } else {
       account = accountByType(db, 'BV', 2920)
     }
-    lines.push({ account, ...side(verot - vahennys, false), vat_code: 901, description: label })
+    lines.push({ account, ...side(verot - vahennys, false), ...code, description: label })
   }
   return lines
 }
@@ -739,13 +753,17 @@ export function createVatReturn(db: SqliteDb, startDate: string, endDate: string
     ...settlementLines(db, summary.output_vat_cents, summary.input_vat_cents, label),
   ].map((l, i) => ({ ...l, line_no: i + 1, date: endDate }))
 
-  // Kitsas json.alv: koodit (box -> cents), period, due date, maksettava (euros), deficits.
+  // Kitsas json.alv: koodit (box -> cents), period, due date, maksettava (euros as text, Kitsas
+  // Euro::toString "1234.50"), deficits. Header like Kitsas tositeroute lisaaTaiPaivita:
+  // laskupvm defaults to pvm, viite stays NULL.
   const koodit: Record<string, number> = { ...summary.boxes }
   if (summary.cash_basis && endDate < '2025-01-01') koodit['337'] = 1
   const voucherId = saveVoucher(db, {
     date: endDate,
     type: TYPE_VAT_RETURN,
     status: 100,
+    invoice_date: endDate,
+    reference: null,
     title: `Arvonlisäveroilmoitus ${formatKitsasDate(startDate)} - ${formatKitsasDate(endDate)}`,
     json: {
       alv: {
@@ -753,7 +771,7 @@ export function createVatReturn(db: SqliteDb, startDate: string, endDate: string
         kausialkaa: startDate,
         kausipaattyy: endDate,
         erapvm: summary.due_date,
-        maksettava: summary.vat_payable_cents / 100,
+        maksettava: euroText(summary.vat_payable_cents),
         ...(Object.keys(marginDeficits).length ? { marginaalialijaama: marginDeficits } : {}),
         // tilari keys (VAT page, filings list)
         start_date: startDate,
@@ -770,14 +788,15 @@ export function createVatReturn(db: SqliteDb, startDate: string, endDate: string
   })
 
   const detail = summary.detail.map((d) => (d.voucher_id === 0 ? { ...d, voucher_id: voucherId } : d))
-  const html = buildVatHtml({ ...summary, detail }, settings.Nimi || '', {
+  // Kitsas AlvLaskelma::tallenna: liitteet()->lisaa(rk.pdf(), "alv.pdf", "alv"). Its viewer shows
+  // PDFs, not HTML; books from older Tilari versions keep their alv.html (shown by its stored type).
+  const bytes = buildVatPdf({ ...summary, detail }, settings.Nimi || '', {
     practice: isPracticeValue(settings.Harjoitus),
   })
-  const bytes = new TextEncoder().encode(html)
   const sha = sha256hexSync(bytes)
   db.run(
     'INSERT INTO Liite (tosite, nimi, roolinimi, tyyppi, sha, data) VALUES (?, ?, ?, ?, ?, ?)',
-    [voucherId, 'alv.html', 'alv', 'text/html', sha, bytes],
+    [voucherId, VAT_REPORT_NAME, VAT_REPORT_ROLE, 'application/pdf', sha, bytes],
   )
   return voucherId
 }
