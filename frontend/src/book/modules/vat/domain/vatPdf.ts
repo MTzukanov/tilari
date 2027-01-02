@@ -26,7 +26,7 @@ const MONTHS = [
   'Heinäkuu', 'Elokuu', 'Syyskuu', 'Lokakuu', 'Marraskuu', 'Joulukuu',
 ]
 
-/** 1 629,22 (no-break space for thousands, real minus). */
+/** 4 873,65 (no-break space for thousands, real minus). */
 export function eur(cents: number): string {
   const abs = Math.abs(cents)
   const whole = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')
@@ -47,7 +47,7 @@ function lastDay(y: number, m: number): number {
   return new Date(Date.UTC(y, m, 0)).getUTCDate()
 }
 
-/** "1.11.–30.11.2026"; `compact` gives "1.–30.11.2026" inside one month. */
+/** "1.3.–31.3.2031"; `compact` gives "1.–31.3.2031" inside one month. */
 export function rangeText(start: string, end: string, compact = false): string {
   const [y1, m1, d1] = parts(start)
   const [y2, m2, d2] = parts(end)
@@ -56,7 +56,7 @@ export function rangeText(start: string, end: string, compact = false): string {
   return `${d1}.${m1}.–${d2}.${m2}.${y2}`
 }
 
-/** "Marraskuu 2026", "1. neljännes 2026", "Vuosi 2026", or '' for another span. */
+/** "Maaliskuu 2031", "1. neljännes 2031", "Vuosi 2031", or '' for another span. */
 export function periodName(start: string, end: string): string {
   const [y1, m1, d1] = parts(start)
   const [y2, m2, d2] = parts(end)

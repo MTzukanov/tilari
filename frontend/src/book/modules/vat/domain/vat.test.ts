@@ -296,7 +296,7 @@ describe('createVatReturn', () => {
   })
 
   it('euroText writes euros like Kitsas Euro::toString', () => {
-    expect(euroText(162922)).toBe('1629.22')
+    expect(euroText(487365)).toBe('4873.65')
     expect(euroText(150)).toBe('1.50')
     expect(euroText(0)).toBe('0.00')
     expect(euroText(-5)).toBe('-0.05')

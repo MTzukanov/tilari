@@ -401,7 +401,7 @@ describe('buildVatPdf', () => {
 })
 
 /**
- * Writes an invented `.kitsas` with an open November 2026 VAT period for a demo:
+ * Writes an invented `.kitsas` with an open March 2031 VAT period for a demo:
  * `VAT_DEMO_BOOK=/path/alv-demo.kitsas npx vitest run src/book/modules/vat/domain/vatPdf.test.ts`.
  */
 describe.skipIf(!process.env.VAT_DEMO_BOOK)('demo book', () => {
@@ -410,36 +410,36 @@ describe.skipIf(!process.env.VAT_DEMO_BOOK)('demo book', () => {
     const bytes = await buildNewBook({
       name: 'Esimerkki Oy',
       businessId: PRACTICE_BUSINESS_ID,
-      yearStart: '2026-01-01',
-      yearEnd: '2026-12-31',
+      yearStart: '2031-01-01',
+      yearEnd: '2031-12-31',
       vatLiable: true,
       vatPeriod: 1,
       practice: false,
     })
     const db = await SqliteDb.fromBytes(bytes)
     for (const [k, v] of [
-      ['AlvAlkaa', '2026-11-01'],
+      ['AlvAlkaa', '2031-03-01'],
       ['VeroOmaViite', 'RF00 1234 5678'],
     ]) db.run('INSERT OR REPLACE INTO Asetus (avain, arvo) VALUES (?, ?)', [k, v])
     const voucher = (date: string, type: number, title: string, partner: string, entries: Parameters<typeof saveVoucher>[1]['entries']) =>
       saveVoucher(db, { date, type, status: 100, title, partner, entries })
-    voucher('2026-11-03', 200, 'Konsultointi lokakuu', 'Asiakas Alfa Oy', [
+    voucher('2031-03-04', 200, 'Konsultointi helmikuu', 'Asiakas Alfa Oy', [
       { account: 1910, debit_cents: 376500 },
       { account: 3000, credit_cents: 300000, vat_code: 11, vat_percent: 25.5, description: 'IBAN-maksu viitteellä 12345' },
       { account: 2939, credit_cents: 76500, vat_code: 111, vat_percent: 25.5, description: 'IBAN-maksu viitteellä 12345' },
     ])
-    voucher('2026-11-06', 200, 'Koulutus', 'Beta Kauppa', [
+    voucher('2031-03-07', 200, 'Koulutus', 'Beta Kauppa', [
       { account: 1910, debit_cents: 62750 },
-      { account: 3000, credit_cents: 50000, vat_code: 11, vat_percent: 25.5, description: 'Koulutuspäivä 5.11.' },
-      { account: 2939, credit_cents: 12750, vat_code: 111, vat_percent: 25.5, description: 'Koulutuspäivä 5.11.' },
+      { account: 3000, credit_cents: 50000, vat_code: 11, vat_percent: 25.5, description: 'Koulutuspäivä 6.3.' },
+      { account: 2939, credit_cents: 12750, vat_code: 111, vat_percent: 25.5, description: 'Koulutuspäivä 6.3.' },
     ])
-    voucher('2026-11-12', 100, 'Tilitoimisto', 'Gamma Tilit Oy', [
+    voucher('2031-03-13', 100, 'Tilitoimisto', 'Gamma Tilit Oy', [
       { account: 8380, debit_cents: 12000, vat_code: 21, vat_percent: 25.5, description: 'Korttimaksu saajalle Gamma Tilit Oy' },
       { account: 1763, debit_cents: 3060, vat_code: 221, vat_percent: 25.5, description: 'Korttimaksu saajalle Gamma Tilit Oy' },
       { account: 1910, credit_cents: 15060 },
     ])
-    voucher('2026-11-16', 100, 'Pilvipalvelu', 'Delta Software Ltd', [
-      { account: 7650, debit_cents: 2000, vat_code: 25, vat_percent: 25.5, description: 'Pilvipalvelu 11/2026' },
+    voucher('2031-03-18', 100, 'Pilvipalvelu', 'Delta Software Ltd', [
+      { account: 7650, debit_cents: 2000, vat_code: 25, vat_percent: 25.5, description: 'Pilvipalvelu 3/2031' },
       { account: 1763, debit_cents: 510, vat_code: 225, vat_percent: 25.5 },
       { account: 2939, credit_cents: 510, vat_code: 125, vat_percent: 25.5 },
       { account: 1910, credit_cents: 2000 },
